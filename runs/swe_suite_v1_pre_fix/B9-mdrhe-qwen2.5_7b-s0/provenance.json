@@ -1,0 +1,2396 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-004",
+   "step": 3,
+   "creator_version": 1,
+   "rule_key": "R_tune:capability=CodeSearch|key=top_k|value=20@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=CodeSearch|key=top_k|value=20",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 20
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "SearchCode"
+   },
+   "source_executor": "2ac7208b4003",
+   "target_executor": "be9c10b1f7f5",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "ZeroLocationIssue"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00002",
+    "EV-00003",
+    "EV-00004",
+    "EV-00017",
+    "EV-00018"
+   ],
+   "validation": {
+    "gain": 0.0625,
+    "deltas": {
+     "django": 0.062
+    },
+    "reasons": [
+     "accepted: gain +0.062, focus gain +0.062"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 2855.5,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 10.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6665.5,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.75,
+     "obs.edit_failures": 1.25,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.5,
+     "obs.patch_lines": 1.083,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": false,
+     "task.type": "django",
+     "failure.type": "ZeroLocationIssue",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 718.2,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.75,
+     "f2p_frac": 0.0833,
+     "empty_patch": 0.0,
+     "resolved_ids": [],
+     "version": 1,
+     "n": 4,
+     "score": 0.2792,
+     "by_type": {
+      "django": 0.2792
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 2.0,
+     "llm_calls": 2.0,
+     "tokens": 3644.5,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=20)",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 5,
+   "creator_version": 2,
+   "rule_key": "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "FileLocalization",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "ElementLocalization",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "ElementLocalizationStep",
+       "capability": "ElementLocalization"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:ElementLocalization"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "PickFile",
+    "$new": "ElementLocalizationStep"
+   },
+   "source_executor": "be9c10b1f7f5",
+   "target_executor": "e555c8174c5e",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "ZeroLocationIssue"
+   ],
+   "evidence": [
+    "EV-00033",
+    "EV-00034",
+    "EV-00049",
+    "EV-00050"
+   ],
+   "validation": {
+    "gain": 0.0437,
+    "deltas": {
+     "django": 0.0,
+     "sympy": 0.088
+    },
+    "reasons": [
+     "accepted: gain +0.044, focus gain +0.088"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 1004.0,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6414.25,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.25,
+     "obs.edit_failures": 0.75,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.25,
+     "obs.patch_lines": 2.5,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "ZeroLocationIssue",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": -49.0,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.625,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.125,
+     "resolved_ids": [],
+     "version": 2,
+     "n": 8,
+     "score": 0.2208,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.1625
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 3.0,
+     "tokens": 4005.9,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='ElementLocalizationStep', capability='ElementLocalization')",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [
+    "ElementLocalizationStep"
+   ],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "use_issue_paths",
+       "value": "yes"
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "SearchCode"
+   },
+   "source_executor": "2ac7208b4003",
+   "target_executor": "2bd2692f5536",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00003",
+    "EV-00004"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 3837.667,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 10.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6202.333,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.667,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.667,
+     "obs.patch_lines": 1.333,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": true,
+     "task.type": "django",
+     "failure.type": "WrongFileLocalization",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 0.0,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0
+     },
+     "localization_hit": 0.5,
+     "file_hit": 0.5,
+     "f2p_frac": 0.0833,
+     "empty_patch": 0.0,
+     "resolved_ids": [],
+     "version": 1,
+     "n": 4,
+     "score": 0.2167,
+     "by_type": {
+      "django": 0.2167
+     },
+     "evidence_recall": 0.75,
+     "search_calls": 2.0,
+     "llm_calls": 2.0,
+     "tokens": 2926.2,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='use_issue_paths', value='yes')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-002",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "R_tune:capability=FileLocalization|key=n_files|value=2@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=FileLocalization|key=n_files|value=2",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "FileLocalization",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "n_files",
+       "value": 2
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "PickFile"
+   },
+   "source_executor": "2ac7208b4003",
+   "target_executor": "7f82495676a9",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00003",
+    "EV-00004"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 3837.667,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 10.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6202.333,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.667,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.667,
+     "obs.patch_lines": 1.333,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": true,
+     "task.type": "django",
+     "failure.type": "WrongFileLocalization",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 63.0,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0
+     },
+     "localization_hit": 0.5,
+     "file_hit": 0.5,
+     "f2p_frac": 0.0833,
+     "empty_patch": 0.0,
+     "resolved_ids": [],
+     "version": 1,
+     "n": 4,
+     "score": 0.2167,
+     "by_type": {
+      "django": 0.2167
+     },
+     "evidence_recall": 0.75,
+     "search_calls": 2.0,
+     "llm_calls": 2.0,
+     "tokens": 2989.2,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='n_files', value=2)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-003",
+   "step": 2,
+   "creator_version": 0,
+   "rule_key": "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "FileLocalization",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "ElementLocalization",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "ElementLocalizationStep",
+       "capability": "ElementLocalization"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:ElementLocalization"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "PickFile",
+    "$new": "ElementLocalizationStep"
+   },
+   "source_executor": "2ac7208b4003",
+   "target_executor": "3f87d1c85964",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00003",
+    "EV-00004",
+    "EV-00017",
+    "EV-00018",
+    "EV-00019"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 3461.857,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 10.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6465.286,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.714,
+     "obs.edit_failures": 1.143,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.571,
+     "obs.patch_lines": 1.143,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": true,
+     "task.type": "django",
+     "failure.type": "WrongFileLocalization",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 371.2,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0
+     },
+     "localization_hit": 0.5,
+     "file_hit": 0.5,
+     "f2p_frac": 0.0833,
+     "empty_patch": 0.0,
+     "resolved_ids": [],
+     "version": 1,
+     "n": 4,
+     "score": 0.2167,
+     "by_type": {
+      "django": 0.2167
+     },
+     "evidence_recall": 0.75,
+     "search_calls": 2.0,
+     "llm_calls": 3.0,
+     "tokens": 3297.5,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='ElementLocalizationStep', capability='ElementLocalization')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "ElementLocalizationStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-005",
+   "step": 4,
+   "creator_version": 2,
+   "rule_key": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "use_issue_paths",
+       "value": "yes"
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "SearchCode"
+   },
+   "source_executor": "be9c10b1f7f5",
+   "target_executor": "3f23c2fb9739",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "ZeroLocationIssue"
+   ],
+   "evidence": [
+    "EV-00033",
+    "EV-00034"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0,
+     "sympy": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 726.5,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 2.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 0.0,
+     "obs.context_chars": 6411.5,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.5,
+     "obs.edit_failures": 0.5,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.5,
+     "obs.patch_lines": 5.0,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "ZeroLocationIssue",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 0.0,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.5,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.375,
+     "resolved_ids": [],
+     "version": 2,
+     "n": 8,
+     "score": 0.1771,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.075
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 2.0,
+     "tokens": 4054.9,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='use_issue_paths', value='yes')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-007",
+   "step": 6,
+   "creator_version": 3,
+   "rule_key": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=CodeSearch|key=use_issue_paths|value=yes",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "use_issue_paths",
+       "value": "yes"
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "SearchCode"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "7c7fc3db2b1c",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "IncompletePatchValidation"
+   ],
+   "evidence": [
+    "EV-00061",
+    "EV-00062"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0,
+     "sympy": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 726.5,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.0,
+     "obs.context_chars": 4387.5,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.0,
+     "obs.patch_lines": 0.0,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "IncompletePatchValidation",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 0.0,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.625,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.125,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.2208,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.1625
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 3.0,
+     "tokens": 4005.9,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='use_issue_paths', value='yes')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-008",
+   "step": 6,
+   "creator_version": 3,
+   "rule_key": "R_insert:anchor=ContextRetrieval|capability=IssueAnalysis|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=ContextRetrieval|capability=IssueAnalysis|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "ContextRetrieval",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "IssueAnalysis",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "IssueAnalysisStep",
+       "capability": "IssueAnalysis"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:IssueAnalysis"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "ReadCode",
+    "$new": "IssueAnalysisStep"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "12669759579b",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "IncompletePatchValidation"
+   ],
+   "evidence": [
+    "EV-00061",
+    "EV-00062"
+   ],
+   "validation": {
+    "gain": -0.0437,
+    "deltas": {
+     "django": -0.013,
+     "sympy": -0.075
+    },
+    "reasons": [
+     "objective gain -0.044 (focus -0.075) below 0.020",
+     "overall score decreased -0.044"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 726.5,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.0,
+     "obs.context_chars": 4387.5,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.0,
+     "obs.patch_lines": 0.0,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "IncompletePatchValidation",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 1100.9,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.5,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.375,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.1771,
+     "by_type": {
+      "django": 0.2667,
+      "sympy": 0.0875
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 4.0,
+     "tokens": 5106.8,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='IssueAnalysisStep', capability='IssueAnalysis')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "IssueAnalysisStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-009",
+   "step": 7,
+   "creator_version": 3,
+   "rule_key": "R1s@v1",
+   "rule_snapshot": {
+    "id": "R1s",
+    "name": "ImproveFileLocalizationForSympy",
+    "version": 1,
+    "kind": "specific",
+    "description": "Adjust CodeSearch and FileLocalization parameters to better localize relevant files in sympy tasks.",
+    "addresses": [
+     "WrongFileLocalization"
+    ],
+    "pattern": [
+     {
+      "var": "f",
+      "capability": "FileLocalization",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "c",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.repo",
+      "op": "==",
+      "value": "sympy"
+     }
+    ],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "c",
+      "args": {
+       "key": "use_issue_paths",
+       "value": "yes"
+      }
+     },
+     {
+      "op": "set_param",
+      "target": "f",
+      "args": {
+       "key": "n_files",
+       "value": 2
+      }
+     },
+     {
+      "op": "append_instruction",
+      "target": "f",
+      "args": {
+       "text": "Prioritize files mentioned in the issue."
+      }
+     }
+    ],
+    "postconditions": [
+     "precedes:CodeSearch:FileLocalization",
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SpecializeForTaskSemantics<-R1@v1",
+    "parent": "R1@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "f": "PickFile",
+    "c": "SearchCode"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "03d63ee2fa7b",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "EmptyPatch"
+   ],
+   "evidence": [
+    "EV-00061",
+    "EV-00062",
+    "EV-00082"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "django": 0.0,
+     "sympy": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 627.667,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.333,
+     "obs.context_chars": 4253.667,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.0,
+     "obs.patch_lines": 0.0,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "EmptyPatch",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R1s@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 201.4,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.625,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.125,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.2208,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.1625
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 3.0,
+     "tokens": 4207.2,
+     "invalid": 0
+    },
+    "summary": "ImproveFileLocalizationForSympy: set_param(c, key='use_issue_paths', value='yes'); set_param(f, key='n_files', value=2); append_instruction(f, text='Prioritize files mentioned in the issue.')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-010",
+   "step": 7,
+   "creator_version": 3,
+   "rule_key": "R_tune:capability=PatchGeneration|key=max_edits|value=4@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=PatchGeneration|key=max_edits|value=4",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. CodeSearch.top_k (candidate files), CodeSearch.use_issue_paths ('yes' puts files named in the issue first), FileLocalization.n_files, ElementLocalization.max_locations, ContextRetrieval.context_lines / max_chars (code shown), PatchGeneration.max_edits, PatchValidation.check ('apply'|'compile'|'lint').",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "PatchGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "max_edits",
+       "value": 4
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "WritePatch"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "d7da1ded30fe",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "EmptyPatch"
+   ],
+   "evidence": [
+    "EV-00061",
+    "EV-00062",
+    "EV-00082"
+   ],
+   "validation": {
+    "gain": -0.0063,
+    "deltas": {
+     "django": -0.013,
+     "sympy": 0.0
+    },
+    "reasons": [
+     "objective gain -0.006 (focus +0.000) below 0.020",
+     "overall score decreased -0.006"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 627.667,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.333,
+     "obs.context_chars": 4253.667,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 1.0,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.0,
+     "obs.patch_lines": 0.0,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "EmptyPatch",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 71.8,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.625,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.25,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.2146,
+     "by_type": {
+      "django": 0.2667,
+      "sympy": 0.1625
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 3.0,
+     "tokens": 4077.6,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='max_edits', value=4)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-011",
+   "step": 8,
+   "creator_version": 4,
+   "rule_key": "R3@v1",
+   "rule_snapshot": {
+    "id": "R3",
+    "name": "EnsurePatchValidationForSympy",
+    "version": 1,
+    "kind": "specific",
+    "description": "Ensure that PatchValidation is performed for SymPy tasks to prevent incomplete validation.",
+    "addresses": [
+     "IncompletePatchValidation"
+    ],
+    "pattern": [
+     {
+      "var": "g",
+      "capability": "PatchGeneration",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "v0",
+      "capability": "PatchValidation",
+      "state_name": null,
+      "negative": true
+     },
+     {
+      "var": "a",
+      "capability": "IssueAnalysis",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "g",
+      "args": {
+       "name": "CheckPatch",
+       "capability": "PatchValidation",
+       "bind": "v"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "v",
+      "args": {
+       "to": "g",
+       "guard": "patch_invalid and budget_available"
+      }
+     }
+    ],
+    "postconditions": [
+     "precedes:PatchGeneration:PatchValidation",
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SynthesizeRule",
+    "parent": null,
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "g": "WritePatch",
+    "v": "CheckPatch"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "2b956fa65f00",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "IncompletePatchValidation"
+   ],
+   "evidence": [
+    "EV-00061",
+    "EV-00062",
+    "EV-00081",
+    "EV-00082",
+    "EV-00101",
+    "EV-00102"
+   ],
+   "validation": {
+    "gain": -0.075,
+    "deltas": {
+     "django": 0.0,
+     "sympy": -0.15
+    },
+    "reasons": [
+     "objective gain -0.075 (focus -0.150) below 0.020",
+     "overall score decreased -0.075",
+     "preservation obligation violated on sympy: -0.150"
+    ],
+    "context": {
+     "task.inferred_type": "sympy",
+     "task.repo": "sympy",
+     "task.has_traceback": false,
+     "task.has_code": true,
+     "task.mentions_path": true,
+     "task.issue_length": 658.5,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.167,
+     "obs.context_chars": 3810.833,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 0.833,
+     "obs.patch_empty": true,
+     "obs.patch_files": 0.167,
+     "obs.patch_lines": 0.333,
+     "obs.format_errors": 0.0,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": true,
+     "obs.answer_supported": false,
+     "task.type": "sympy",
+     "failure.type": "IncompletePatchValidation",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R3@v1",
+    "source": "library",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 3930.8,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.375,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.375,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.1458,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.0125
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 5.62,
+     "tokens": 7936.6,
+     "invalid": 0
+    },
+    "summary": "EnsurePatchValidationForSympy: insert_after(g, name='CheckPatch', capability='PatchValidation', bind='v'); add_transition(v, to='g', guard='patch_invalid and budget_available')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "CheckPatch",
+    "CheckPatch->WritePatch"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-012",
+   "step": 8,
+   "creator_version": 4,
+   "rule_key": "R2ss@v1",
+   "rule_snapshot": {
+    "id": "R2ss",
+    "name": "EnhancePatchValidationForDjango",
+    "version": 1,
+    "kind": "specific",
+    "description": "Ensure PatchValidation is performed for Django tasks by adding a validation step after PatchGeneration.",
+    "addresses": [
+     "IncompletePatchValidation"
+    ],
+    "pattern": [
+     {
+      "var": "g",
+      "capability": "PatchGeneration",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "v0",
+      "capability": "PatchValidation",
+      "state_name": null,
+      "negative": true
+     },
+     {
+      "var": "f",
+      "capability": "CodeSearch",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "l",
+      "capability": "FileLocalization",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "e",
+      "capability": "ElementLocalization",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.repo",
+      "op": "==",
+      "value": "django"
+     }
+    ],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "g",
+      "args": {
+       "name": "CheckPatch",
+       "capability": "PatchValidation",
+       "bind": "v"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "v",
+      "args": {
+       "to": "g",
+       "guard": "patch_invalid and budget_available"
+      }
+     },
+     {
+      "op": "set_param",
+      "target": "f",
+      "args": {
+       "key": "use_issue_paths",
+       "value": "yes"
+      }
+     },
+     {
+      "op": "append_instruction",
+      "target": "f",
+      "args": {
+       "text": "Prioritize files mentioned in the issue."
+      }
+     }
+    ],
+    "postconditions": [
+     "precedes:PatchGeneration:PatchValidation",
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SpecializeForTaskSemantics<-R2@v1",
+    "parent": "R2@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "g": "WritePatch",
+    "f": "SearchCode",
+    "l": "PickFile",
+    "e": "ElementLocalizationStep",
+    "v": "CheckPatch"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "6ccbe2d6c941",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "IncompletePatchValidation"
+   ],
+   "evidence": [
+    "EV-00063",
+    "EV-00064",
+    "EV-00083",
+    "EV-00084",
+    "EV-00103",
+    "EV-00104"
+   ],
+   "validation": {
+    "gain": -0.075,
+    "deltas": {
+     "django": 0.0,
+     "sympy": -0.15
+    },
+    "reasons": [
+     "objective gain -0.075 (focus +0.000) below 0.020",
+     "overall score decreased -0.075",
+     "preservation obligation violated on sympy: -0.150"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 1640.167,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.667,
+     "obs.context_chars": 3867.167,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 0.0,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.833,
+     "obs.patch_lines": 7.5,
+     "obs.format_errors": 0.167,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": true,
+     "task.type": "django",
+     "failure.type": "IncompletePatchValidation",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R2ss@v1",
+    "source": "library",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 3930.8,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.375,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.375,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.1458,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.0125
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 5.62,
+     "tokens": 7936.6,
+     "invalid": 0
+    },
+    "summary": "EnhancePatchValidationForDjango: insert_after(g, name='CheckPatch', capability='PatchValidation', bind='v'); add_transition(v, to='g', guard='patch_invalid and budget_available'); set_param(f, key='use_issue_paths', value='yes'); append_instruction(f, text='Prioritize files mentioned in the issue.')"
+   },
+   "dependencies": [
+    "TA-006"
+   ],
+   "created_elements": [
+    "CheckPatch",
+    "CheckPatch->WritePatch"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-013",
+   "step": 8,
+   "creator_version": 4,
+   "rule_key": "R2sss@v1",
+   "rule_snapshot": {
+    "id": "R2sss",
+    "name": "EnhancePatchValidationForDjango",
+    "version": 1,
+    "kind": "specific",
+    "description": "Ensure PatchValidation is performed for Django tasks, addressing incomplete validation issues.",
+    "addresses": [
+     "IncompletePatchValidation"
+    ],
+    "pattern": [
+     {
+      "var": "g",
+      "capability": "PatchGeneration",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "v0",
+      "capability": "PatchValidation",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.repo",
+      "op": "==",
+      "value": "django"
+     }
+    ],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "g",
+      "args": {
+       "name": "CheckPatch",
+       "capability": "PatchValidation",
+       "bind": "v"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "v",
+      "args": {
+       "to": "g",
+       "guard": "patch_invalid and budget_available"
+      }
+     },
+     {
+      "op": "set_param",
+      "target": "v",
+      "args": {
+       "key": "check",
+       "value": "lint"
+      }
+     }
+    ],
+    "postconditions": [
+     "precedes:PatchGeneration:PatchValidation",
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SpecializeForTaskSemantics<-R2@v1",
+    "parent": "R2@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "g": "WritePatch",
+    "v": "CheckPatch"
+   },
+   "source_executor": "e555c8174c5e",
+   "target_executor": "6249645a2f16",
+   "source_version": 2,
+   "target_version": null,
+   "motivation": [
+    "IncompletePatchValidation"
+   ],
+   "evidence": [
+    "EV-00063",
+    "EV-00064",
+    "EV-00083",
+    "EV-00084",
+    "EV-00103",
+    "EV-00104"
+   ],
+   "validation": {
+    "gain": -0.075,
+    "deltas": {
+     "django": 0.0,
+     "sympy": -0.15
+    },
+    "reasons": [
+     "objective gain -0.075 (focus +0.000) below 0.020",
+     "overall score decreased -0.075",
+     "preservation obligation violated on sympy: -0.150"
+    ],
+    "context": {
+     "task.inferred_type": "django",
+     "task.repo": "django",
+     "task.has_traceback": false,
+     "task.has_code": false,
+     "task.mentions_path": false,
+     "task.issue_length": 1640.167,
+     "obs.search_calls": 2.0,
+     "obs.search_budget_used": 0.1,
+     "obs.steps": 7.0,
+     "obs.llm_calls": 3.0,
+     "obs.candidate_files": 20.0,
+     "obs.localized_files": 1.0,
+     "obs.locations": 2.667,
+     "obs.context_chars": 3867.167,
+     "obs.analysis_performed": false,
+     "obs.validation_performed": false,
+     "obs.validation_rounds": 0.0,
+     "obs.generation_rounds": 1.0,
+     "obs.patch_valid": false,
+     "obs.edits": 1.0,
+     "obs.edit_failures": 0.0,
+     "obs.patch_empty": false,
+     "obs.patch_files": 0.833,
+     "obs.patch_lines": 7.5,
+     "obs.format_errors": 0.167,
+     "obs.forced_termination": false,
+     "obs.insufficient": false,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "obs.answer_empty": false,
+     "obs.answer_supported": true,
+     "task.type": "django",
+     "failure.type": "IncompletePatchValidation",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R2sss@v1",
+    "source": "library",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 3930.8,
+    "dev": {
+     "resolved": 0.0,
+     "resolved_n": 0,
+     "resolved_by_type": {
+      "django": 0.0,
+      "sympy": 0.0
+     },
+     "localization_hit": 0.75,
+     "file_hit": 0.375,
+     "f2p_frac": 0.0417,
+     "empty_patch": 0.375,
+     "resolved_ids": [],
+     "version": 3,
+     "n": 8,
+     "score": 0.1458,
+     "by_type": {
+      "django": 0.2792,
+      "sympy": 0.0125
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 2.0,
+     "llm_calls": 5.62,
+     "tokens": 7936.6,
+     "invalid": 0
+    },
+    "summary": "EnhancePatchValidationForDjango: insert_after(g, name='CheckPatch', capability='PatchValidation', bind='v'); add_transition(v, to='g', guard='patch_invalid and budget_available'); set_param(v, key='check', value='lint')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "CheckPatch",
+    "CheckPatch->WritePatch"
+   ],
+   "status": "rejected"
+  }
+ ],
+ "hot_applications": [
+  {
+   "id": "HA-001",
+   "step": 3,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D4"
+   ],
+   "creator_from": 0,
+   "creator_to": 1,
+   "rationale": "AnalyzeZeroLocationIssue: obs.patch_valid == False AND obs.locations == 0 AND oracle.score < 1.0 (support 12, precision 1.00, newly explained 12) | preserves 0/0 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-002",
+   "step": 4,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-004",
+    "R_tune:capability=CodeSearch|key=top_k|value=20@v1"
+   ],
+   "outputs": [
+    "R1@v1"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "reify R_tune:capability=CodeSearch|key=top_k|value=20@v1 applied in TA-004 as reusable rule SetTopK20OnCodeSearch | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-003",
+   "step": 4,
+   "hot": "TuneSelectionPolicy",
+   "inputs": [
+    "selection"
+   ],
+   "outputs": [
+    "selection:hybrid"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "1 validated reusable rules available: rank them before asking the LLM | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-004",
+   "step": 6,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-006",
+    "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after@v1"
+   ],
+   "outputs": [
+    "R2@v1"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "reify R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after@v1 applied in TA-006 as reusable rule IntroduceElementLocalizationAfterFileLocalization | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-005",
+   "step": 6,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D5"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "AnalyzeIncompletePatchValidation: obs.patch_valid == False AND model lacks PatchValidation AND oracle.score < 1.0 (support 24, precision 1.00, newly explained 4) | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-006",
+   "step": 6,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R1@v1"
+   ],
+   "outputs": [
+    "R1s@v1"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "SetTopK20OnCodeSearch specialised for task.repo == 'sympy' tasks failing with WrongFileLocalization | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-007",
+   "step": 8,
+   "hot": "SynthesizeRule",
+   "inputs": [
+    "IncompletePatchValidation"
+   ],
+   "outputs": [
+    "R3@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "new rule EnsurePatchValidationForSympy for unresolved IncompletePatchValidation | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-008",
+   "step": 8,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R1@v1"
+   ],
+   "outputs": [
+    "R1ss@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "SetTopK20OnCodeSearch specialised for task.repo == 'sympy' tasks failing with EmptyPatch | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-009",
+   "step": 8,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R2@v1"
+   ],
+   "outputs": [
+    "R2s@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "IntroduceElementLocalizationAfterFileLocalization specialised for task.repo == 'django' tasks failing with IncompletePatchValidation | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-010",
+   "step": 8,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R2@v1"
+   ],
+   "outputs": [
+    "R2ss@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "IntroduceElementLocalizationAfterFileLocalization specialised for task.repo == 'django' tasks failing with IncompletePatchValidation | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-011",
+   "step": 8,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R2@v1"
+   ],
+   "outputs": [
+    "R2sss@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "IntroduceElementLocalizationAfterFileLocalization specialised for task.repo == 'django' tasks failing with IncompletePatchValidation | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-012",
+   "step": 8,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R2@v1"
+   ],
+   "outputs": [
+    "R2ssss@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "IntroduceElementLocalizationAfterFileLocalization specialised for task.repo == 'django' tasks failing with IncompletePatchValidation | preserves 2/2 validated improvements",
+   "status": "accepted"
+  }
+ ],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-004"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-006"
+  }
+ },
+ "dependency_edges": []
+}

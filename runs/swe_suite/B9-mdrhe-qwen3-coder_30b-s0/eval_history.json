@@ -1,0 +1,45 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.5,
+  "by_type": {
+   "django": 0.5
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 4,
+  "version": 1,
+  "score": 0.3875,
+  "by_type": {
+   "django": 0.75,
+   "sympy": 0.025
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 6,
+  "version": 2,
+  "score": 0.41875,
+  "by_type": {
+   "django": 0.75,
+   "sympy": 0.0875
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 8,
+  "version": 3,
+  "score": 0.4625,
+  "by_type": {
+   "django": 0.825,
+   "sympy": 0.1
+  },
+  "validated": true
+ }
+]

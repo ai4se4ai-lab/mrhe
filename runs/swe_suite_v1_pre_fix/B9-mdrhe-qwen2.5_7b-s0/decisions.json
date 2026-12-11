@@ -1,0 +1,327 @@
+[
+ {
+  "step": 1,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (0) / low coverage (0.00): improve creator then executor"
+  ],
+  "state": {
+   "step": 1,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "best_validated_by_type": {},
+   "rule_coverage": 0.0,
+   "failure_novelty": 1.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [
+    "django"
+   ],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 0,
+  "executor_version": 0
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.00; executor evolution expected to help"
+  ],
+  "state": {
+   "step": 2,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "best_validated_by_type": {
+    "django": 0.216675
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 1,
+   "creator_stall": 1,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "django"
+   ],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 0,
+  "executor_version": 0
+ },
+ {
+  "step": 3,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (2) / low coverage (0.00): improve creator then executor"
+  ],
+  "state": {
+   "step": 3,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "best_validated_by_type": {
+    "django": 0.216675
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 2,
+   "creator_stall": 1,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 0,
+  "executor_version": 0
+ },
+ {
+  "step": 4,
+  "action": "CoEvolve",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge",
+   "failures remain: evolve creator, then executor"
+  ],
+  "state": {
+   "step": 4,
+   "creator_version": 1,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 0.15,
+   "window_score_by_type": {
+    "sympy": 0.15,
+    "django": 0.15
+   },
+   "best_validated_by_type": {
+    "django": 0.279175
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.5,
+   "recent_executor_gain": 0.0625,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [
+    "sympy"
+   ],
+   "unresolved_failures": [
+    "ZeroLocationIssue",
+    "ZeroLocationIssue",
+    "UnresolvedIssue",
+    "UnresolvedIssue"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_version": 1,
+  "executor_version": 1
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.50; executor evolution expected to help"
+  ],
+  "state": {
+   "step": 5,
+   "creator_version": 2,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 0.075,
+   "window_score_by_type": {
+    "sympy": 0.075,
+    "django": 0.075
+   },
+   "best_validated_by_type": {
+    "django": 0.279175
+   },
+   "rule_coverage": 0.5,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0625,
+   "unresolved_streak": 1,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "sympy"
+   ],
+   "unresolved_failures": [
+    "ZeroLocationIssue",
+    "ZeroLocationIssue",
+    "EmptyPatch",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 2,
+  "executor_version": 1
+ },
+ {
+  "step": 6,
+  "action": "CoEvolve",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge",
+   "failures remain: evolve creator, then executor"
+  ],
+  "state": {
+   "step": 6,
+   "creator_version": 2,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.15,
+   "window_score_by_type": {
+    "sympy": 0.0,
+    "django": 0.3
+   },
+   "best_validated_by_type": {
+    "django": 0.279175,
+    "sympy": 0.1625
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "EmptyPatch",
+    "UnresolvedIssue",
+    "UnresolvedIssue",
+    "WrongFileLocalization"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_version": 2,
+  "executor_version": 2
+ },
+ {
+  "step": 7,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.00; executor evolution expected to help"
+  ],
+  "state": {
+   "step": 7,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.125,
+   "window_score_by_type": {
+    "sympy": 0.013,
+    "django": 0.237
+   },
+   "best_validated_by_type": {
+    "django": 0.279175,
+    "sympy": 0.1625
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.25,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 1,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "EmptyPatch",
+    "UnresolvedIssue",
+    "UnresolvedIssue",
+    "IncompletePatchValidation"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 3,
+  "executor_version": 2
+ },
+ {
+  "step": 8,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (2) / low coverage (0.00): improve creator then executor"
+  ],
+  "state": {
+   "step": 8,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.0875,
+   "window_score_by_type": {
+    "sympy": 0.008,
+    "django": 0.167
+   },
+   "best_validated_by_type": {
+    "django": 0.279175,
+    "sympy": 0.1625
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 2,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "IncompletePatchValidation",
+    "IncompletePatchValidation",
+    "EmptyPatch",
+    "UnresolvedIssue"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_version": 3,
+  "executor_version": 2
+ }
+]

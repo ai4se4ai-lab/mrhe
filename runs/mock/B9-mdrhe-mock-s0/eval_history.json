@@ -1,0 +1,36 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.5,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 0.0
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 1,
+  "version": 1,
+  "score": 1.0,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 4,
+  "version": 2,
+  "score": 0.9672583333333332,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.901775
+  },
+  "validated": true
+ }
+]

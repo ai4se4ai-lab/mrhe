@@ -1,0 +1,452 @@
+[
+ {
+  "step": 1,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": -0.0125,
+    "new_executor": 1
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.1,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.25,
+   "resolved_ids": [],
+   "version": 1,
+   "n": 4,
+   "score": 0.2042,
+   "by_type": {
+    "django": 0.2042
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4957.2,
+   "invalid": 0
+  },
+  "budget_spent": 77.41,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded_transitions": 1,
+   "prompt_chars": 438
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 2
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.5242,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.25,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 4,
+   "score": 0.2042,
+   "by_type": {
+    "django": 0.2042
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 6.5,
+   "tokens": 14932.2,
+   "invalid": 0
+  },
+  "budget_spent": 246.83,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 438
+  }
+ },
+ {
+  "step": 3,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 3
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 3,
+  "window_score": 0.5242,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.25,
+   "resolved_ids": [],
+   "version": 3,
+   "n": 4,
+   "score": 0.2042,
+   "by_type": {
+    "django": 0.2042
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 6.5,
+   "tokens": 14932.2,
+   "invalid": 0
+  },
+  "budget_spent": 480.54,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 438
+  }
+ },
+ {
+  "step": 4,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 4
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 4,
+  "window_score": 0.525,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.125,
+   "resolved_ids": [],
+   "version": 4,
+   "n": 8,
+   "score": 0.2208,
+   "by_type": {
+    "django": 0.2042,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 6.5,
+   "tokens": 16513.4,
+   "invalid": 0
+  },
+  "budget_spent": 950.94,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 438
+  }
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": -0.0708,
+    "new_executor": 5
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 5,
+  "window_score": 0.15,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0,
+   "empty_patch": 0.5,
+   "resolved_ids": [],
+   "version": 5,
+   "n": 8,
+   "score": 0.15,
+   "by_type": {
+    "django": 0.15,
+    "sympy": 0.15
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 7.38,
+   "tokens": 20642.4,
+   "invalid": 0
+  },
+  "budget_spent": 1517.64,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 578
+  }
+ },
+ {
+  "step": 6,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 6
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 6,
+  "window_score": 0.0875,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0,
+   "empty_patch": 0.5,
+   "resolved_ids": [],
+   "version": 6,
+   "n": 8,
+   "score": 0.15,
+   "by_type": {
+    "django": 0.15,
+    "sympy": 0.15
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 7.38,
+   "tokens": 20642.4,
+   "invalid": 0
+  },
+  "budget_spent": 2109.75,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 578
+  }
+ },
+ {
+  "step": 7,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 7
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 7,
+  "window_score": 0.4493,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0,
+   "empty_patch": 0.5,
+   "resolved_ids": [],
+   "version": 7,
+   "n": 8,
+   "score": 0.15,
+   "by_type": {
+    "django": 0.15,
+    "sympy": 0.15
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 7.38,
+   "tokens": 20642.4,
+   "invalid": 0
+  },
+  "budget_spent": 2718.03,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 578
+  }
+ },
+ {
+  "step": 8,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 8
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 8,
+  "window_score": 0.4617,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0,
+   "empty_patch": 0.5,
+   "resolved_ids": [],
+   "version": 8,
+   "n": 8,
+   "score": 0.15,
+   "by_type": {
+    "django": 0.15,
+    "sympy": 0.15
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 7.38,
+   "tokens": 20642.4,
+   "invalid": 0
+  },
+  "budget_spent": 3306.58,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 578
+  }
+ }
+]

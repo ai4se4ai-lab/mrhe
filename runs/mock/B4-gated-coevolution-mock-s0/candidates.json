@@ -1,0 +1,338 @@
+[
+ {
+  "step": 1,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 2,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 159.5,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 3,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.000"
+  ],
+  "creator_version": 0,
+  "cost": 156.66666666666666,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.000"
+  ],
+  "creator_version": 0,
+  "cost": 156.66666666666666,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.000"
+  ],
+  "creator_version": 0,
+  "cost": 156.66666666666666,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 4,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 5,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 6,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 179.0,
+  "problem": "IncorrectAnswer"
+ }
+]

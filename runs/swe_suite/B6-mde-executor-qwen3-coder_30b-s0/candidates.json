@@ -1,0 +1,231 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.012499999999999956,
+  "reasons": [
+   "objective gain +0.012 (focus +0.012) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3587.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3719.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.012499999999999956,
+  "reasons": [
+   "objective gain +0.012 (focus +0.012) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3314.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 4233.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.25,
+  "reasons": [
+   "accepted: gain +0.250, focus gain +0.250"
+  ],
+  "creator_version": 0,
+  "cost": 4025.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.16249999999999998,
+  "reasons": [
+   "objective gain -0.162 (focus -0.162) below 0.020",
+   "overall score decreased -0.162",
+   "preservation obligation violated on django: -0.162"
+  ],
+  "creator_version": 0,
+  "cost": 3465.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.04999999999999999,
+  "reasons": [
+   "overall score decreased -0.050",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 0,
+  "cost": 6760.125,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": -0.0625,
+  "reasons": [
+   "overall score decreased -0.062",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 0,
+  "cost": 4882.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 5437.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.04999999999999999,
+  "reasons": [
+   "overall score decreased -0.050",
+   "preservation obligation violated on django: -0.162"
+  ],
+  "creator_version": 0,
+  "cost": 4632.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.03125,
+  "reasons": [
+   "accepted: gain +0.031, focus gain +0.000"
+  ],
+  "creator_version": 0,
+  "cost": 5556.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.04375000000000001,
+  "reasons": [
+   "accepted: gain +0.044, focus gain +0.087"
+  ],
+  "creator_version": 0,
+  "cost": 5488.375,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.006249999999999978,
+  "reasons": [
+   "objective gain +0.006 (focus +0.013) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 5382.875,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 6212.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus -0.012) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 5373.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.006249999999999978,
+  "reasons": [
+   "objective gain +0.006 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 5262.0,
+  "problem": "UnresolvedIssue"
+ }
+]

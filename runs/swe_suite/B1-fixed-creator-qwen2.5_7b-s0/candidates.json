@@ -1,0 +1,116 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 4961.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 4844.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.14582500000000004,
+  "reasons": [
+   "accepted: gain +0.146, focus gain +0.146"
+  ],
+  "creator_version": 0,
+  "cost": 4985.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 14975.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 14975.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 14975.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 14975.5,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 14975.5,
+  "problem": "WrongFileLocalization"
+ }
+]

@@ -1,0 +1,115 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2926.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2926.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.0625,
+  "reasons": [
+   "accepted: gain +0.062, focus gain +0.062"
+  ],
+  "creator_version": 0,
+  "cost": 3644.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3644.5,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3644.75,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 4844.875,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "overall score decreased -0.006"
+  ],
+  "creator_version": 0,
+  "cost": 4456.375,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.022925,
+  "reasons": [
+   "objective gain -0.023 (focus -0.013) below 0.020",
+   "overall score decreased -0.023"
+  ],
+  "creator_version": 0,
+  "cost": 6438.375,
+  "problem": "UnresolvedIssue"
+ }
+]

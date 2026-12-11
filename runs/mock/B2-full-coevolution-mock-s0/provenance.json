@@ -1,0 +1,181 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "95634c3d100e",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-002",
+   "step": 2,
+   "creator_version": 2,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "95634c3d100e",
+   "target_executor": "34b056c6373c",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-003",
+   "step": 3,
+   "creator_version": 3,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "34b056c6373c",
+   "target_executor": "05b9fbd6e059",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 4,
+   "creator_version": 4,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "05b9fbd6e059",
+   "target_executor": "1b0425d4b9d6",
+   "source_version": 3,
+   "target_version": 4,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-005",
+   "step": 5,
+   "creator_version": 5,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "1b0425d4b9d6",
+   "target_executor": "d646cb43a38e",
+   "source_version": 4,
+   "target_version": 5,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 6,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "d646cb43a38e",
+   "target_executor": "73dfc9ab148a",
+   "source_version": 5,
+   "target_version": 6,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-002"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-003"
+  },
+  "4": {
+   "parent": 3,
+   "ta": "TA-004"
+  },
+  "5": {
+   "parent": 4,
+   "ta": "TA-005"
+  },
+  "6": {
+   "parent": 5,
+   "ta": "TA-006"
+  }
+ },
+ "dependency_edges": []
+}

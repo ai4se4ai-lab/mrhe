@@ -1,0 +1,457 @@
+[
+ {
+  "step": 1,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 4961.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 4613.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 5085.75,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 5092.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.054175,
+  "reasons": [
+   "objective gain -0.054 (focus -0.054) below 0.020",
+   "overall score decreased -0.054"
+  ],
+  "creator_version": 0,
+  "cost": 5369.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 5047.25,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 5092.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.054175,
+  "reasons": [
+   "objective gain -0.054 (focus -0.054) below 0.020",
+   "overall score decreased -0.054"
+  ],
+  "creator_version": 0,
+  "cost": 5369.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.012500000000000011,
+  "reasons": [
+   "objective gain -0.013 (focus -0.013) below 0.020",
+   "overall score decreased -0.013"
+  ],
+  "creator_version": 0,
+  "cost": 4910.75,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.06875,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.069"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.027087499999999987,
+  "reasons": [
+   "objective gain -0.027 (focus -0.054) below 0.020",
+   "overall score decreased -0.027"
+  ],
+  "creator_version": 0,
+  "cost": 6620.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus -0.013) below 0.020",
+   "overall score decreased -0.006",
+   "token cost grew 5.37x"
+  ],
+  "creator_version": 0,
+  "cost": 17565.875,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus -0.013) below 0.020",
+   "overall score decreased -0.006",
+   "token cost grew 5.37x"
+  ],
+  "creator_version": 0,
+  "cost": 17565.875,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.06875,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.069"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus -0.013) below 0.020",
+   "overall score decreased -0.006",
+   "token cost grew 5.37x"
+  ],
+  "creator_version": 0,
+  "cost": 17546.125,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus -0.013) below 0.020",
+   "overall score decreased -0.006"
+  ],
+  "creator_version": 0,
+  "cost": 5540.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.04374999999999998,
+  "reasons": [
+   "objective gain -0.044 (focus -0.013) below 0.020",
+   "overall score decreased -0.044"
+  ],
+  "creator_version": 0,
+  "cost": 5745.125,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 6,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.06875,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.069"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.027087499999999987,
+  "reasons": [
+   "objective gain -0.027 (focus +0.000) below 0.020",
+   "overall score decreased -0.027"
+  ],
+  "creator_version": 0,
+  "cost": 5723.375,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus +0.000) below 0.020",
+   "overall score decreased -0.006",
+   "token cost grew 5.37x"
+  ],
+  "creator_version": 0,
+  "cost": 17565.875,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.03125,
+  "reasons": [
+   "accepted: gain +0.031, focus gain +0.075"
+  ],
+  "creator_version": 0,
+  "cost": 5813.125,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.06875,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.069"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 18875.625,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 18971.25,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 18875.625,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.06875,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.069"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020",
+   "token cost grew 3.60x"
+  ],
+  "creator_version": 0,
+  "cost": 20921.625,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 19081.625,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 19110.625,
+  "problem": "EmptyPatch"
+ }
+]

@@ -1,0 +1,1928 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-002",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "R_tune:capability=QueryGeneration|key=n_queries|value=2@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=QueryGeneration|key=n_queries|value=2",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "n_queries",
+       "value": 2
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateQuery"
+   },
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "99b3dbe858ae",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "MultiConstraintFailure"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00004",
+    "EV-00006"
+   ],
+   "validation": {
+    "gain": 0.25,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.5
+    },
+    "reasons": [
+     "accepted: gain +0.250, focus gain +0.500"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "MultiConstraintFailure",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.88,
+    "tokens_delta": 33.4,
+    "dev": {
+     "version": 1,
+     "n": 8,
+     "score": 1.0,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 1.88,
+     "llm_calls": 2.0,
+     "tokens": 323.2,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='n_queries', value=2)",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 5,
+   "creator_version": 3,
+   "rule_key": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 6
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "RetrieveDocuments"
+   },
+   "source_executor": "99b3dbe858ae",
+   "target_executor": "ddc440d93115",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "UnverifiedEvidence"
+   ],
+   "evidence": [
+    "EV-00058",
+    "EV-00059"
+   ],
+   "validation": {
+    "gain": 0.0482,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.145
+    },
+    "reasons": [
+     "accepted: gain +0.048, focus gain +0.145"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 1.5,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.5,
+     "obs.search_budget_used": 0.075,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.5,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.5,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "UnverifiedEvidence",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 69.9,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9673,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9018
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 1.58,
+     "llm_calls": 2.0,
+     "tokens": 385.1,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=6)",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 4,
+   "rule_key": "R_tune:capability=QueryGeneration|key=n_queries|value=3@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=QueryGeneration|key=n_queries|value=3",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "n_queries",
+       "value": 3
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateQuery"
+   },
+   "source_executor": "ddc440d93115",
+   "target_executor": "18f650d764ab",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "UnverifiedEvidence"
+   ],
+   "evidence": [
+    "EV-00092"
+   ],
+   "validation": {
+    "gain": 0.0116,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.035
+    },
+    "reasons": [
+     "accepted: gain +0.012, focus gain +0.035"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 6.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "UnverifiedEvidence",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 1.42,
+    "tokens_delta": 49.7,
+    "dev": {
+     "version": 3,
+     "n": 12,
+     "score": 0.9788,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9365
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.0,
+     "llm_calls": 2.0,
+     "tokens": 434.8,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='n_queries', value=3)",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 6
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "RetrieveDocuments"
+   },
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "b0ede82f1076",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "MultiConstraintFailure"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00004",
+    "EV-00006"
+   ],
+   "validation": {
+    "gain": 0.125,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.25
+    },
+    "reasons": [
+     "accepted: gain +0.125, focus gain +0.250"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "MultiConstraintFailure",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 66.5,
+    "dev": {
+     "version": 1,
+     "n": 8,
+     "score": 0.875,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.75
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 1.0,
+     "llm_calls": 2.0,
+     "tokens": 356.4,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=6)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-003",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "R_insert:anchor=QueryGeneration|capability=QueryExpansion|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=QueryGeneration|capability=QueryExpansion|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "QueryExpansion",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "QueryExpansionStep",
+       "capability": "QueryExpansion"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:QueryExpansion"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "GenerateQuery",
+    "$new": "QueryExpansionStep"
+   },
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "883902d3304f",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "MultiConstraintFailure"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00004",
+    "EV-00006"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "MultiConstraintFailure",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 2.0,
+    "tokens_delta": 219.6,
+    "dev": {
+     "version": 1,
+     "n": 8,
+     "score": 0.75,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.5
+     },
+     "evidence_recall": 0.875,
+     "search_calls": 3.0,
+     "llm_calls": 3.0,
+     "tokens": 509.5,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='QueryExpansionStep', capability='QueryExpansion')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "QueryExpansionStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-005",
+   "step": 5,
+   "creator_version": 3,
+   "rule_key": "R_tune:capability=QueryGeneration|key=n_queries|value=3@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=QueryGeneration|key=n_queries|value=3",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "n_queries",
+       "value": 3
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateQuery"
+   },
+   "source_executor": "99b3dbe858ae",
+   "target_executor": "90473fd5023a",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "UnverifiedEvidence"
+   ],
+   "evidence": [
+    "EV-00058",
+    "EV-00059"
+   ],
+   "validation": {
+    "gain": 0.0167,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.05
+    },
+    "reasons": [
+     "accepted: gain +0.017, focus gain +0.050"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 1.5,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.5,
+     "obs.search_budget_used": 0.075,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.5,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.5,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "UnverifiedEvidence",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 1.42,
+    "tokens_delta": 43.6,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9357,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8071
+     },
+     "evidence_recall": 0.8737,
+     "search_calls": 3.0,
+     "llm_calls": 2.0,
+     "tokens": 358.8,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='n_queries', value=3)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-007",
+   "step": 7,
+   "creator_version": 5,
+   "rule_key": "R_tune:capability=QueryGeneration|key=n_queries|value=2@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=QueryGeneration|key=n_queries|value=2",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "n_queries",
+       "value": 2
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateQuery"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "92e29d2f7315",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00113"
+   ],
+   "validation": {
+    "gain": -0.0116,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": -0.035
+    },
+    "reasons": [
+     "objective gain -0.012 (focus +0.000) below 0.020",
+     "overall score decreased -0.012"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 10.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": -1.42,
+    "tokens_delta": -49.7,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.9673,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9018
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 1.58,
+     "llm_calls": 2.0,
+     "tokens": 385.1,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='n_queries', value=2)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-008",
+   "step": 7,
+   "creator_version": 5,
+   "rule_key": "R_prompt:capability=AnswerSynthesis@v1",
+   "rule_snapshot": {
+    "id": "R_prompt:capability=AnswerSynthesis",
+    "name": "RefinePrompt",
+    "version": 1,
+    "kind": "specific",
+    "description": "Append guidance to the instruction of the state performing a capability.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "append_instruction",
+      "target": "s",
+      "args": {
+       "text": "Ensure that all constraints mentioned in the original question are explicitly satisfied in your final answer. Double-check that each piece of information requested is correctly attributed to the appropriate entity or time period."
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_prompt@v1",
+    "parent": "R_prompt@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateAnswer"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "f7d95238cba1",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00113"
+   ],
+   "validation": {
+    "gain": -0.0833,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": -0.25,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain -0.083 (focus -0.250) below 0.020",
+     "overall score decreased -0.083",
+     "preservation obligation violated on multi_constraint: -0.250"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 10.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_prompt@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 36.0,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.8955,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.75,
+      "enumeration": 0.9365
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.0,
+     "llm_calls": 2.0,
+     "tokens": 470.8,
+     "invalid": 0
+    },
+    "summary": "RefinePrompt: append_instruction(s, text='Ensure that all constraints mentioned in the original question are explicitly satisfied in your final answer. Double-check that each piece of information requested is correctly attributed to the appropriate entity or time period.')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-009",
+   "step": 7,
+   "creator_version": 5,
+   "rule_key": "R_tune:capability=AnswerSynthesis|key=max_docs|value=12@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=AnswerSynthesis|key=max_docs|value=12",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "max_docs",
+       "value": 12
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateAnswer"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "67b99907a5e6",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00113"
+   ],
+   "validation": {
+    "gain": 0.0093,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.028
+    },
+    "reasons": [
+     "objective gain +0.009 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 10.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 27.9,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.9881,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9643
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.0,
+     "llm_calls": 2.0,
+     "tokens": 462.7,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='max_docs', value=12)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-010",
+   "step": 8,
+   "creator_version": 5,
+   "rule_key": "R_insert:anchor=AnswerSynthesis|capability=EvidenceVerification|instruction=|position=before@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=AnswerSynthesis|capability=EvidenceVerification|instruction=|position=before",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "EvidenceVerification",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_before",
+      "target": "anchor",
+      "args": {
+       "name": "EvidenceVerificationStep",
+       "capability": "EvidenceVerification"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:EvidenceVerification"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "GenerateAnswer",
+    "$new": "EvidenceVerificationStep"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "34751a0a4f37",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00113"
+   ],
+   "validation": {
+    "gain": 0.0003,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.001
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 10.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 529.2,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.9792,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9375
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.0,
+     "llm_calls": 3.0,
+     "tokens": 964.0,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_before(anchor, name='EvidenceVerificationStep', capability='EvidenceVerification')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "EvidenceVerificationStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-011",
+   "step": 9,
+   "creator_version": 6,
+   "rule_key": "R4@v1",
+   "rule_snapshot": {
+    "id": "R4",
+    "name": "InsertCoverageEstimationForEnumeration",
+    "version": 1,
+    "kind": "specific",
+    "description": "Add coverage estimation for enumeration tasks to ensure all items are found before answering, especially when evidence is incomplete.",
+    "addresses": [
+     "IncorrectAnswer"
+    ],
+    "pattern": [
+     {
+      "var": "r",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "a",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "c0",
+      "capability": "CoverageEstimation",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.enumeration",
+      "op": "==",
+      "value": true
+     },
+     {
+      "feature": "task.multi_constraint",
+      "op": "==",
+      "value": false
+     }
+    ],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "r",
+      "args": {
+       "name": "EstimateCoverage",
+       "capability": "CoverageEstimation",
+       "params": {
+        "max_rounds": 3
+       },
+       "bind": "c"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "c",
+      "args": {
+       "to": "r",
+       "guard": "coverage_insufficient and budget_available"
+      }
+     },
+     {
+      "op": "set_param",
+      "target": "a",
+      "args": {
+       "key": "max_docs",
+       "value": 20
+      }
+     }
+    ],
+    "postconditions": [
+     "precedes:EvidenceRetrieval:CoverageEstimation",
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SynthesizeRule",
+    "parent": null,
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "r": "RetrieveDocuments",
+    "a": "GenerateAnswer",
+    "c": "EstimateCoverage"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "594732a287a2",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00152",
+    "EV-00170",
+    "EV-00171"
+   ],
+   "validation": {
+    "gain": 0.0119,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.036
+    },
+    "reasons": [
+     "token cost grew 3.55x"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 7.333,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.667,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R4@v1",
+    "source": "library",
+    "search_calls_delta": 2.17,
+    "tokens_delta": 1109.3,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.9907,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.9722
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 5.17,
+     "llm_calls": 4.17,
+     "tokens": 1544.1,
+     "invalid": 0
+    },
+    "summary": "InsertCoverageEstimationForEnumeration: insert_after(r, name='EstimateCoverage', capability='CoverageEstimation', params={'max_rounds': 3}, bind='c'); add_transition(c, to='r', guard='coverage_insufficient and budget_available'); set_param(a, key='max_docs', value=20)"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "EstimateCoverage",
+    "EstimateCoverage->RetrieveDocuments"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-012",
+   "step": 10,
+   "creator_version": 6,
+   "rule_key": "R_insert:anchor=EvidenceRetrieval|capability=CoverageEstimation|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=EvidenceRetrieval|capability=CoverageEstimation|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "CoverageEstimation",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "CoverageEstimationStep",
+       "capability": "CoverageEstimation",
+       "params": {
+        "max_rounds": 3
+       }
+      }
+     }
+    ],
+    "postconditions": [
+     "has:CoverageEstimation"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "RetrieveDocuments",
+    "$new": "CoverageEstimationStep"
+   },
+   "source_executor": "18f650d764ab",
+   "target_executor": "b2ef517314b6",
+   "source_version": 3,
+   "target_version": null,
+   "motivation": [
+    "UnverifiedAnswer"
+   ],
+   "evidence": [
+    "EV-00170",
+    "EV-00171",
+    "EV-00187"
+   ],
+   "validation": {
+    "gain": -0.0714,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": -0.25,
+     "enumeration": 0.036
+    },
+    "reasons": [
+     "overall score decreased -0.071",
+     "preservation obligation violated on multi_constraint: -0.250"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 3.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 3.0,
+     "obs.search_budget_used": 0.15,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 7.333,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.667,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "UnverifiedAnswer",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 427.2,
+    "dev": {
+     "version": 4,
+     "n": 12,
+     "score": 0.9074,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.75,
+      "enumeration": 0.9722
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.0,
+     "llm_calls": 3.0,
+     "tokens": 862.0,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='CoverageEstimationStep', capability='CoverageEstimation', params={'max_rounds': 3})"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "CoverageEstimationStep"
+   ],
+   "status": "rejected"
+  }
+ ],
+ "hot_applications": [
+  {
+   "id": "HA-001",
+   "step": 1,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D4"
+   ],
+   "creator_from": 0,
+   "creator_to": 1,
+   "rationale": "AnalyzeMultiConstraintFailure: task.multi_constraint == True AND oracle.evidence_recall < 1.0 AND oracle.score < 1.0 (support 3, precision 1.00, newly explained 3) | preserves 0/0 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-002",
+   "step": 2,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-002",
+    "R_tune:capability=QueryGeneration|key=n_queries|value=2@v1"
+   ],
+   "outputs": [
+    "R1@v1"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "reify R_tune:capability=QueryGeneration|key=n_queries|value=2@v1 applied in TA-002 as reusable rule SetNQueries2OnQueryGeneration | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-003",
+   "step": 2,
+   "hot": "TuneSelectionPolicy",
+   "inputs": [
+    "selection"
+   ],
+   "outputs": [
+    "selection:hybrid"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "1 validated reusable rules available: rank them before asking the LLM | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-004",
+   "step": 5,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D5"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "AnalyzeUnverifiedEvidence: obs.verification_performed == False AND oracle.evidence_recall < 1.0 AND oracle.score < 1.0 (support 5, precision 1.00, newly explained 2) | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-005",
+   "step": 6,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-004",
+    "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1"
+   ],
+   "outputs": [
+    "R2@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "reify R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1 applied in TA-004 as reusable rule SetTopK6OnEvidenceRetrieval | preserves 2/2 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-006",
+   "step": 7,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-006",
+    "R_tune:capability=QueryGeneration|key=n_queries|value=3@v1"
+   ],
+   "outputs": [
+    "R3@v1"
+   ],
+   "creator_from": 4,
+   "creator_to": 5,
+   "rationale": "reify R_tune:capability=QueryGeneration|key=n_queries|value=3@v1 applied in TA-006 as reusable rule SetNQueries3OnQueryGeneration | preserves 3/3 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-007",
+   "step": 7,
+   "hot": "IntroduceValidation",
+   "inputs": [
+    "R3@v1"
+   ],
+   "outputs": [
+    "R3@v2"
+   ],
+   "creator_from": 4,
+   "creator_to": 5,
+   "rationale": "SetNQueries3OnQueryGeneration increased search calls by 1.4; bound future increases | preserves 3/3 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-008",
+   "step": 9,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D6"
+   ],
+   "creator_from": 5,
+   "creator_to": 6,
+   "rationale": "AnalyzeUnverifiedAnswer: obs.verification_performed == False AND oracle.synthesis_error == True AND oracle.score < 1.0 (support 4, precision 1.00, newly explained 4) | preserves 3/3 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-009",
+   "step": 9,
+   "hot": "SynthesizeRule",
+   "inputs": [
+    "IncorrectAnswer"
+   ],
+   "outputs": [
+    "R4@v1"
+   ],
+   "creator_from": 5,
+   "creator_to": 6,
+   "rationale": "new rule InsertCoverageEstimationForEnumeration for unresolved IncorrectAnswer | preserves 3/3 validated improvements",
+   "status": "accepted"
+  }
+ ],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-002"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-004"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-006"
+  }
+ },
+ "dependency_edges": []
+}

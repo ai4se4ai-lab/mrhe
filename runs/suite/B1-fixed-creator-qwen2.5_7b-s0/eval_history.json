@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.75,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 0.5
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 1,
+  "version": 1,
+  "score": 1.0,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 5,
+  "version": 2,
+  "score": 0.933925,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.801775
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 6,
+  "version": 3,
+  "score": 0.933925,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.801775
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 7,
+  "version": 4,
+  "score": 0.9788333333333333,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.9365
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 8,
+  "version": 5,
+  "score": 0.9788333333333333,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.9365
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 9,
+  "version": 6,
+  "score": 0.9788333333333333,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.9365
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 10,
+  "version": 7,
+  "score": 0.9788333333333333,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0,
+   "enumeration": 0.9365
+  },
+  "validated": true
+ }
+]

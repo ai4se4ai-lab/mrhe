@@ -1,0 +1,148 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.26249999999999996,
+  "reasons": [
+   "accepted: gain +0.262, focus gain +0.262"
+  ],
+  "creator_version": 0,
+  "cost": 6363.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": -0.11249999999999993,
+  "reasons": [
+   "objective gain -0.112 (focus -0.112) below 0.020",
+   "overall score decreased -0.112",
+   "preservation obligation violated on django: -0.112"
+  ],
+  "creator_version": 0,
+  "cost": 17970.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.11249999999999993,
+  "reasons": [
+   "accepted: gain +0.112, focus gain +0.112"
+  ],
+  "creator_version": 0,
+  "cost": 7391.25,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": -0.09375,
+  "reasons": [
+   "objective gain -0.094 (focus -0.012) below 0.020",
+   "overall score decreased -0.094",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 0,
+  "cost": 19107.875,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": -0.08125000000000004,
+  "reasons": [
+   "objective gain -0.081 (focus -0.163) below 0.020",
+   "overall score decreased -0.081",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 9182.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.03125,
+  "reasons": [
+   "accepted: gain +0.031, focus gain +0.062"
+  ],
+  "creator_version": 0,
+  "cost": 28851.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.050000000000000044,
+  "reasons": [
+   "accepted: gain +0.050, focus gain +0.000"
+  ],
+  "creator_version": 0,
+  "cost": 22056.625,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "unloadable harness: could not parse JSON from LLM output: '{\\n    \"harness\": {\\n        \"id\": \"RepairAgent\",\\n        \"version\": 8,\\n       "
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "unloadable harness: could not parse JSON from LLM output: '{\\n    \"harness\": {\\n        \"id\": \"RepairAgent\",\\n        \"version\": 8,\\n       "
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "unloadable harness: could not parse JSON from LLM output: '{\\n    \"harness\": {\\n        \"id\": \"RepairAgent\",\\n        \"version\": 8,\\n       "
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ }
+]

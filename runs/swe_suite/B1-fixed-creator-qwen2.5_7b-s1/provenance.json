@@ -1,0 +1,237 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "2ac7208b4003",
+   "target_executor": "6ae6e4a52e3c",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.012500000000000011,
+    "rationale": "The improved harness includes a new 'IssueAnalysis' state to ensure that the root cause and fix plan are properly analyzed before generating a patch. This should help in addressing issues more accurat",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-002",
+   "step": 2,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "6ae6e4a52e3c",
+   "target_executor": "00ff60864025",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness includes a loop between PatchValidation and PatchGeneration to handle cases where the generated patch is invalid. This ensures that the agent can refine its patch until a valid on",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-003",
+   "step": 3,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "00ff60864025",
+   "target_executor": "301ea32d10fa",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original workflow but adds a new state 'PickFile' to ensure that the correct files are selected for editing. This addresses the 'WrongFileLocalization' issue by prov",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 4,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "301ea32d10fa",
+   "target_executor": "b03ff88d7227",
+   "source_version": 3,
+   "target_version": 4,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness includes a new state 'ElementLocalization' to ensure that the correct elements within the selected files are identified for editing. This should help in addressing the 'WrongFileL",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-005",
+   "step": 5,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "b03ff88d7227",
+   "target_executor": "c078e481beae",
+   "source_version": 4,
+   "target_version": 5,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.0708375,
+    "rationale": "The improved harness focuses on ensuring that the generated patch addresses the issue by incorporating a more detailed analysis of the issue and ensuring that the patch maintains test coverage. This i",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "c078e481beae",
+   "target_executor": "24c83e6d8deb",
+   "source_version": 5,
+   "target_version": 6,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improvements focus on ensuring that the correct files are selected for editing and that the generated patches address the issues. The 'PickFile' state now uses the 'FileLocalization' capability, w",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-007",
+   "step": 7,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "24c83e6d8deb",
+   "target_executor": "9fbeac10f84b",
+   "source_version": 6,
+   "target_version": 7,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness includes a new state 'IssueAnalysis' to ensure the root cause and fix plan are thoroughly analyzed. This state will help in generating more accurate patches, especially for comple",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-008",
+   "step": 8,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "9fbeac10f84b",
+   "target_executor": "99553dd26708",
+   "source_version": 7,
+   "target_version": 8,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improvements focus on addressing the observed issues by enhancing the FileLocalization and PatchGeneration steps. Specifically, the FileLocalization step now includes a guard to ensure that the se",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-002"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-003"
+  },
+  "4": {
+   "parent": 3,
+   "ta": "TA-004"
+  },
+  "5": {
+   "parent": 4,
+   "ta": "TA-005"
+  },
+  "6": {
+   "parent": 5,
+   "ta": "TA-006"
+  },
+  "7": {
+   "parent": 6,
+   "ta": "TA-007"
+  },
+  "8": {
+   "parent": 7,
+   "ta": "TA-008"
+  }
+ },
+ "dependency_edges": []
+}

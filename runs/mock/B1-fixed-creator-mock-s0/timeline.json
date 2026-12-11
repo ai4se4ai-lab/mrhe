@@ -1,0 +1,282 @@
+[
+ {
+  "step": 1,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 1
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.3333,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 0.5,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 159.5,
+   "invalid": 0
+  },
+  "budget_spent": 7.66,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 2
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.3333,
+  "dev": {
+   "version": 2,
+   "n": 8,
+   "score": 0.5,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 183.4,
+   "invalid": 0
+  },
+  "budget_spent": 15.31,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 3,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 3
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 3,
+  "window_score": 0.9524,
+  "dev": {
+   "version": 3,
+   "n": 12,
+   "score": 0.6339,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 189.7,
+   "invalid": 0
+  },
+  "budget_spent": 26.17,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 4,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 4
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 4,
+  "window_score": 0.5,
+  "dev": {
+   "version": 4,
+   "n": 12,
+   "score": 0.6339,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9833,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 189.7,
+   "invalid": 0
+  },
+  "budget_spent": 36.86,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 5
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 5,
+  "window_score": 0.7762,
+  "dev": {
+   "version": 5,
+   "n": 12,
+   "score": 0.6339,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 189.7,
+   "invalid": 0
+  },
+  "budget_spent": 47.69,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 6,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 6
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 6,
+  "window_score": 0.7762,
+  "dev": {
+   "version": 6,
+   "n": 12,
+   "score": 0.6339,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 189.7,
+   "invalid": 0
+  },
+  "budget_spent": 58.54,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 5,
+   "transitions": 4,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ }
+]

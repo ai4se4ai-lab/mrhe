@@ -1,0 +1,41 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 3,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "95634c3d100e",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.048216666666666574,
+    "rationale": "retrieve more documents",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  }
+ },
+ "dependency_edges": []
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2926.25,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.03125,
+  "reasons": [
+   "accepted: gain +0.031, focus gain +0.062"
+  ],
+  "creator_version": 0,
+  "cost": 4054.875,
+  "problem": "UnresolvedIssue"
+ }
+]

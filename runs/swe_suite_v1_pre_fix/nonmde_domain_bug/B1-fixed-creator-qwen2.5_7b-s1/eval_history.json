@@ -1,0 +1,12 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.216675,
+  "by_type": {
+   "django": 0.216675
+  },
+  "validated": true
+ }
+]

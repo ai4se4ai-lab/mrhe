@@ -1,0 +1,392 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.5,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.500 (focus -0.500) below 0.020",
+   "overall score decreased -0.500",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "no harness in reply"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.2625,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.263 (focus -0.500) below 0.020",
+   "overall score decreased -0.263",
+   "preservation obligation violated on django: -0.500"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ }
+]

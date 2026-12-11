@@ -1,0 +1,464 @@
+[
+ {
+  "step": 1,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": -0.0125,
+    "new_executor": 1
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.025,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.25,
+   "resolved_ids": [],
+   "version": 1,
+   "n": 4,
+   "score": 0.2042,
+   "by_type": {
+    "django": 0.2042
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4961.5,
+   "invalid": 0
+  },
+  "budget_spent": 77.32,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded_transitions": 1,
+   "prompt_chars": 370
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": -0.0125,
+    "new_executor": 2
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.2118,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.5,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 4,
+   "score": 0.1917,
+   "by_type": {
+    "django": 0.1917
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4844.5,
+   "invalid": 0
+  },
+  "budget_spent": 171.35,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded_transitions": 1,
+   "prompt_chars": 544
+  }
+ },
+ {
+  "step": 3,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.1458,
+    "new_executor": 3
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 3,
+  "window_score": 0.0125,
+  "dev": {
+   "resolved": 0.25,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.25,
+   "empty_patch": 0.25,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 3,
+   "n": 4,
+   "score": 0.3375,
+   "by_type": {
+    "django": 0.3375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4985.5,
+   "invalid": 0
+  },
+  "budget_spent": 265.1,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded_transitions": 1,
+   "prompt_chars": 840
+  }
+ },
+ {
+  "step": 4,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 4
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 4,
+  "window_score": 0.4625,
+  "dev": {
+   "resolved": 0.125,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.125,
+   "empty_patch": 0.125,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 4,
+   "n": 8,
+   "score": 0.2875,
+   "by_type": {
+    "django": 0.3375,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 5.62,
+   "tokens": 14975.5,
+   "invalid": 0
+  },
+  "budget_spent": 582.53,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 840
+  }
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 5
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 5,
+  "window_score": 0.0875,
+  "dev": {
+   "resolved": 0.125,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.125,
+   "empty_patch": 0.125,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 5,
+   "n": 8,
+   "score": 0.2875,
+   "by_type": {
+    "django": 0.3375,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 5.62,
+   "tokens": 14975.5,
+   "invalid": 0
+  },
+  "budget_spent": 1041.96,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 840
+  }
+ },
+ {
+  "step": 6,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 6
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 6,
+  "window_score": 0.4,
+  "dev": {
+   "resolved": 0.125,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.125,
+   "empty_patch": 0.125,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 6,
+   "n": 8,
+   "score": 0.2875,
+   "by_type": {
+    "django": 0.3375,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 5.62,
+   "tokens": 14975.5,
+   "invalid": 0
+  },
+  "budget_spent": 1484.13,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 840
+  }
+ },
+ {
+  "step": 7,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 7
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 7,
+  "window_score": 0.2625,
+  "dev": {
+   "resolved": 0.125,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.125,
+   "empty_patch": 0.125,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 7,
+   "n": 8,
+   "score": 0.2875,
+   "by_type": {
+    "django": 0.3375,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 5.62,
+   "tokens": 14975.5,
+   "invalid": 0
+  },
+  "budget_spent": 1899.51,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 840
+  }
+ },
+ {
+  "step": 8,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "gain": 0.0,
+    "new_executor": 8
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 8,
+  "window_score": 0.2625,
+  "dev": {
+   "resolved": 0.125,
+   "resolved_n": 1,
+   "resolved_by_type": {
+    "django": 0.25,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.625,
+   "file_hit": 0.625,
+   "f2p_frac": 0.125,
+   "empty_patch": 0.125,
+   "resolved_ids": [
+    "django__django-11099"
+   ],
+   "version": 8,
+   "n": 8,
+   "score": 0.2875,
+   "by_type": {
+    "django": 0.3375,
+    "sympy": 0.2375
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 5.62,
+   "tokens": 14975.5,
+   "invalid": 0
+  },
+  "budget_spent": 2343.09,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded_transitions": 2,
+   "prompt_chars": 840
+  }
+ }
+]

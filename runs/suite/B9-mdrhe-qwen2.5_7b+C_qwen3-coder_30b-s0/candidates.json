@@ -1,0 +1,174 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.125,
+  "reasons": [
+   "accepted: gain +0.125, focus gain +0.250"
+  ],
+  "creator_version": 1,
+  "cost": 356.375,
+  "problem": "MultiConstraintFailure"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.25,
+  "reasons": [
+   "accepted: gain +0.250, focus gain +0.500"
+  ],
+  "creator_version": 1,
+  "cost": 323.25,
+  "problem": "MultiConstraintFailure"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 1,
+  "cost": 509.5,
+  "problem": "MultiConstraintFailure"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.145"
+  ],
+  "creator_version": 3,
+  "cost": 385.0833333333333,
+  "problem": "UnverifiedEvidence"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.01666666666666672,
+  "reasons": [
+   "accepted: gain +0.017, focus gain +0.050"
+  ],
+  "creator_version": 3,
+  "cost": 358.75,
+  "problem": "UnverifiedEvidence"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.011575000000000113,
+  "reasons": [
+   "accepted: gain +0.012, focus gain +0.035"
+  ],
+  "creator_version": 4,
+  "cost": 434.75,
+  "problem": "UnverifiedEvidence"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": -0.011575000000000113,
+  "reasons": [
+   "objective gain -0.012 (focus +0.000) below 0.020",
+   "overall score decreased -0.012"
+  ],
+  "creator_version": 5,
+  "cost": 385.0833333333333,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_prompt@v1",
+  "accepted": false,
+  "gain": -0.08333333333333326,
+  "reasons": [
+   "objective gain -0.083 (focus -0.250) below 0.020",
+   "overall score decreased -0.083",
+   "preservation obligation violated on multi_constraint: -0.250"
+  ],
+  "creator_version": 5,
+  "cost": 470.75,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.009258333333333257,
+  "reasons": [
+   "objective gain +0.009 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 5,
+  "cost": 462.6666666666667,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0003333333333332966,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 5,
+  "cost": 964.0,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 9,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R4@v1",
+  "accepted": false,
+  "gain": 0.011908333333333299,
+  "reasons": [
+   "token cost grew 3.55x"
+  ],
+  "creator_version": 6,
+  "cost": 1544.0833333333333,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 10,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.07142500000000007,
+  "reasons": [
+   "overall score decreased -0.071",
+   "preservation obligation violated on multi_constraint: -0.250"
+  ],
+  "creator_version": 6,
+  "cost": 862.0,
+  "problem": "UnverifiedAnswer"
+ }
+]

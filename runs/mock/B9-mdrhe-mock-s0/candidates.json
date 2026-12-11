@@ -1,0 +1,128 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.5,
+  "reasons": [
+   "accepted: gain +0.500, focus gain +1.000"
+  ],
+  "creator_version": 1,
+  "cost": 226.375,
+  "problem": "UnverifiedMultiConstraint"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.375,
+  "reasons": [
+   "accepted: gain +0.375, focus gain +0.750"
+  ],
+  "creator_version": 1,
+  "cost": 230.75,
+  "problem": "UnverifiedMultiConstraint"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 1,
+  "cost": 159.5,
+  "problem": "UnverifiedMultiConstraint"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 2,
+  "cost": 356.25,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.145"
+  ],
+  "creator_version": 2,
+  "cost": 248.83333333333334,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.048216666666666574,
+  "reasons": [
+   "accepted: gain +0.048, focus gain +0.145"
+  ],
+  "creator_version": 2,
+  "cost": 241.83333333333334,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 3,
+  "cost": 430.5833333333333,
+  "problem": "IncompleteCoverage"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 3,
+  "cost": 241.83333333333334,
+  "problem": "IncompleteCoverage"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R3@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 4,
+  "cost": 430.5833333333333,
+  "problem": "IncompleteCoverage"
+ }
+]

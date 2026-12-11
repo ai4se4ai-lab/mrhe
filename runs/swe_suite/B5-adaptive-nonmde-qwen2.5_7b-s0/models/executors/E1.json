@@ -1,0 +1,135 @@
+{
+ "id": "RepairAgent",
+ "version": 1,
+ "architecture": "swe_pipeline",
+ "workflow": {
+  "initial": "ReadIssue",
+  "states": [
+   {
+    "name": "ReadIssue",
+    "capability": "Intake",
+    "instruction": "Read the issue description and any provided code snippets.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "SearchCode",
+    "capability": "CodeSearch",
+    "instruction": "Search for relevant code files that might contain the issue.",
+    "params": {
+     "top_k": 10,
+     "use_issue_paths": "yes"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "PickFile",
+    "capability": "FileLocalization",
+    "instruction": "Select the most relevant files to edit based on the search results.",
+    "params": {
+     "n_files": 1
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ReadCode",
+    "capability": "ContextRetrieval",
+    "instruction": "Read the selected code files and extract the relevant context.",
+    "params": {
+     "context_lines": 40,
+     "max_chars": 8000
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "IssueAnalysis",
+    "capability": "IssueAnalysis",
+    "instruction": "Analyze the issue and determine the root cause and fix plan.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "WritePatch",
+    "capability": "PatchGeneration",
+    "instruction": "Generate a patch based on the determined fix plan.",
+    "params": {
+     "max_edits": 3
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "PatchValidation",
+    "capability": "PatchValidation",
+    "instruction": "Validate the generated patch to ensure it applies and compiles.",
+    "params": {
+     "check": "compile"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Submit",
+    "capability": "Deliver",
+    "instruction": "Submit the validated patch for review.",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "ReadIssue",
+    "target": "SearchCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "SearchCode",
+    "target": "PickFile",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "PickFile",
+    "target": "ReadCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "ReadCode",
+    "target": "IssueAnalysis",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "IssueAnalysis",
+    "target": "WritePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "WritePatch",
+    "target": "PatchValidation",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "PatchValidation",
+    "target": "Submit",
+    "guard": "patch_valid and budget_available",
+    "introduced_by": null
+   }
+  ]
+ },
+ "tools": [
+  "RepositoryAccess"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 20,
+  "max_steps": 30,
+  "max_llm_calls": 12,
+  "require_verification": false
+ },
+ "metadata": {
+  "domain": "swe"
+ }
+}

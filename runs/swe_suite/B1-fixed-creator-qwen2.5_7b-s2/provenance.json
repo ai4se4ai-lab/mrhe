@@ -1,0 +1,237 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "2ac7208b4003",
+   "target_executor": "b228cecdc5a2",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.012500000000000011,
+    "rationale": "The improved harness includes a new state 'IssueAnalysis' to ensure the root cause and fix plan are properly analyzed before generating a patch. This helps in addressing the 'EmptyPatch' and 'WrongFil",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-002",
+   "step": 2,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "b228cecdc5a2",
+   "target_executor": "682f8e48c7c4",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original workflow but adds a new state 'ReevaluateFileSelection' to address the issue of wrong file localization. This state will be triggered when the PatchValidati",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-003",
+   "step": 3,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "682f8e48c7c4",
+   "target_executor": "8381a4ce286c",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness includes a new state 'PickFile' to ensure that the most relevant files are selected for editing. This state uses the 'FileLocalization' capability to choose the files based on the",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 4,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "8381a4ce286c",
+   "target_executor": "cb15f7b52a41",
+   "source_version": 3,
+   "target_version": 4,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original workflow but adds a new state 'ElementLocalization' to ensure that the correct elements within the selected files are targeted for modification. This state ",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-005",
+   "step": 5,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "cb15f7b52a41",
+   "target_executor": "a2b7d6596de8",
+   "source_version": 4,
+   "target_version": 5,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improvements to the harness focus on enhancing the PatchGeneration and PatchValidation steps to ensure that the generated patches are more likely to resolve the issues. Specifically, the PatchGene",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "a2b7d6596de8",
+   "target_executor": "f26fdb713216",
+   "source_version": 5,
+   "target_version": 6,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improvements to the harness focus on ensuring that the generated patches are more likely to resolve the issues. Specifically, the changes include adding a guard condition to the PatchValidation st",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-007",
+   "step": 7,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "f26fdb713216",
+   "target_executor": "b6fbcf405146",
+   "source_version": 6,
+   "target_version": 7,
+   "motivation": [
+    "WrongFileLocalization"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness includes a new state 'PickFile' to ensure that the correct files are selected for editing. This state uses the 'FileLocalization' capability to choose the most relevant files base",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-008",
+   "step": 8,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "b6fbcf405146",
+   "target_executor": "ab52aff27354",
+   "source_version": 7,
+   "target_version": 8,
+   "motivation": [
+    "EmptyPatch"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improvements to the harness focus on addressing the issues of generating empty patches and unresolved issues. The key changes include adding a guard to ensure that the PatchValidation state only t",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-002"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-003"
+  },
+  "4": {
+   "parent": 3,
+   "ta": "TA-004"
+  },
+  "5": {
+   "parent": 4,
+   "ta": "TA-005"
+  },
+  "6": {
+   "parent": 5,
+   "ta": "TA-006"
+  },
+  "7": {
+   "parent": 6,
+   "ta": "TA-007"
+  },
+  "8": {
+   "parent": 7,
+   "ta": "TA-008"
+  }
+ },
+ "dependency_edges": []
+}

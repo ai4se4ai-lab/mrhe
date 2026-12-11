@@ -1,0 +1,387 @@
+[
+ {
+  "step": 1,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.216675,
+  "reasons": [
+   "4 executions with invalid harness",
+   "objective gain -0.217 (focus -0.217) below 0.020",
+   "overall score decreased -0.217",
+   "preservation obligation violated on django: -0.217"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.217) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 6,
+  "kind": "creator",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "portfolio gain 0.000 vs 0.000"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": null
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.163) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.163) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": false,
+  "gain": -0.1895875,
+  "reasons": [
+   "8 executions with invalid harness",
+   "objective gain -0.190 (focus -0.163) below 0.020",
+   "overall score decreased -0.190",
+   "preservation obligation violated on django: -0.217",
+   "preservation obligation violated on sympy: -0.163"
+  ],
+  "creator_version": 0,
+  "cost": 0.0,
+  "problem": "UnresolvedIssue"
+ }
+]

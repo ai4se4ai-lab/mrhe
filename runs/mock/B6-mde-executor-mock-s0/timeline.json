@@ -1,0 +1,286 @@
+[
+ {
+  "step": 1,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "ta": "TA-001",
+    "rule": "R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before@v1",
+    "gain": 0.5,
+    "new_executor": 1,
+    "candidates": 3
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.3333,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 1.0,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.5,
+   "llm_calls": 3.0,
+   "tokens": 226.4,
+   "invalid": 0
+  },
+  "budget_spent": 11.57,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "status": "no failures to address"
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 1.0,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 1.0,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.5,
+   "llm_calls": 3.0,
+   "tokens": 226.4,
+   "invalid": 0
+  },
+  "budget_spent": 15.3,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 3,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "ta": "TA-005",
+    "rule": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+    "gain": 0.0482,
+    "new_executor": 2,
+    "candidates": 3
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9428,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 36.02,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 4,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "status": "no failures to address"
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 1.0,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 41.06,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": false,
+    "candidates": 2,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.919,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 59.33,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 6,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "fixed schedule 'none'"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": false,
+    "candidates": 0,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9428,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 67.96,
+  "state": null,
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ }
+]

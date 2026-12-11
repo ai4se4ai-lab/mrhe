@@ -1,0 +1,223 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.012499999999999956,
+  "reasons": [
+   "objective gain +0.012 (focus +0.012) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3587.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3719.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.012499999999999956,
+  "reasons": [
+   "objective gain +0.012 (focus +0.012) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3314.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 4233.0,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R1@v1",
+  "accepted": false,
+  "gain": -0.16249999999999998,
+  "reasons": [
+   "objective gain -0.162 (focus -0.162) below 0.020",
+   "overall score decreased -0.162",
+   "preservation obligation violated on django: -0.162"
+  ],
+  "creator_version": 1,
+  "cost": 5178.5,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.012499999999999956,
+  "reasons": [
+   "objective gain +0.012 (focus +0.012) below 0.020"
+  ],
+  "creator_version": 1,
+  "cost": 3572.75,
+  "problem": "InvalidPatchGeneration"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.16249999999999998,
+  "reasons": [
+   "objective gain -0.162 (focus -0.162) below 0.020",
+   "overall score decreased -0.162",
+   "preservation obligation violated on django: -0.162"
+  ],
+  "creator_version": 1,
+  "cost": 4263.25,
+  "problem": "InvalidPatchGeneration"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.05000000000000002,
+  "reasons": [
+   "objective gain -0.050 (focus -0.162) below 0.020",
+   "overall score decreased -0.050",
+   "preservation obligation violated on django: -0.162"
+  ],
+  "creator_version": 2,
+  "cost": 3811.625,
+  "problem": "InvalidPatchGeneration"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.125,
+  "reasons": [
+   "accepted: gain +0.125, focus gain +0.250"
+  ],
+  "creator_version": 2,
+  "cost": 4753.875,
+  "problem": "InvalidPatchGeneration"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R3s@v1",
+  "accepted": false,
+  "gain": -0.04999999999999999,
+  "reasons": [
+   "overall score decreased -0.050",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 3,
+  "cost": 6842.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R1@v1",
+  "accepted": false,
+  "gain": -0.05625000000000002,
+  "reasons": [
+   "objective gain -0.056 (focus -0.175) below 0.020",
+   "overall score decreased -0.056",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 3,
+  "cost": 6738.625,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R2@v1",
+  "accepted": true,
+  "gain": 0.03125,
+  "reasons": [
+   "accepted: gain +0.031, focus gain +0.062"
+  ],
+  "creator_version": 3,
+  "cost": 5383.375,
+  "problem": "InvalidPatchGeneration"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R3s@v1",
+  "accepted": false,
+  "gain": -0.08124999999999999,
+  "reasons": [
+   "objective gain -0.081 (focus +0.013) below 0.020",
+   "overall score decreased -0.081",
+   "preservation obligation violated on django: -0.175"
+  ],
+  "creator_version": 4,
+  "cost": 7232.625,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R1@v1",
+  "accepted": true,
+  "gain": 0.04375000000000001,
+  "reasons": [
+   "accepted: gain +0.044, focus gain +0.075"
+  ],
+  "creator_version": 4,
+  "cost": 6927.75,
+  "problem": "UnresolvedIssue"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.04375000000000001,
+  "reasons": [
+   "accepted: gain +0.044, focus gain +0.075"
+  ],
+  "creator_version": 4,
+  "cost": 6927.75,
+  "problem": "InvalidPatchSynthesis"
+ }
+]

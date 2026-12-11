@@ -1,0 +1,661 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.misc}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\usepackage{balance}
+
+% ---------------------------------------------------------------------------
+% Notation and environments
+% ---------------------------------------------------------------------------
+\newtheorem{definition}{Definition}
+\newtheorem{property}{Invariant}
+\newcommand{\capf}{\mathit{cap}}
+\newcommand{\Caps}{\mathsf{Cap}}
+\newcommand{\Slot}{\mathsf{Slot}}
+\newcommand{\inp}{\mathit{in}}
+\newcommand{\outp}{\mathit{out}}
+\newcommand{\MME}{\mathit{MM}_E}
+\newcommand{\MMC}{\mathit{MM}_C}
+\newcommand{\Kn}{\mathcal{K}}
+\newcommand{\Rl}{\mathcal{R}}
+\newcommand{\Dg}{\mathcal{D}}
+\newcommand{\Hot}{\mathcal{H}}
+\newcommand{\Reg}{\mathit{Reg}}
+\newcommand{\Pass}{\mathit{Pass}}
+\newcommand{\shash}[1]{[\![#1]\!]}
+\newcommand{\cp}[1]{\texttt{#1}}            % capability / model element names
+\newcommand{\act}[1]{\textsc{#1}}            % adaptation actions
+\newcommand{\hot}[1]{\textit{#1}}            % HOT names
+\newcommand{\mdrhe}{MD-RHE}
+\newcommand{\code}[1]{\texttt{#1}}            % source code identifiers
+\algrenewcommand\algorithmiccomment[1]{\hfill{\footnotesize$\triangleright$\,#1}}
+\begin{document}
+
+\title{A Model-Driven Approach for Recursive Harness Engineering}
+
+% TODO: replace with the actual author list and affiliations before submission.
+\author{Anonymous Authors%
+\thanks{Manuscript received XXX; revised XXX.}}
+
+\markboth{IEEE Transactions on Software Engineering}%
+{Model-Driven Recursive Harness Engineering}
+
+\maketitle
+
+\begin{abstract}
+The behaviour of a large language model (LLM) agent, such as an agent that localizes faults and generates patches, depends on its \emph{harness}, the workflow, prompts, tools, and policies that surround the model. Recent systems let a \emph{creator} agent improve the harness of an \emph{executor} agent and also improve itself, in the hope that each creator generation becomes a better improver than the last. Recent evidence shows that this \emph{recursive harness improvement} does not emerge from autonomous co-evolution. Improvement abilities are lost across generations, improvements do not transfer, and harmful edits accumulate unnoticed. We argue that these are familiar software engineering problems, namely regression, missing reuse, run-time adaptation, and change impact analysis, and we address them with Model-Driven Recursive Harness Engineering (\mdrhe). Executor and creator harnesses become models that conform to explicit metamodels. Executors change only through typed transformation rules, which are checked before execution and accepted under a behavioural contract. Creators change through higher-order transformations, and a new creator is accepted only if it can still reproduce every validated improvement of its predecessor. A feedback controller decides when the creator evolves, and a provenance model supports counterfactual replay, which withdraws harmful changes made generations earlier. We define the approach, state the invariants it enforces by construction, and illustrate it on an automated program repair agent. % TODO: summarize evaluation results once available.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, agent harness, automated program repair, fault localization, model-driven engineering, higher-order transformations, self-adaptive systems, software evolution.
+\end{IEEEkeywords}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+% ===========================================================================
+
+\IEEEPARstart{L}{LM} agents now localize faults, generate patches, and resolve real GitHub issues~\cite{jimenez2024swebench,yang2024sweagent,wang2025openhands}. Their effectiveness depends not only on the model but also on the \emph{harness}, the software that decides how the agent searches the repository, which code it reads, how it validates a patch, and when it stops~\cite{lee2026metaharness,ning2026codeharness}. The agent--computer interface alone changes issue resolution rates~\cite{yang2024sweagent}, and a fixed localize--repair--validate pipeline rivals far more elaborate agents~\cite{xia2024agentless,zhang2024autocoderover}. Harness engineering is therefore becoming a discipline of its own~\cite{lopopolo2026harness}, and recent work automates it. A \emph{creator} agent uses execution traces to modify the harness of an \emph{executor} agent~\cite{lu2026improving}. Iterative approaches keep the creator fixed~\cite{lee2026metaharness,lin2026ahe,zhang2025aflow,agrawal2026gepa}, while meta-level approaches also let the creator rewrite itself~\cite{zhang2026dgm,zhang2026hyperagents,zhou2026hsi}. The goal of the latter is \emph{recursive harness improvement} (RHI), in which each creator generation is a better improver than its predecessor.
+
+Lu et al.\ found that RHI does not emerge when creator and executor simply co-evolve~\cite{lu2026improving}. Improvement abilities are lost across generations, improvements do not transfer across benchmarks, whether creator evolution helps depends on the task, attribution of harm is limited to one round, and harnesses keep growing. These symptoms are instances of regression, missing reuse, run-time adaptation, change impact analysis, and technical debt. They persist because existing systems keep their improvement knowledge in code, prompts, and free-text lessons that the LLM rewrites in place. Such knowledge cannot be checked before execution, cannot be matched against a differently structured harness, and cannot be traced when an old change causes a new failure. Moreover, a meta-level change is kept if it performs well on the current task, but nothing checks that the new improver can still do what its predecessor could.
+
+We present \emph{Model-Driven Recursive Harness Engineering} (\mdrhe), which treats harness improvement as model-driven software evolution~\cite{schmidt2006mde}. At a high level, \mdrhe{} rests on three ideas. First, the executor's harness is a model whose steps are typed by capabilities, such as fault localization or patch validation, and it changes only through transformation rules that are checked against a metamodel before execution and accepted under a behavioural contract~\cite{meyer1992contract}. Second, the creator is also a model. It evolves through higher-order transformations (HOTs)~\cite{tisi2009hot}, and a new creator is accepted only if it passes a regression suite built from all previously validated improvements. Third, a feedback controller~\cite{kephart2003vision} decides when the creator should evolve, and a provenance model lets counterfactual replay find and withdraw a harmful change made several generations earlier. The price is a closed design space, because improvements outside the metamodel cannot be found. In return, every change is checkable, reusable, and traceable.
+
+We use an agent for fault localization and patch generation as the running example throughout the paper. Program repair is a demanding setting for harness evolution, because a fault must be localized before it can be fixed and an unchecked patch can mask the real fault.
+
+This paper makes the following contributions.
+\begin{itemize}
+\item A model-driven formulation of recursive harness improvement, with metamodels for executors and creators, typed rules, behavioural contracts, and a creator regression suite (Section~\ref{sec:background}).
+\item The \mdrhe{} approach, consisting of three algorithms for deciding which level evolves, evolving the executor under contracts, and evolving the creator with provenance-based rollback, together with the invariants they enforce by construction (Section~\ref{sec:approach}).
+\item An open implementation with Ecore-compatible metamodels, a model interpreter, and a LangGraph~\cite{langgraph} generator, instantiated for program repair on SWE-bench Lite and for question answering. % TODO: add (anonymized) artifact link.
+\end{itemize}
+
+% ===========================================================================
+\section{Background and Definitions}
+\label{sec:background}
+% ===========================================================================
+
+We first introduce a running example and then define the concepts \mdrhe{} builds on.
+
+\subsection{Running Example}
+\label{sec:running}
+
+Consider an agent that resolves GitHub issues in a Python date library, as in SWE-bench~\cite{jimenez2024swebench}. An issue reports that \code{parse\_date("2024-02-30")} silently returns 1~March instead of raising an error. The function \code{parse\_date} in \code{api.py} is a thin wrapper. The fault lies in the helper \code{\_normalize\_day} in \code{core/calendar.py}, which rolls an overflowing day into the next month and is also called by \code{Date.from\_parts}. The hidden tests exercise both entry points.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  st/.style={draw,rounded corners=2pt,minimum height=0.78cm,minimum width=2.6cm,inner sep=2pt,align=center,fill=white,font=\footnotesize\itshape},
+  nw/.style={st,fill=blue!10,draw=blue!60!black,thick},
+  ar/.style={-{Stealth[length=1.6mm]},semithick},
+  ta/.style={font=\scriptsize\sffamily\bfseries,text=blue!60!black,inner sep=1pt},
+  gd/.style={font=\scriptsize,inner sep=1.5pt}]
+\newcommand{\st}[2]{#1\\[-1pt]{\scriptsize\upshape\texttt{#2}}}
+% row 1 (left to right)
+\node[st] (in)   at (0,0)    {\st{Intake}{Intake}};
+\node[st] (srch) at (3.0,0) {\st{Search}{CodeSearch}};
+\node[nw] (ana)  at (6.0,0)  {\st{AnalyzeIssue}{IssueAnalysis}};
+% row 2 (right to left)
+\node[st] (pick) at (6.0,-1.35)  {\st{PickFile}{FileLocalization}};
+\node[nw] (elem) at (3.0,-1.35) {\st{LocateElement}{ElementLocalization}};
+\node[st] (read) at (0,-1.35)    {\st{ReadContext}{ContextRetrieval}};
+% row 3 (left to right)
+\node[st] (pat)  at (0,-2.7)    {\st{WritePatch}{PatchGeneration}};
+\node[nw] (val)  at (3.0,-2.7) {\st{Validate}{PatchValidation}};
+\node[st] (del)  at (6.0,-2.7)  {\st{Deliver}{Deliver}};
+% TA tags
+\node[ta,anchor=south east] at (ana.north east)  {TA$_1$};
+\node[ta,anchor=south east] at (elem.north east) {TA$_2$};
+\node[ta,anchor=south east] at (val.north east)  {TA$_3$};
+% default transitions
+\draw[ar] (in)--(srch);   \draw[ar] (srch)--(ana);  \draw[ar] (ana)--(pick);
+\draw[ar] (pick)--(elem); \draw[ar] (elem)--(read); \draw[ar] (read)--(pat);
+\draw[ar] (pat)--(val);   \draw[ar] (val)--(del);
+% guarded repair loop
+\draw[ar,blue!60!black,thick] (val.south) to[out=-100,in=-80,looseness=1.1]
+  node[gd,below,text=black]{\textit{patch\_invalid} $\wedge$ \textit{budget\_available}} (pat.south);
+\end{tikzpicture}
+\caption{Running example. Executor $E_3$ after three changes. Each state shows its name and, below it, its capability. The shaded states were added by TA$_1$ (issue analysis), TA$_2$ (element localization), and TA$_3$ (patch validation with a guarded repair loop). Without them, the remaining states form the initial executor $E_0$, a linear pipeline. Unlabelled transitions are default transitions.}
+\label{fig:running}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\footnotesize
+\rule{\columnwidth}{0.4pt}
+\vspace{-8pt}
+\begin{verbatim}
+run of E0 on the issue
+  "parse_date('2024-02-30') returns 1 March"
+
+  1 Intake       read the issue text
+  2 Search       query "parse_date"
+                 -> api.py, core/calendar.py
+  3 PickFile     LLM picks api.py (top hit)
+  4 ReadContext  read api.py
+  5 WritePatch   add a range check to parse_date
+  6 Deliver      submit the patch
+
+hidden tests     test_parse_date      pass
+                 test_from_parts      FAIL
+diagnosis        WrongFileLocalization
+\end{verbatim}
+\vspace{-10pt}
+\rule{\columnwidth}{0.4pt}
+\caption{Run log of the initial executor $E_0$ on the example issue. The patch hides the symptom in the wrapper, but the fault in \code{\_normalize\_day} remains.}
+\label{fig:run0}
+\end{figure}
+
+The initial executor $E_0$ consists of the unshaded states in Fig.~\ref{fig:running}. It is a fixed pipeline that runs each step once, in order. Fig.~\ref{fig:run0} shows how $E_0$ handles the issue. The issue mentions only \code{parse\_date}, so the search ranks \code{api.py} first, and the agent patches the wrapper. The patch hides the symptom, but the fault in \code{\_normalize\_day} remains, so the hidden test for \code{Date.from\_parts} still fails.
+
+The model could have found the fault, but the harness never asked it to. Three steps are missing.
+\begin{enumerate}
+\item Analyse the issue for its root cause before choosing a file.
+\item Narrow the fault from a file to a function.
+\item Check the patch, and retry if it is invalid.
+\end{enumerate}
+\mdrhe{} adds these steps one at a time, as TA$_1$ to TA$_3$, which yields the executor $E_3$ in Fig.~\ref{fig:running}. Later, issues arrive whose fix needs consistent edits in several places (\emph{multi-location} bugs). A change made for them harms the earlier \emph{single-location} bugs, and \mdrhe{} detects and undoes it. Section~\ref{sec:e2e} follows the whole example step by step.
+
+\subsection{LLM Agents and Recursive Harness Improvement}
+\label{sec:bg-rhi}
+
+An LLM agent couples a base model with orchestration logic~\cite{xi2023rise,liu2025patterns}. Harness optimization changes only this logic.
+
+\begin{definition}[Creator--executor system]
+\label{def:agent}
+An \emph{agent} is a base model $M$ plus a \emph{harness}. An \emph{executor} $E_j$ is an agent that solves tasks, and a \emph{creator} $C_i$ is an agent that changes the executor's harness. The version numbers $i$ and $j$ advance independently.
+\end{definition}
+
+Independent versions allow the creator to stay unchanged (\emph{frozen}) while the executor keeps improving, which is not possible when both always evolve together~\cite{lu2026improving}.
+
+To say that a creator is a better \emph{improver}, we must measure the creator itself rather than the executor it happened to produce. We therefore let it improve executors it has never seen, for a fixed number of rounds and without changing itself.
+
+\begin{definition}[Creator capability]
+\label{def:phi}
+Let $\mathcal{E}$ be a set of unseen executors, $E^{C}$ the result of creator $C$ improving $E$, and $Q$ the quality on test tasks. The capability of $C$ is the average quality gain
+\begin{equation}
+\Phi(C)=\operatorname*{avg}_{E\in\mathcal{E}}\big(Q(E^{C})-Q(E)\big).
+\label{eq:phi}
+\end{equation}
+\emph{Recursive harness improvement} (RHI) holds if $\Phi$ never decreases over creator versions and eventually exceeds $\Phi(C_0)$.
+\end{definition}
+
+This is the weak form of RHI that \mdrhe{} aims at. The strong form requires a gain at every version.
+
+\subsection{Model-Driven Engineering}
+\label{sec:bg-mde}
+
+Model-driven engineering (MDE) makes models the primary development artifacts~\cite{schmidt2006mde,france2007roadmap}. A \emph{metamodel} defines a modelling language and the rules a well-formed model must follow~\cite{omg2014ocl,steinberg2008emf}. A \emph{model transformation} turns a model into another model or into code~\cite{czarnecki2006survey,mens2006taxonomy}. A rule-based transformation finds a pattern in a model and rewrites it. A \emph{negative application condition} (NAC) forbids the rule from applying where a given element exists~\cite{ehrig2006fundamentals,arendt2010henshin}. A \emph{higher-order transformation} (HOT) is a transformation that creates or changes other transformations~\cite{tisi2009hot,kuhne2010explicit}.
+
+To check a harness change before running any task, the executor's harness must be a model with clear meaning. We therefore describe each step by \emph{what it does} (its capability) rather than by its name.
+
+\begin{definition}[Executor model]
+\label{def:executor}
+An \emph{executor model} is a workflow of \emph{states} connected by transitions. Each state has a \emph{capability} from a fixed vocabulary $\Caps$, which declares the data the state reads and writes. A transition may carry a \emph{guard}, a condition such as \textit{patch\_invalid}.
+\end{definition}
+
+States also carry parameters, such as the number of files to localize or an instruction text. At run time the first transition whose guard holds is taken. The model also lists the available tools and budgets, such as LLM calls per task. Our implementation has 21 capabilities. Eleven serve question answering, seven serve program repair, and three are shared.
+
+A metamodel can now reject many broken harnesses before execution.
+
+\begin{definition}[Conformance]
+\label{def:conformance}
+An executor model $E$ \emph{conforms} to the metamodel $\MME$, written $E\models\MME$, if it meets the following conditions.
+\begin{itemize}[\IEEEsetlabelwidth{(C1)}]
+\item[(C1)] It starts with \cp{Intake} and is well-typed.
+\item[(C2)] Every non-final state has a default transition.
+\item[(C3)] Every state is reachable and can reach the end.
+\item[(C4)] Every state receives the data it reads.
+\item[(C5)] Every loop is guarded by \textit{budget\_available}.
+\item[(C6)] If validation is required, it precedes \cp{Deliver}.
+\end{itemize}
+\end{definition}
+
+Conditions (C2) and (C3) make the workflow well-formed, (C4) ensures that data flows correctly on every path, (C5) ensures termination, and (C6) ensures that no unchecked patch is delivered.
+
+Executors change only through rules. To be reusable, a rule states \emph{where} it applies, \emph{when} it should help, \emph{what} it changes, and \emph{what must hold} afterwards.
+
+\begin{definition}[Transformation rule]
+\label{def:rule}
+A \emph{rule} consists of
+\begin{itemize}
+\item a \emph{pattern}, the capabilities it must find in the executor, possibly with NACs,
+\item a \emph{guard}, a condition on task features,
+\item \emph{actions} from a fixed set, such as inserting a state,
+\item \emph{postconditions} and \emph{invariants} on the result, and
+\item the failure types it \emph{addresses}.
+\end{itemize}
+An application of a rule is \emph{valid} if its result conforms and satisfies the postconditions and invariants.
+\end{definition}
+
+A \emph{generic} rule has open slots, such as which capability to insert and where. Filling the slots gives a \emph{specific} rule. Each rule has a status, which is proposed, validated, suspect, deprecated, or withdrawn, and only proposed and validated rules are \emph{usable}. Only instruction edits change free text, and for them the metamodel checks where the edit goes, not what it says.
+
+For example, filling the slots of the generic rule \textit{InsertWorkflowStep} with ``insert \cp{IssueAnalysis} before \cp{FileLocalization}'' gives a specific rule. In $E_0$ its pattern matches \textit{PickFile} through its capability. The same rule therefore fits any repair agent that localizes files, whatever that step is called.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,font=\footnotesize\sffamily,inner sep=3pt,fill=white},
+  stable/.style={box,fill=gray!12},
+  lvl/.style={draw,rounded corners=4pt,inner sep=5pt},
+  ar/.style={-{Stealth[length=2mm]},semithick},
+  dar/.style={ar,dashed},
+  lab/.style={font=\scriptsize\sffamily,align=center}]
+\node[box,minimum width=2.8cm,minimum height=0.5cm] (mon) at (0,2.4) {Monitor: state (Def.~\ref{def:state})};
+\node[box,minimum width=2.8cm,minimum height=0.5cm] (ana) at (0,1.7) {Analyze: which level?};
+\node[box,minimum width=2.8cm,minimum height=0.5cm] (pla) at (0,1.0) {Plan: policy (Sec.~\ref{sec:loop})};
+\node[box,minimum width=2.8cm,minimum height=0.5cm] (exe) at (0,0.3) {Execute: Alg.~\ref{alg:executor} / \ref{alg:creator}};
+\begin{scope}[on background layer]
+\node[lvl,fill=orange!8,fit=(mon)(exe),label={[lab]below:\textbf{Controller (Alg.~\ref{alg:main})}}] (ctl) {};
+\end{scope}
+\node[box,minimum width=7cm,minimum height=0.85cm] (cm) at (6.2,2.6) {Creator model $C_i$ (Def.~\ref{def:creator})\\[-1pt] {\scriptsize diagnostics $\cdot$ rule library $\cdot$ selection strategy $\cdot$ HOTs $\cdot$ frozen flag}};
+\node[stable,minimum width=7cm,text width=6.8cm,minimum height=0.8cm] (inf) at (6.2,0.85) {\textbf{Stable infrastructure} {\scriptsize(not modifiable by creators)}\\[-1pt] {\scriptsize engine $\cdot$ metamodels $\cdot$ contract $\Omega$ $\cdot$ regression suite $\cdot$ provenance}};
+\node[box,minimum width=7cm,minimum height=0.85cm] (em) at (6.2,-0.9) {Executor model $E_j$ (Def.~\ref{def:executor})\\[-1pt] {\scriptsize capability-typed guarded workflow}};
+\draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick,blue!60!black] ([xshift=-2.7cm]cm.south) -- node[lab,right,text=black,align=left]{HOTs (Alg.~\ref{alg:creator}), accepted if\\$\models\MMC$ and $\Pass(C')\supseteq\Pass(C)$} ([xshift=-2.7cm]inf.north);
+\draw[ar,blue!60!black] ([xshift=2.4cm]cm.south) -- node[lab,right,text=black,align=left]{rules\\(Alg.~\ref{alg:executor})} ([xshift=2.4cm]inf.north);
+\draw[ar,blue!60!black] ([xshift=2.4cm]inf.south) -- node[lab,right,text=black,align=left]{accepted if\\$\models\MME$ and $\mathit{Acc}_\Omega$} ([xshift=2.4cm]em.north);
+\node[box,minimum width=2.9cm] (gen) at (12.6,-0.9) {Interpreter /\\LangGraph generator};
+\node[box,minimum width=2.9cm] (run) at (12.6,0.85) {Agent $(M,E_j)$ on tasks};
+\node[box,minimum width=2.9cm] (ev) at (12.6,2.6) {Evidence and\\diagnoses};
+\draw[ar] (em) -- (gen);
+\draw[ar] (gen) -- (run);
+\draw[ar] (run) -- (ev);
+\draw[dar] (ev.north) -- ++(0,0.35) -| node[lab,pos=0.25,above]{recorded in knowledge $\Kn$} (ctl.north);
+\draw[ar] (exe.east) -- node[lab,above]{invoke} (inf.west |- exe.east);
+\end{tikzpicture}
+\caption{Architecture of \mdrhe. Executor and creator are explicit models that evolve at independent rates. The executor changes through rules held by the creator, and the creator changes through HOTs. A MAPE-K controller chooses which level evolves. Every change passes through stable infrastructure that creators cannot modify and is recorded in the provenance store.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Runtime Models and Self-Adaptive Systems}
+\label{sec:bg-sas}
+
+Self-adaptive systems adapt themselves through a MAPE-K loop (Monitor, Analyze, Plan, Execute over shared Knowledge)~\cite{kephart2003vision,weyns2020introduction,delemos2013roadmap} that reasons on runtime models of the running system~\cite{blair2009models,bencomo2019models}. Layered designs also adapt the adaptation logic itself~\cite{kramer2007selfmanaged,vogel2014eurema}. In \mdrhe{}, the creator adapts the executor, and a controller decides when the creator itself should adapt.
+
+\begin{definition}[Evidence and diagnosis]
+\label{def:evidence}
+An \emph{evidence model} records the task features, the observed behaviour, and, if an oracle is available, the score of a run. A \emph{diagnostic rule} maps evidence to a \emph{failure type} and to the capabilities likely at fault. Failures of the same type on the same task type form a \emph{problem}.
+\end{definition}
+
+For example, a task feature is \textit{single\_location}, observed behaviour includes the files edited, the oracle is the hidden tests, and a failure type is \textit{WrongFileLocalization}.
+
+To find a harmful change made several versions ago, we must know which change introduced which part of the executor.
+
+\begin{definition}[Provenance]
+\label{def:prov}
+A \emph{transformation application} (TA) records which rule was applied where, why, and with what result, including the states it created. A TA \emph{depends on} an earlier TA if it uses a state that the earlier one created. A \emph{counterfactual executor} is rebuilt from the TAs that built the executor, its \emph{lineage}, leaving out some TAs and their dependents.
+\end{definition}
+
+The \emph{knowledge} $\Kn$ stores all models, evidence, TAs, and decisions.
+
+\subsection{Governing Evolution with Contracts, Creators, and HOTs}
+\label{sec:bg-gov}
+
+A well-formed change can still make the executor worse. Every change is therefore tested on a development set of tasks.
+
+\begin{definition}[Behavioural contract]
+\label{def:contract}
+A changed executor $E'$ is \emph{accepted} over $E$, written $\mathit{Acc}_\Omega(E',E)$, if, on the development tasks,
+\begin{itemize}[\IEEEsetlabelwidth{(iii)}]
+\item[(i)] it runs without harness errors,
+\item[(ii)] it gains at least $\delta$, overall or on the motivating task type, without lowering the overall score,
+\item[(iii)] no task type loses more than $\varepsilon$,
+\item[(iv)] its cost stays within budget, and
+\item[(v)] the metric bounds of the applied rule hold.
+\end{itemize}
+\end{definition}
+
+We use $\delta=0.02$ and $\varepsilon=0.10$. A creator may raise $\delta$ for itself but never lower it, so it cannot look better by lowering its own bar. The accepted change of a step becomes \textit{validated}.
+
+The improver must also be an explicit model, so that it can be changed and checked.
+
+\begin{definition}[Creator model]
+\label{def:creator}
+A \emph{creator model} contains diagnostic rules, a library of generic and specific rules, a \emph{selection strategy}, the HOTs it may use, and a \emph{frozen} flag. Together they form the creator's \emph{configuration}.
+\end{definition}
+
+The selection strategy lets the LLM choose rules, reuses learned rules first, or combines both. Each specific rule also keeps usage statistics, such as how often it was accepted and where it helped. These statistics are not part of the configuration.
+
+When may a changed creator replace the old one? We require that it can still reproduce every improvement that has already been validated. This is a regression test for the improver~\cite{yoo2012regression}. Changed creators are proposed by HOTs, each of which takes a creator model and the knowledge $\Kn$.
+
+\begin{definition}[Creator regression suite]
+\label{def:hot}
+The \emph{regression suite} has one test per validated TA. A creator \emph{passes} the test if one of its usable specific rules turns the executor before the TA into the executor after it, ignoring state names. A changed creator $C'$ \emph{preserves} $C$ if $C'\models\MMC$ and $\Pass(C')\supseteq\Pass(C)$.
+\end{definition}
+
+Finally, the controller decides from a few numbers that summarize recent history.
+
+\begin{definition}[Evolution state]
+\label{def:state}
+At each step $t$ the controller observes the following signals.
+\begin{itemize}
+\item The recent score $\hat q_t$ of the executor.
+\item The \emph{coverage} $\kappa_t$, the share of problems addressed by a learned rule.
+\item The \emph{novelty} $\nu_t$, the share of problems with an unseen failure type, and whether new task types appeared.
+\item The \emph{unresolved streak} $u_t$, the executor steps in a row without an accepted change.
+\item The \emph{creator stall} $z_t$, the creator steps in a row without an accepted HOT.
+\item The \emph{regressed} task types $\mathit{Rg}_t$, scoring more than $\rho$ below their best.
+\item The number $p_t$ of validated changes not yet turned into rules, and the remaining budget.
+\end{itemize}
+\end{definition}
+
+From these signals the controller chooses one of eight actions, namely \act{EvolveExecutor}, \act{EvolveCreator}, \act{CoEvolve} (both), \act{Freeze}, \act{Resume}, \act{Rollback}, \act{Validate} (collect more evidence), or \act{Suspend} (do nothing).
+
+The regression threshold $\rho=0.15$ is larger than $\varepsilon$. Each change may lose up to $\varepsilon$ on a task type, and $\mathit{Rg}_t$ catches losses that add up over several changes.
+
+% ===========================================================================
+\section{The MD-RHE Approach}
+\label{sec:approach}
+% ===========================================================================
+
+\subsection{Overview}
+\label{sec:overview}
+
+Fig.~\ref{fig:overview} shows the architecture of \mdrhe. The approach consists of three algorithms that share the knowledge $\Kn$. The \emph{controller} (Algorithm~\ref{alg:main}) runs the executor on incoming tasks and decides at each step which level should evolve. \emph{Executor evolution} (Algorithm~\ref{alg:executor}) applies the rules of the current creator and commits a change only if the result conforms to $\MME$ and satisfies the behavioural contract. \emph{Creator evolution} (Algorithm~\ref{alg:creator}) applies HOTs to the creator and commits a change only if the new creator still passes its regression suite. Algorithm~\ref{alg:creator} also contains the \emph{rollback} procedure, which removes harmful executor changes identified by counterfactual replay. Table~\ref{tab:ops} lists the basic operations used by the algorithms.
+
+\mdrhe{} separates what evolves from what judges evolution. Executor and creator models evolve, whereas the metamodels, the transformation engine, the contract, the regression suite, the provenance store, and the held-out evaluation are fixed and cannot be modified by any creator. This trust boundary plays the role of the frozen outer anchor of HSI~\cite{zhou2026hsi}, but it is defined in terms of model semantics. Because a creator can only produce typed model elements, it cannot weaken the criteria by which its own proposals are judged. It may still overfit the development tasks through repeated proposals, which is why final quality is measured on held-out tasks.
+
+\subsection{Deciding Which Level Evolves}
+\label{sec:loop}
+
+\begin{table}[!t]
+\centering
+\caption{Basic operations used by Algorithms~\ref{alg:main}--\ref{alg:creator}.}
+\label{tab:ops}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{6.25cm}@{}}
+\toprule
+\textbf{Operation} & \textbf{Meaning} \\
+\midrule
+\textsc{Run}$(E,B)$ & Run executor $E$ on task batch $B$ and store evidence and diagnoses in $\Kn$ \\
+\textsc{Problems}$(E)$ & Group the recent failures of $E$ into problems \\
+\textsc{Observe}$()$ & Compute the evolution state (Def.~\ref{def:state}) \\
+\textsc{Plan}$(\Sigma)$ & Select an action (Section~\ref{sec:loop}) \\
+\textsc{Candidates} $(C,E,\mathcal{P})$ & Select up to $k$ rules of $C$ that address problems $\mathcal{P}$ and apply validly to $E$ \\
+\textsc{Apply}$(R,E)$ & Apply rule $R$ to $E$ and record the TA in $\Kn$ \\
+\textsc{Accept}$(E',E)$ & Check the contract $\mathit{Acc}_\Omega(E',E)$ (Def.~\ref{def:contract}) \\
+\textsc{Passes}$(C)$ & Regression tests passed by $C$ (Def.~\ref{def:hot}) \\
+\textsc{Replay}$(E,x)$ & Rebuild $E$ without TA $x$ and its dependents (Def.~\ref{def:prov}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{algorithm}[!t]
+\caption{\mdrhe{} main loop (MAPE-K controller)}
+\label{alg:main}
+\footnotesize
+\begin{algorithmic}[1]
+\Require initial creator $C$ and executor $E$, task stream, budget
+\For{each step $t$ until the budget is used up}
+  \State \textsc{Run}$(E,\text{next batch})$; \ $\mathcal{P}\gets\textsc{Problems}(E)$ \Comment{Monitor}
+  \State $a\gets\textsc{Plan}(\textsc{Observe}())$ \Comment{Analyze, Plan}
+  \If{$a=\act{Freeze}$} freeze $C$ \ElsIf{$a=\act{Resume}$} unfreeze $C$ \EndIf
+  \If{$a\in\{\act{EvolveCreator},\act{CoEvolve},\act{Resume}\}$}
+    \State $C\gets\textsc{EvolveCreator}(C)$ \Comment{Alg.~\ref{alg:creator}}
+  \EndIf
+  \If{$a\in\{\act{EvolveExecutor},\act{CoEvolve},\act{Freeze},\act{Resume}\}$}
+    \State $E\gets\textsc{EvolveExecutor}(C,E,\mathcal{P})$ \Comment{Alg.~\ref{alg:executor}}
+  \EndIf
+  \If{$a=\act{Rollback}$} $E\gets\textsc{Rollback}(E)$ \Comment{Alg.~\ref{alg:creator}} \EndIf
+  \If{$a=\act{Validate}$} \textsc{Run}$(E,\text{extra batch})$ \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:main} implements a MAPE-K loop. In each step, the controller runs the executor on a batch of tasks and groups the diagnosed failures into problems (Monitor, line~2). It then computes the evolution state of Definition~\ref{def:state} and selects one action (Analyze and Plan, line~3), which Algorithms~\ref{alg:executor} and~\ref{alg:creator} carry out (Execute, lines~4--9). \act{CoEvolve} first evolves the creator and then lets the new creator evolve the executor. \act{Freeze} and \act{Resume} set or clear the frozen flag and continue within the same step. Every decision is logged in $\Kn$.
+
+The planning policy addresses one question, namely whether the current limitation lies in the executor or in the improver. It consists of four rules that are checked in order.
+\begin{enumerate}
+\item \emph{Protect.} If the budget falls below a reserve, the controller suspends. If some task type has regressed ($\mathit{Rg}_t\neq\emptyset$), it rolls back first, because later changes built on a harmful one compound the harm. If fewer than three runs are available, it collects more evidence (\act{Validate}).
+\item \emph{Consolidate.} If the latest batch contains no failure and $\hat q_t\geq q^\star$, the executor is adequate for now. The creator then evolves if validated changes are still waiting to become rules ($p_t>0$) and is frozen otherwise.
+\item \emph{Frozen creator.} The creator resumes when a new task type appears, when executor evolution has failed $u^\star$ times in a row, or when most failures are new ($\nu_t\geq\nu^\star$) and not covered by learned rules ($\kappa_t<\kappa^\star$). Otherwise only the executor evolves.
+\item \emph{Active creator.} Both levels co-evolve when validated changes are waiting to become rules and failures remain, when executor evolution keeps failing, or when failures are new and uncovered. The creator is frozen when learned rules cover most failures but creator evolution has stalled. Otherwise only the executor evolves.
+\end{enumerate}
+In short, the creator is frozen when it already knows how to fix the observed failures, and it resumes when it does not. We use $q^\star=0.97$, $\kappa^\star=\nu^\star=0.5$, $u^\star=2$, $\rho=0.15$, and a reserve of 5\% of the budget. These defaults were chosen during development, and the evaluation studies their sensitivity.
+
+\subsection{Executor Evolution under Contracts}
+\label{sec:exec}
+
+\begin{algorithm}[!t]
+\caption{\textsc{EvolveExecutor}$(C,E,\mathcal{P})$}
+\label{alg:executor}
+\footnotesize
+\begin{algorithmic}[1]
+\If{$\mathcal{P}$ is empty} \Return $E$ \EndIf
+\State $\mathit{best}\gets$ none
+\For{each rule $R$ in \textsc{Candidates}$(C,E,\mathcal{P})$}
+  \State $E'\gets\textsc{Apply}(R,E)$
+  \If{\textsc{Accept}$(E',E)$ \textbf{and} $E'$ scores higher than $\mathit{best}$} $\mathit{best}\gets E'$ \EndIf
+\EndFor
+\If{$\mathit{best}$ is none} \Return $E$ \Comment{failed attempt}
+\Else{} mark the TA of $\mathit{best}$ \textit{validated}, \Return $\mathit{best}$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:executor} commits at most one executor change per step. It obtains up to $k$ candidate rules from the creator, applies each of them, and keeps the candidate with the highest development score among those that satisfy the contract. If no candidate does, the step counts as a failed attempt and increases the unresolved streak $u_t$.
+
+Candidate generation follows the creator's selection strategy. Learned specific rules that address a current problem and whose guard holds are tried first, ranked by their acceptance history. If fewer than $k$ such rules exist, the LLM receives the executor, the problems, and the generic rules, and it selects rules and fills their slots. Because slot values are type-checked, the LLM can only produce typed instances of existing rules, never free-form edits.
+
+Every candidate is checked statically before it is executed. The engine discards a candidate whose result violates $\MME$, leaves the executor unchanged, or is structurally identical, up to state names, to another candidate or to a previously rejected one. Ill-formed and merely cosmetic variants therefore never consume task budget. Each evaluated attempt is recorded together with its outcome and context, and these records later drive guard refinement and deprecation.
+
+\subsection{Creator Evolution}
+\label{sec:creator}
+
+\begin{algorithm}[!t]
+\caption{\textsc{EvolveCreator}$(C)$ and \textsc{Rollback}$(E)$}
+\label{alg:creator}
+\footnotesize
+\begin{algorithmic}[1]
+\Procedure{EvolveCreator}{$C$}
+  \If{$C$ is frozen} \Return $C$ \EndIf
+  \For{each HOT $h$ of $C$, in a fixed order}
+    \For{each candidate creator $C'$ proposed by $h$}
+      \If{$C'\models\MMC$ \textbf{and} \textsc{Passes}$(C')\supseteq\textsc{Passes}(C)$}
+        \State $C\gets C'$
+      \EndIf
+    \EndFor
+  \EndFor
+  \State \Return $C$
+\EndProcedure
+\Statex
+\Procedure{Rollback}{$E$}
+  \State $E^{*}\gets$ best \textsc{Replay}$(E,x)$ over the 4 oldest TAs $x$
+  \If{$E^{*}$ beats $E$ by more than $\delta$}
+    \State mark the rules learned from the removed TAs \textit{suspect}, \Return $E^{*}$
+  \EndIf
+  \State \Return $E$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Procedure \textsc{EvolveCreator} in Algorithm~\ref{alg:creator} applies the creator's HOTs in a fixed order. Each HOT inspects $\Kn$ and may propose changed creators. A proposal is accepted only if it conforms to $\MMC$ and passes every regression test that the current creator passes (line~5), and each accepted proposal becomes the input of the next HOT. Hence a HOT that deletes a useful rule, narrows a guard so that a validated context is no longer matched, or rewrites a rule so that it no longer reproduces its validated effect is rejected, however promising it may appear.
+
+Our implementation provides eleven HOTs in three groups.
+\begin{itemize}
+\item \emph{Learning HOTs} turn experience into reusable knowledge. \hot{Reify} converts a validated application of a generic rule into a specific rule, with a guard derived from the task features of the context in which it helped. \hot{ComposeRules} merges two consecutive, dependent applications into one composite rule, and \hot{GeneralizePattern} replaces state names in a pattern by capabilities.
+\item \emph{Maintenance HOTs} keep the library precise and small. \hot{RefineGuard} adds a task feature that separates the contexts in which a rule helped from those in which it did not. \hot{IntroduceValidation} adds a cost bound to a rule whose applications increased cost. \hot{ResolveConflict} adds a NAC when a static check, which approximates critical-pair analysis~\cite{mens2007refactoring,taentzer2004agg}, finds a conflict between two rules. \hot{DeprecateRule} retires suspect or rarely accepted rules, and \hot{TuneSelectionPolicy} switches the selection strategy.
+\item \emph{LLM-assisted HOTs} apply when a failure type remains unresolved for at least two steps. \hot{MineDiagnostic} adds a diagnostic rule for an unexplained failure cluster, \hot{SynthesizeRule} asks the LLM for a new rule, and \hot{SpecializeForTask} asks it for a task-guarded variant of an existing rule. The LLM writes rules only in the restricted rule language, and the engine checks and trial-applies them like any other rule.
+\end{itemize}
+
+\subsection{Cross-Generation Rollback}
+\label{sec:rollback}
+
+The contract bounds the loss that a single change may cause on any task type by $\varepsilon$. Several changes can nevertheless accumulate a larger loss that no single round reveals. Procedure \textsc{Rollback} in Algorithm~\ref{alg:creator} addresses this cumulative harm. When a task type has regressed by more than $\rho$, it replays the executor's lineage without each of the four oldest TAs in turn, together with the TAs that depend on it. The best counterfactual executor replaces the current one if its development score is higher by more than $\delta$.
+
+The rules learned from the removed TAs are then marked \textit{suspect}. They are no longer applied or used as regression tests, and \hot{DeprecateRule} later withdraws them. This is the only creator change that bypasses the regression check. The bypass is deliberate, because rollback has invalidated the evidence behind those tests, and the change is logged as a new creator version even when the creator is frozen. Rollback is a dependency-aware form of ablation, related to delta debugging~\cite{zeller2002dd}. Because it removes one change and its dependents at a time, it cannot isolate harm that arises only from the interaction of two independent changes.
+
+\subsection{Invariants Enforced by Construction}
+\label{sec:properties}
+
+Because every change passes through the stable infrastructure, the following invariants hold regardless of what the LLM proposes. Each follows directly from an acceptance check in the algorithms.
+
+\begin{property}[Conformance]
+\label{prop:conf}
+If $E_0\models\MME$, every committed executor conforms, including rollback versions, because replay re-applies only valid applications. Hence every loop is guarded by \textit{budget\_available}, which, together with the interpreter's step limit, bounds every execution.
+\end{property}
+
+\begin{property}[Creator preservation]
+\label{prop:pres}
+Every creator committed by \textsc{EvolveCreator} passes all regression tests its predecessor passed. Tests leave the suite only when rollback marks their rules suspect.
+\end{property}
+
+\begin{property}[Frozen configuration]
+\label{prop:frozen}
+While a creator is frozen, its configuration (Definition~\ref{def:creator}) does not change, except for logged suspect markings by \textsc{Rollback}. Usage statistics, and hence the ranking of rules, continue to be updated.
+\end{property}
+
+\begin{property}[Provenance and non-weakening]
+\label{prop:prov}
+Every committed executor except $E_0$ has either a TA record or a rollback record, and every creator version is linked to the HOT applications that produced it. The acceptance threshold never falls below $\delta$, and neither $\varepsilon$ nor the budgets are part of any creator model.
+\end{property}
+
+These invariants constrain \emph{how} the system changes. They do not guarantee correct diagnoses, quality gains, or a growing $\Phi$. Invariant~\ref{prop:pres} preserves the ability to \emph{reproduce} validated improvements, not the ability to \emph{discover} new ones. Moreover, it retains every rule that a regression test needs, so library growth is limited only by deprecation and the cost bound. The evaluation must therefore measure these effects empirically.
+
+\subsection{Implementation}
+\label{sec:impl}
+
+\mdrhe{} is implemented in about 7{,}200 lines of Python, excluding tests. Models are typed records with canonical serialization and content hashing. The metamodels are exported to Ecore via PyEcore~\cite{steinberg2008emf}, and executors run in a model interpreter or as generated LangGraph programs~\cite{langgraph}. Two domains are instantiated. The first is program repair on SWE-bench Lite~\cite{jimenez2024swebench}, whose initial executor is the pipeline $E_0$ of the running example. The second is question answering over a fixed document collection, as in BrowseComp-Plus~\cite{lu2026improving}, where, for example, a rule inserts evidence verification after retrieval with a bounded retry loop.
+
+\subsection{End-to-End Example}
+\label{sec:e2e}
+
+\begin{table*}[!t]
+\centering
+\caption{Trace of \mdrhe{} on the running example (illustrative). SL and ML are resolve rates on the development issues with single-location and multi-location faults. $R_n$ is the rule learned from TA$_n$.}
+\label{tab:e2e}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c l l l l c c@{}}
+\toprule
+\textbf{Step} & \textbf{Observation} & \textbf{Action} & \textbf{Creator change} & \textbf{Executor change} & \textbf{SL} & \textbf{ML} \\
+\midrule
+1 & wrong file, no learned rules & \act{CoEvolve} & none & TA$_1$ inserts \cp{IssueAnalysis} & 0.45 & -- \\
+2 & patches edit the wrong function & \act{CoEvolve} & adds $R_1$ & TA$_2$ inserts \cp{ElementLocalization} & 0.55 & -- \\
+3 & patches do not apply or compile & \act{CoEvolve} & adds $R_2$ & TA$_3$ adds \cp{PatchValidation} and a repair loop & 0.70 & -- \\
+4 & batch resolved & \act{EvolveCreator} & adds $R_3$, bounds LLM calls & none & 0.70 & -- \\
+5 & batch resolved, nothing to learn & \act{Freeze} & frozen & none & 0.70 & -- \\
+6 & new task type \textit{multi-location} & \act{Resume} & none & TA$_4$ inserts a similar-code search & 0.63 & 0.33 \\
+7 & multi-location failures remain & \act{CoEvolve} & adds $R_4$ & TA$_5$ selects among similar code & 0.56 & 0.41 \\
+8 & partial fixes unresolved twice & \act{CoEvolve} & adds $R_5$ and $R_3$[ML] & TA$_6$ applies $R_3$[ML] & 0.53 & 0.58 \\
+9 & SL regressed by 0.17 & \act{Rollback} & $R_4$, $R_5$ suspect & TA$_4$ and TA$_5$ removed & 0.68 & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\footnotesize
+\rule{\columnwidth}{0.4pt}
+\vspace{-8pt}
+\begin{verbatim}
+record TA1        step 1, E0 -> E1
+  rule            InsertWorkflowStep(IssueAnalysis,
+                  before FileLocalization)
+  match           l = PickFile
+  creates         state AnalyzeIssue_1
+  checks          conforms (C1-C6), contract met
+  evidence        single_location 0.30 -> 0.45
+
+rule R1           specific, from TA1 by Reify
+  status          validated
+  pattern         l : FileLocalization
+  nac             no IssueAnalysis state
+  guard           task.symptom_in_issue_text
+  action          insert a : IssueAnalysis before l
+  postcondition   a reaches l on every path
+  addresses       WrongFileLocalization
+\end{verbatim}
+\vspace{-10pt}
+\rule{\columnwidth}{0.4pt}
+\caption{Provenance record of TA$_1$ and the rule $R_1$ that \hot{Reify} derives from it, in a simplified textual syntax. The rule refers to the capability \cp{FileLocalization}, not to the state name \textit{PickFile}.}
+\label{fig:rule}
+\end{figure}
+
+Table~\ref{tab:e2e} traces nine controller steps on the running example. The resolve rate is the share of development issues whose hidden tests pass. The numbers are illustrative and chosen to exercise every mechanism.
+
+\emph{Learning and freezing (steps 1--5).} At step~1, every failure is new and no learned rule covers it, so both levels evolve. The initial creator $C_0$ holds three diagnostic rules and five generic rules, such as \textit{InsertWorkflowStep}. It knows \emph{how} to edit a workflow but not yet \emph{which} edit helps, and it has no evidence to learn from yet, and the LLM proposes three instances of generic rules. The engine rejects one of them before execution, a loop from \cp{PatchGeneration} back to \cp{CodeSearch} on \textit{patch\_invalid}, because no step has produced a validation verdict (C4) and the loop lacks a budget guard (C5). Of the two remaining candidates, inserting \cp{IssueAnalysis} before \cp{FileLocalization} raises the resolve rate from 0.30 to 0.45, more than increasing the number of localized files does, and it is committed as TA$_1$. The analysis traces \code{parse\_date} to \code{\_normalize\_day}, so localization now selects \code{core/calendar.py} and the patch fixes the root cause. In steps 2 and 3, the executor gains element localization and patch validation with a bounded repair loop, while \hot{Reify} turns each validated change into a learned rule. Fig.~\ref{fig:rule} shows TA$_1$ and the rule $R_1$ derived from it. Because $R_1$ refers to the capability \cp{FileLocalization} rather than to a state name, it applies to any repair agent that localizes files, which is the kind of reuse that $\Phi$ measures. At step~4, the latest batch is fully resolved, so only the creator evolves. It reifies TA$_3$, and because the repair loop increased the number of LLM calls, \hot{IntroduceValidation} bounds them. At step~5, nothing remains to learn, and the creator is frozen.
+
+\emph{Adapting to multi-location bugs (steps 6--8).} At step~6, issues arrive whose fault is duplicated in several functions, for example the same overflow logic in \code{\_normalize\_day} and in an ISO-week parser. The agent fixes only the first location, and the new task type causes the creator to resume. A similar-code search after element localization (TA$_4$) and a second element localization step that builds on it (TA$_5$) help on these issues and are accepted, although each lowers the single-location resolve rate by 0.07, which is within $\varepsilon$. The extra locations tempt the agent to edit correct code that merely looks similar. Candidates aimed at the remaining partial fixes gain less than $\delta$ in both steps. At step~8, \hot{SpecializeForTask} therefore asks the LLM for a multi-location variant of $R_3$ whose validation also checks that every localized element was patched and otherwise loops back to patch generation. Applied as TA$_6$, it raises the multi-location resolve rate to 0.58. In the same step, \hot{DeprecateRule} proposes to retire $R_1$, which has not been applied since step~1. The proposal fails the regression test derived from TA$_1$ and is rejected, so the creator keeps the ability to add root-cause analysis to a new repair agent.
+
+\emph{Rolling back (step 9).} No single change lowered the single-location resolve rate by more than $\varepsilon$, but together TA$_4$--TA$_6$ lowered it by 0.17 below its best value, which exceeds $\rho$. The controller therefore rolls back. Among the four counterfactual executors, the one without TA$_4$ and its dependent TA$_5$ scores best (0.59 against 0.56 overall). It restores most of the single-location resolve rate, while TA$_6$ keeps most of the multi-location gain. Rules $R_4$ and $R_5$ become suspect, and their regression tests are removed. This mirrors patch overfitting in program repair~\cite{petke2018gi}, here at the level of the harness. Over the nine steps, the executor changed seven times and the creator six times, each time when the controller judged it useful rather than on a fixed schedule.
+
+% ===========================================================================
+\section{Evaluation}
+\label{sec:evaluation}
+% ===========================================================================
+% TODO (planned separately): research questions, benchmarks (fixed-corpus QA,
+% BrowseComp-Plus/WideSearch/DeepSearchQA if feasible, SWE-bench Lite), held-out
+% executor portfolio for Phi (Def. 2), baselines B0--B9, metrics (Phi, Delta_i,
+% G_i, negative transitions, discovery efficiency, preservation, regression
+% frequency, cost), threshold sensitivity (Table II), statistical analysis.
+% Budget: >= 4 pages together with Section 5.
+
+% ===========================================================================
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+% ===========================================================================
+% TODO: to be written with the evaluation.
+
+% ===========================================================================
+\section{Related Work}
+\label{sec:related}
+% ===========================================================================
+
+\begin{table}[!t]
+\centering
+\caption{How self-improving harness systems represent and govern the improver.}
+\label{tab:compare}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.55cm}@{}}
+\toprule
+\textbf{System} & \textbf{Improver is} & \textbf{Change kept if} & \textbf{Past ability checked} & \textbf{Improver evolves} \\
+\midrule
+DGM~\cite{zhang2026dgm} & agent code & benchmark score, archive & no & every iteration \\
+Hyperagents \cite{zhang2026hyperagents} & agent and meta-agent code & performance & no & every generation \\
+HSI~\cite{zhou2026hsi} & strategy code & performance & no & fixed schedule \\
+RHSI~\cite{lee2026rhsi} & prompt-level loop spec & pairwise feedback & no & every iteration \\
+AHE~\cite{lin2026ahe} & fixed & next-round prediction & revert on failure & never \\
+\mdrhe{} & typed model & conformance, contract & regression suite & controller decides \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Harness and agent optimization.} Prompts, programs, and workflows are optimized from feedback~\cite{pryzant2023apo,yang2024opro,khattab2024dspy,yuksekgonul2024textgrad,agrawal2026gepa,hu2025adas,zhang2025aflow,novikov2025alphaevolve}, and whole harnesses by search over code~\cite{lee2026metaharness}, weakness mining~\cite{zhang2026selfharness}, self-preference~\cite{pan2026dark}, playbooks~\cite{zhang2025ace}, or online adaptation~\cite{karten2026continual,liu2026adaptive}. HarnessDev benchmarks this ability~\cite{wu2026harnessdev}. AHE~\cite{lin2026ahe} turns each edit into a falsifiable prediction, a role our validation specifications share. \mdrhe{} adds checks before execution, reuse of verified edits, and attribution across rounds. Agents that accumulate reflections, skills, insights, or workflows~\cite{shinn2023reflexion,wang2024voyager,zhao2024expel,wang2025awm} resemble \hot{Reify}, but they store text or code without checking that it still reproduces past successes.
+
+\emph{Recursive self-improvement.} Improving one's own improvement procedure goes back to Good~\cite{good1965speculations} and the G\"odel machine~\cite{schmidhuber2007godel}, and it is related to hyper-heuristics, heuristics that select or generate heuristics~\cite{burke2013hyper}. LLM-era instances evolve mutation prompts~\cite{fernando2024promptbreeder}, self-improving scaffolds~\cite{zelikman2024stop,yin2024godel}, or self-modifying agents~\cite{zhang2026dgm,zhang2026hyperagents,zhou2026hsi,zhang2026aevo,dong2026branches,xu2026multitask}. Lee et al.\ refine a prompt-level harness specification from its revision history~\cite{lee2026rhsi}. As Table~\ref{tab:compare} shows, in prior systems the improver is code or text and changes are kept by performance. In \mdrhe{} the improver is a typed model, changes must preserve validated abilities, and a controller decides when it evolves. Our capability measure extends the protocol of Lu et al.~\cite{lu2026improving} to held-out executors.
+
+\emph{Software evolution.} Genetic improvement and automated program repair accept changes that pass regression tests and must guard against overfitting~\cite{petke2018gi}. \mdrhe{} applies this discipline one level up, to the improver. Rollback relates to change impact analysis~\cite{lehnert2011taxonomy,li2013cia}, traceability in MDE~\cite{galvao2007traceability}, and delta debugging~\cite{zeller2002dd}. Treating harness growth as technical debt follows prior work on debt management~\cite{kruchten2012td,besker2018atd}.
+
+\emph{MDE and transformation evolution.} HOTs serve transformation synthesis, adaptation, and composition~\cite{tisi2009hot,kuhne2010explicit}. Transformations co-evolve with metamodels~\cite{cicchetti2008coevolution,herrmannsdoerfer2009cope,kusel2015coevolution}, are learned from examples~\cite{varro2006mtbe,kessentini2012mtbe}, and serve as operators in search-based MDE~\cite{boussaid2017sbmde,fleck2017modularization}. Their verification is surveyed in~\cite{rahim2015verification}. In that work, evolution is driven by metamodel changes, examples, or a fitness function defined by engineers. In \mdrhe{} it is driven by execution evidence and gated by a regression suite derived from provenance. LLMs and MDE have been combined to engineer prompts~\cite{clariso2023mdpe}, assist modelling~\cite{dirocco2025llmmde}, and constrain agents at run time~\cite{wang2026agentspec}. We instead use MDE to govern how agents \emph{evolve}.
+
+\emph{Self-adaptive systems.} Our controller builds on MAPE-K~\cite{kephart2003vision,arcaini2015mapek}, architecture-based adaptation~\cite{garlan2004rainbow}, and runtime models~\cite{blair2009models,bencomo2019models}. EUREMA models layered feedback loops as executable megamodels and lets higher layers adapt lower ones~\cite{vogel2014eurema,kramer2007selfmanaged}. Unlike EUREMA, whose higher layers adapt hand-engineered feedback loops, our adapted layer is an LLM-driven improver whose rule library is learned from execution evidence and whose changes are gated by a regression suite. Adaptation rules can be learned online~\cite{elkhodary2010fusion,zhao2017rl} and assured with formal models and assurance cases~\cite{iftikhar2014activforms,calinescu2018trustworthy}, and LLMs serve as adaptation components~\cite{li2024genaisas,nascimento2023selfadaptive,donakanti2024reimagining}. The spread of agentic SE tools~\cite{hou2024llm4se,wang2025agentsse} makes the assurance of their evolving harnesses increasingly important.
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ===========================================================================
+
+Recursive harness improvement does not emerge reliably when LLM agents freely rewrite themselves and their improvers. We have argued that it can be engineered instead. \mdrhe{} makes both harnesses explicit models, evolves executors through checked, contract-governed rules and creators through regression-gated HOTs, lets a controller decide when each level evolves, and traces harm across generations by counterfactual replay. Its limits are explicit as well. The design space is closed, instruction edits are judged only empirically, dependencies are purely structural, and rollback removes one change at a time. % TODO: add the empirical findings and future work once the evaluation is complete.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

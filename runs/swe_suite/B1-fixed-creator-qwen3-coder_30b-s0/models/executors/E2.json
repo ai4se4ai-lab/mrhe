@@ -1,0 +1,162 @@
+{
+ "id": "RepairAgent",
+ "version": 2,
+ "architecture": "swe_pipeline",
+ "workflow": {
+  "initial": "ReadIssue",
+  "states": [
+   {
+    "name": "ReadIssue",
+    "capability": "Intake",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "SearchCode",
+    "capability": "CodeSearch",
+    "instruction": "",
+    "params": {
+     "top_k": 20,
+     "use_issue_paths": "yes"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "PickFile",
+    "capability": "FileLocalization",
+    "instruction": "",
+    "params": {
+     "n_files": 5
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "LocalizeElements",
+    "capability": "ElementLocalization",
+    "instruction": "For Django tasks, focus on class and method names that match the issue description. Prioritize elements related to the core problem (e.g., identity property, hashability, field comparison). When dealing with ordering issues, pay special attention to query compilation logic and SQL generation methods.",
+    "params": {
+     "max_locations": 8
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ReadCode",
+    "capability": "ContextRetrieval",
+    "instruction": "For Django tasks with complex issues, retrieve more context (up to 200 lines) around the identified elements. Include surrounding class definitions and method signatures. When dealing with ordering or query compilation issues, also include relevant SQL generation code.",
+    "params": {
+     "context_lines": 150,
+     "max_chars": 20000
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "AnalyzeIssue",
+    "capability": "IssueAnalysis",
+    "instruction": "For Django tasks, clearly identify the root cause and propose a fix plan that addresses the specific issue. Ensure the plan accounts for Django's unique architecture (e.g., model fields, relations, ORM behavior). When analyzing ordering issues, consider how query compilation affects field resolution and ordering.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "WritePatch",
+    "capability": "PatchGeneration",
+    "instruction": "For Django tasks, ensure SEARCH/REPLACE blocks are precise and cover the exact lines that need modification. When dealing with identity properties or hashability issues, make sure to include all necessary imports and method definitions. For ordering issues, ensure changes properly handle field resolution and SQL generation.",
+    "params": {
+     "max_edits": 7
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ValidatePatch",
+    "capability": "PatchValidation",
+    "instruction": "For Django tasks, perform lint checks to ensure the patch doesn't introduce undefined names or syntax errors. Also verify that the changes align with Django's coding conventions. For ordering issues, also check that SQL generation logic remains consistent.",
+    "params": {
+     "check": "lint"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Submit",
+    "capability": "Deliver",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "ReadIssue",
+    "target": "SearchCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "SearchCode",
+    "target": "PickFile",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "PickFile",
+    "target": "LocalizeElements",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "LocalizeElements",
+    "target": "ReadCode",
+    "guard": "has_locations",
+    "introduced_by": null
+   },
+   {
+    "source": "LocalizeElements",
+    "target": "ReadCode",
+    "guard": "not has_locations",
+    "introduced_by": null
+   },
+   {
+    "source": "ReadCode",
+    "target": "AnalyzeIssue",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "AnalyzeIssue",
+    "target": "WritePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "WritePatch",
+    "target": "ValidatePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "ValidatePatch",
+    "target": "WritePatch",
+    "guard": "patch_invalid and budget_available",
+    "introduced_by": null
+   },
+   {
+    "source": "ValidatePatch",
+    "target": "Submit",
+    "guard": "patch_valid",
+    "introduced_by": null
+   }
+  ]
+ },
+ "tools": [
+  "RepositoryAccess"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 25,
+  "max_steps": 40,
+  "max_llm_calls": 20,
+  "require_verification": true
+ },
+ "metadata": {
+  "domain": "swe"
+ }
+}

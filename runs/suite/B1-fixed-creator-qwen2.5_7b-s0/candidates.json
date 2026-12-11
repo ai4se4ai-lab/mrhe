@@ -1,0 +1,100 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.25,
+  "reasons": [
+   "token cost grew 5.59x"
+  ],
+  "creator_version": 0,
+  "cost": 1621.5,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 1838.3333333333333,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 1838.3333333333333,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.04490833333333333,
+  "reasons": [
+   "accepted: gain +0.045, focus gain +0.135"
+  ],
+  "creator_version": 0,
+  "cost": 2061.9166666666665,
+  "problem": "MissingEvidence"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2061.9166666666665,
+  "problem": "ExcessiveToolCalls"
+ },
+ {
+  "step": 9,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2061.9166666666665,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 10,
+  "kind": "executor",
+  "source": "nonmde",
+  "rule_key": null,
+  "accepted": true,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2039.4166666666667,
+  "problem": "ExcessiveToolCalls"
+ }
+]

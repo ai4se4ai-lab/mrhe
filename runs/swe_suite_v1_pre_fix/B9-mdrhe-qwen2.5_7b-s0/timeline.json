@@ -1,0 +1,730 @@
+[
+ {
+  "step": 1,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (0) / low coverage (0.00): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": false,
+    "hots": 0
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 2,
+    "invalid": 0,
+    "notes": [
+     "AddConditionalTransition: pattern does not match executor"
+    ]
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 0,
+  "window_score": 0.025,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.0,
+   "resolved_ids": [],
+   "version": 0,
+   "n": 4,
+   "score": 0.2167,
+   "by_type": {
+    "django": 0.2167
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 2926.2,
+   "invalid": 0
+  },
+  "budget_spent": 66.41,
+  "state": {
+   "step": 1,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 1.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [
+    "django"
+   ],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.00; executor evolution expected to help"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": false,
+    "candidates": 1,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 0,
+  "creator_frozen": false,
+  "executor_version": 0,
+  "window_score": 0.025,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.5,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.0,
+   "resolved_ids": [],
+   "version": 0,
+   "n": 4,
+   "score": 0.2167,
+   "by_type": {
+    "django": 0.2167
+   },
+   "evidence_recall": 0.75,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 2926.2,
+   "invalid": 0
+  },
+  "budget_spent": 133.57,
+  "state": {
+   "step": 2,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 1,
+   "creator_stall": 1,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "django"
+   ],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 3,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 3,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (2) / low coverage (0.00): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 1,
+    "hots": [
+     "MineDiagnostic"
+    ]
+   },
+   "executor": {
+    "accepted": true,
+    "ta": "TA-004",
+    "rule": "R_tune:capability=CodeSearch|key=top_k|value=20@v1",
+    "gain": 0.0625,
+    "new_executor": 1,
+    "candidates": 1
+   }
+  },
+  "creator_version": 1,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.025,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.75,
+   "f2p_frac": 0.0833,
+   "empty_patch": 0.0,
+   "resolved_ids": [],
+   "version": 1,
+   "n": 4,
+   "score": 0.2792,
+   "by_type": {
+    "django": 0.2792
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 3644.5,
+   "invalid": 0
+  },
+  "budget_spent": 210.24,
+  "state": {
+   "step": 3,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.025,
+   "window_score_by_type": {
+    "django": 0.025
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 2,
+   "creator_stall": 1,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "WrongFileLocalization",
+    "UnresolvedIssue",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 4,
+  "action": "CoEvolve",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge",
+   "failures remain: evolve creator, then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 2,
+    "hots": [
+     "ReifyValidatedApplication",
+     "TuneSelectionPolicy"
+    ]
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 1,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 2,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.15,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.5,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.375,
+   "resolved_ids": [],
+   "version": 1,
+   "n": 8,
+   "score": 0.1771,
+   "by_type": {
+    "django": 0.2792,
+    "sympy": 0.075
+   },
+   "evidence_recall": 0.875,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 4054.9,
+   "invalid": 0
+  },
+  "budget_spent": 361.13,
+  "state": {
+   "step": 4,
+   "creator_version": 1,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 0.15,
+   "window_score_by_type": {
+    "sympy": 0.15,
+    "django": 0.15
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.5,
+   "recent_executor_gain": 0.0625,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [
+    "sympy"
+   ],
+   "unresolved_failures": [
+    "ZeroLocationIssue",
+    "ZeroLocationIssue",
+    "UnresolvedIssue",
+    "UnresolvedIssue"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_complexity": {
+   "rules": 6,
+   "specific_rules": 1,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 5,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.50; executor evolution expected to help"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "ta": "TA-006",
+    "rule": "R_insert:anchor=FileLocalization|capability=ElementLocalization|instruction=|position=after@v1",
+    "gain": 0.0437,
+    "new_executor": 2,
+    "candidates": 1
+   }
+  },
+  "creator_version": 2,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.0,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.625,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.125,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 8,
+   "score": 0.2208,
+   "by_type": {
+    "django": 0.2792,
+    "sympy": 0.1625
+   },
+   "evidence_recall": 0.875,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4005.9,
+   "invalid": 0
+  },
+  "budget_spent": 513.87,
+  "state": {
+   "step": 5,
+   "creator_version": 2,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 0.075,
+   "window_score_by_type": {
+    "sympy": 0.075,
+    "django": 0.075
+   },
+   "rule_coverage": 0.5,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0625,
+   "unresolved_streak": 1,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "sympy"
+   ],
+   "unresolved_failures": [
+    "ZeroLocationIssue",
+    "ZeroLocationIssue",
+    "EmptyPatch",
+    "EmptyPatch"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 6,
+   "specific_rules": 1,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 7,
+   "transitions": 6,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 6,
+  "action": "CoEvolve",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge",
+   "failures remain: evolve creator, then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 3,
+    "hots": [
+     "ReifyValidatedApplication",
+     "MineDiagnostic",
+     "SpecializeForTaskSemantics"
+    ]
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 2,
+    "invalid": 0,
+    "notes": [
+     "R_tune@v1: pattern does not match executor"
+    ]
+   }
+  },
+  "creator_version": 3,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.15,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.625,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.125,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 8,
+   "score": 0.2208,
+   "by_type": {
+    "django": 0.2792,
+    "sympy": 0.1625
+   },
+   "evidence_recall": 0.875,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4005.9,
+   "invalid": 0
+  },
+  "budget_spent": 719.77,
+  "state": {
+   "step": 6,
+   "creator_version": 2,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.15,
+   "window_score_by_type": {
+    "sympy": 0.0,
+    "django": 0.3
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 0.667,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "EmptyPatch",
+    "UnresolvedIssue",
+    "UnresolvedIssue",
+    "WrongFileLocalization"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 5,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 7,
+   "transitions": 6,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 7,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.00; executor evolution expected to help"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": false,
+    "candidates": 2,
+    "invalid": 0,
+    "notes": [
+     "R_loop@v1: pattern does not match executor"
+    ]
+   }
+  },
+  "creator_version": 3,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.1,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.625,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.125,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 8,
+   "score": 0.2208,
+   "by_type": {
+    "django": 0.2792,
+    "sympy": 0.1625
+   },
+   "evidence_recall": 0.875,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4005.9,
+   "invalid": 0
+  },
+  "budget_spent": 905.69,
+  "state": {
+   "step": 7,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.125,
+   "window_score_by_type": {
+    "sympy": 0.013,
+    "django": 0.237
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.25,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 1,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "EmptyPatch",
+    "UnresolvedIssue",
+    "UnresolvedIssue",
+    "IncompletePatchValidation"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 5,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 7,
+   "transitions": 6,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 8,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (2) / low coverage (0.00): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 4,
+    "hots": [
+     "SynthesizeRule",
+     "SpecializeForTaskSemantics",
+     "SpecializeForTaskSemantics",
+     "SpecializeForTaskSemantics",
+     "SpecializeForTaskSemantics",
+     "SpecializeForTaskSemantics"
+    ]
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 3,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 4,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.0125,
+  "dev": {
+   "resolved": 0.0,
+   "resolved_n": 0,
+   "resolved_by_type": {
+    "django": 0.0,
+    "sympy": 0.0
+   },
+   "localization_hit": 0.75,
+   "file_hit": 0.625,
+   "f2p_frac": 0.0417,
+   "empty_patch": 0.125,
+   "resolved_ids": [],
+   "version": 2,
+   "n": 8,
+   "score": 0.2208,
+   "by_type": {
+    "django": 0.2792,
+    "sympy": 0.1625
+   },
+   "evidence_recall": 0.875,
+   "search_calls": 2.0,
+   "llm_calls": 3.0,
+   "tokens": 4005.9,
+   "invalid": 0
+  },
+  "budget_spent": 1259.37,
+  "state": {
+   "step": 8,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.0875,
+   "window_score_by_type": {
+    "sympy": 0.008,
+    "django": 0.167
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0437,
+   "unresolved_streak": 2,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "IncompletePatchValidation",
+    "IncompletePatchValidation",
+    "EmptyPatch",
+    "UnresolvedIssue"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 14,
+   "specific_rules": 9,
+   "diagnostics": 5,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 7,
+   "transitions": 6,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ }
+]

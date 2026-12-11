@@ -1,0 +1,162 @@
+{
+ "config": {
+  "name": "B0-static",
+  "mode": "mde",
+  "evolve_executor": false,
+  "creator_schedule": "none",
+  "gated": true,
+  "hot": false,
+  "provenance": false,
+  "adaptive": false,
+  "creator_gate": "regression",
+  "executor": "swe_pipeline",
+  "steps": 8,
+  "batch_size": 4,
+  "task_change_step": 4,
+  "evo_per_type": 10,
+  "dev_per_type": 4,
+  "test_per_type": 6,
+  "max_candidates": 3,
+  "max_hots": 6,
+  "budget": Infinity,
+  "seed": 0,
+  "with_oracle": true,
+  "preservation_tolerance": 0.1,
+  "min_gain": 0.02,
+  "regression_tolerance": 0.15,
+  "final_test": true,
+  "domain": "swe",
+  "swe_selection": "experiments/swe/selection.json"
+ },
+ "model": "qwen3-coder:30b",
+ "creator_model": "qwen3-coder:30b",
+ "seconds": 419.9,
+ "final_executor": 0,
+ "final_creator": 0,
+ "counters": {
+  "proposals": 0,
+  "ill_formed": 0,
+  "not_applicable": 0,
+  "structurally_invalid": 0,
+  "invalid_executions": 0,
+  "candidates_evaluated": 0
+ },
+ "budget": {
+  "total": Infinity,
+  "spent": 166.39,
+  "by_purpose": {
+   "execution": {
+    "prompt_tokens": 111869,
+    "completion_tokens": 20700,
+    "tokens": 132569,
+    "llm_calls": 64,
+    "search_calls": 32,
+    "seconds": 244.939
+   },
+   "validation": {
+    "prompt_tokens": 24468,
+    "completion_tokens": 7353,
+    "tokens": 31821,
+    "llm_calls": 16,
+    "search_calls": 8,
+    "seconds": 298.133
+   }
+  }
+ },
+ "test": {
+  "E0": {
+   "resolved": 0.1429,
+   "resolved_n": 4,
+   "resolved_by_type": {
+    "django": 0.0833,
+    "sympy": 0.125,
+    "pytest": 0.25
+   },
+   "localization_hit": 0.4643,
+   "file_hit": 0.3571,
+   "f2p_frac": 0.1607,
+   "empty_patch": 0.2857,
+   "resolved_ids": [
+    "django__django-16527",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-7373",
+    "sympy__sympy-21847"
+   ],
+   "version": 0,
+   "n": 28,
+   "score": 0.2339,
+   "by_type": {
+    "django": 0.1583,
+    "sympy": 0.2125,
+    "pytest": 0.3688
+   },
+   "evidence_recall": 0.6071,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 4202.4,
+   "invalid": 0
+  },
+  "final": {
+   "resolved": 0.1429,
+   "resolved_n": 4,
+   "resolved_by_type": {
+    "django": 0.0833,
+    "sympy": 0.125,
+    "pytest": 0.25
+   },
+   "localization_hit": 0.4643,
+   "file_hit": 0.3571,
+   "f2p_frac": 0.1607,
+   "empty_patch": 0.2857,
+   "resolved_ids": [
+    "django__django-16527",
+    "pytest-dev__pytest-5227",
+    "pytest-dev__pytest-7373",
+    "sympy__sympy-21847"
+   ],
+   "version": 0,
+   "n": 28,
+   "score": 0.2339,
+   "by_type": {
+    "django": 0.1583,
+    "sympy": 0.2125,
+    "pytest": 0.3688
+   },
+   "evidence_recall": 0.6071,
+   "search_calls": 2.0,
+   "llm_calls": 2.0,
+   "tokens": 4202.4,
+   "invalid": 0
+  },
+  "gain": 0.0
+ },
+ "creator_complexity": {
+  "rules": 5,
+  "specific_rules": 0,
+  "diagnostics": 3,
+  "notes": 0
+ },
+ "executor_complexity": {
+  "states": 6,
+  "transitions": 5,
+  "guarded_transitions": 0,
+  "prompt_chars": 0
+ },
+ "committed_executor_transformations": 0,
+ "accepted_executor_candidates": 0,
+ "executor_candidates": 0,
+ "hot_applications": {
+  "accepted": 0,
+  "rejected": 0
+ },
+ "actions": [
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution",
+  "SuspendEvolution"
+ ]
+}

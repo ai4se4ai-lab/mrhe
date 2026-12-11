@@ -1,0 +1,209 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "2ac7208b4003",
+   "target_executor": "614220485203",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.26249999999999996,
+    "rationale": "The improved harness addresses the identified failure modes by:\n\n1. Increasing search results (top_k=15) and prioritizing issue paths to better locate relevant Django files.\n2. Expanding file localiza",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-002",
+   "step": 2,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "614220485203",
+   "target_executor": "62e6669ba568",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.11249999999999993,
+    "rationale": "The improvements focus on addressing the specific challenges identified in Django-related tasks where patches fail to resolve issues. Key changes include: 1) Increasing top_k in CodeSearch to 20 to im",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-003",
+   "step": 3,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "62e6669ba568",
+   "target_executor": "8e12ece5c958",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.11249999999999993,
+    "rationale": "The main issues identified were empty patches and unresolved Django issues. The improved harness addresses these by: 1) Adding a guard condition 'not patch_empty' to prevent infinite loops when patche",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 4,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "8e12ece5c958",
+   "target_executor": "d0d40e5599d8",
+   "source_version": 3,
+   "target_version": 4,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.09375,
+    "rationale": "The harness was modified to better address SymPy-specific issues by adjusting the instructions for ElementLocalization and ContextRetrieval states. The new instructions emphasize focusing on symbolic ",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-005",
+   "step": 5,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "d0d40e5599d8",
+   "target_executor": "9275d159c351",
+   "source_version": 4,
+   "target_version": 5,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": -0.08125000000000004,
+    "rationale": "The improvements focus on enhancing the agent's ability to handle SymPy and Django specific issues. For SymPy tasks, I've added more targeted instructions for FileLocalization and ElementLocalization ",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "9275d159c351",
+   "target_executor": "057172074da3",
+   "source_version": 5,
+   "target_version": 6,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.03125,
+    "rationale": "The main issue identified was that Django tasks were failing due to unresolved issues, particularly with ordering logic. The improvement focuses on enhancing the instructions for both 'PickFile' and '",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-007",
+   "step": 7,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "057172074da3",
+   "target_executor": "f1f315ceff43",
+   "source_version": 6,
+   "target_version": 7,
+   "motivation": [
+    "UnresolvedIssue"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.050000000000000044,
+    "rationale": "The main issue identified was that SymPy tasks were failing due to patches not making tests pass. The root cause appears to be in the PatchGeneration capability where the generated patches don't prope",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-002"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-003"
+  },
+  "4": {
+   "parent": 3,
+   "ta": "TA-004"
+  },
+  "5": {
+   "parent": 4,
+   "ta": "TA-005"
+  },
+  "6": {
+   "parent": 5,
+   "ta": "TA-006"
+  },
+  "7": {
+   "parent": 6,
+   "ta": "TA-007"
+  }
+ },
+ "dependency_edges": []
+}

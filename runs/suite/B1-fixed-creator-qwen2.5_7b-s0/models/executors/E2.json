@@ -1,0 +1,206 @@
+{
+ "id": "ResearchAssistant",
+ "version": 2,
+ "architecture": "sequential",
+ "workflow": {
+  "initial": "ReceiveQuestion",
+  "states": [
+   {
+    "name": "ReceiveQuestion",
+    "capability": "Intake",
+    "instruction": "Receive the question from the user.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "Decompose",
+    "capability": "Decompose",
+    "instruction": "Decompose the question into sub-questions.",
+    "params": {
+     "max_subquestions": 4
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Plan",
+    "capability": "Plan",
+    "instruction": "Plan the pieces of information to look up.",
+    "params": {
+     "max_subquestions": 4
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "GenerateQuery",
+    "capability": "QueryGeneration",
+    "instruction": "Generate search queries based on the sub-questions.",
+    "params": {
+     "n_queries": 1
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "QueryExpansion",
+    "capability": "QueryExpansion",
+    "instruction": "Expand the generated queries with alternative phrasings.",
+    "params": {
+     "k": 2
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "DeduplicateQueries",
+    "capability": "DeduplicateQueries",
+    "instruction": "Remove duplicate queries.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "EvidenceRetrieval",
+    "capability": "EvidenceRetrieval",
+    "instruction": "Retrieve relevant documents for the queries.",
+    "params": {
+     "top_k": 3
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "EvidenceFilter",
+    "capability": "EvidenceFilter",
+    "instruction": "Filter out irrelevant documents.",
+    "params": {
+     "keep": 5
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Aggregation",
+    "capability": "Aggregation",
+    "instruction": "Aggregate duplicate documents.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "EvidenceVerification",
+    "capability": "EvidenceVerification",
+    "instruction": "Verify the completeness of the evidence.",
+    "params": {
+     "mode": "answer"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "CoverageEstimation",
+    "capability": "CoverageEstimation",
+    "instruction": "Estimate the coverage of the evidence.",
+    "params": {
+     "max_rounds": 3
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "GenerateAnswer",
+    "capability": "AnswerSynthesis",
+    "instruction": "Generate the final answer from the verified documents.",
+    "params": {
+     "max_docs": 8,
+     "answer_format": "auto"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Deliver",
+    "capability": "Deliver",
+    "instruction": "Deliver the final answer to the user.",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "ReceiveQuestion",
+    "target": "Decompose",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "Decompose",
+    "target": "Plan",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "Plan",
+    "target": "GenerateQuery",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "GenerateQuery",
+    "target": "QueryExpansion",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "QueryExpansion",
+    "target": "DeduplicateQueries",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "DeduplicateQueries",
+    "target": "EvidenceRetrieval",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "EvidenceRetrieval",
+    "target": "EvidenceFilter",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "EvidenceFilter",
+    "target": "Aggregation",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "Aggregation",
+    "target": "EvidenceVerification",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "EvidenceVerification",
+    "target": "CoverageEstimation",
+    "guard": "evidence_incomplete and budget_available",
+    "introduced_by": null
+   },
+   {
+    "source": "CoverageEstimation",
+    "target": "GenerateAnswer",
+    "guard": "coverage_sufficient or budget_unavailable",
+    "introduced_by": null
+   },
+   {
+    "source": "GenerateAnswer",
+    "target": "Deliver",
+    "guard": "always",
+    "introduced_by": null
+   }
+  ]
+ },
+ "tools": [
+  "DocumentSearch",
+  "FullDocumentRetrieval"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 20,
+  "max_steps": 30,
+  "max_llm_calls": 30,
+  "require_verification": false
+ },
+ "metadata": {}
+}

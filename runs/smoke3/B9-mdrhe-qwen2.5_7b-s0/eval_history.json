@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.75,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 0.5
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 1,
+  "version": 1,
+  "score": 1.0,
+  "by_type": {
+   "single_fact": 1.0,
+   "multi_constraint": 1.0
+  },
+  "validated": true
+ }
+]

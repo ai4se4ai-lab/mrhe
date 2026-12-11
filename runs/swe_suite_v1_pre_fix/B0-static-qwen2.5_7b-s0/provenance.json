@@ -1,0 +1,12 @@
+{
+ "transformation_applications": [],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  }
+ },
+ "dependency_edges": []
+}

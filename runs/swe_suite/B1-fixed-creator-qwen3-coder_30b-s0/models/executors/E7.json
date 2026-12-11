@@ -1,0 +1,162 @@
+{
+ "id": "RepairAgent",
+ "version": 7,
+ "architecture": "swe_pipeline",
+ "workflow": {
+  "initial": "ReadIssue",
+  "states": [
+   {
+    "name": "ReadIssue",
+    "capability": "Intake",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "SearchCode",
+    "capability": "CodeSearch",
+    "instruction": "",
+    "params": {
+     "top_k": 20,
+     "use_issue_paths": "yes"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "PickFile",
+    "capability": "FileLocalization",
+    "instruction": "For SymPy tasks, prioritize files related to symbolic computation, expression evaluation, and function definitions. When dealing with substitution or evaluation issues, focus on files containing eval methods and argument handling logic. For Django tasks, prioritize files related to query construction, filtering, and ordering logic, especially those in the sql/compiler module.",
+    "params": {
+     "n_files": 5
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "LocalizeElements",
+    "capability": "ElementLocalization",
+    "instruction": "For SymPy tasks, focus on class and method names that match the issue description. Prioritize elements related to the core problem (e.g., symbolic computation, expression evaluation, function definitions). When dealing with substitution issues, pay special attention to eval methods and argument handling logic. For Django tasks, prioritize elements related to query construction, filtering, and ordering logic. Focus on methods that handle ordering operations in sql/compiler.py.",
+    "params": {
+     "max_locations": 8
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ReadCode",
+    "capability": "ContextRetrieval",
+    "instruction": "For SymPy tasks with complex issues, retrieve more context (up to 200 lines) around the identified elements. Include surrounding class definitions and method signatures. When dealing with substitution or evaluation issues, also include relevant symbolic computation code. For Django tasks, retrieve context around query construction methods and filtering logic. Pay special attention to ordering-related code in sql/compiler.py.",
+    "params": {
+     "context_lines": 150,
+     "max_chars": 20000
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "AnalyzeIssue",
+    "capability": "IssueAnalysis",
+    "instruction": "For SymPy tasks, clearly identify the root cause and propose a fix plan that addresses the specific issue. Ensure the plan accounts for SymPy's unique architecture (e.g., symbolic expressions, function evaluation, expression trees). When analyzing substitution or evaluation issues, consider how argument handling affects computation. For Django tasks, analyze query construction and filtering logic to understand why the error occurs. Specifically, for ordering issues in Django, examine how ordering directions are inherited from model defaults vs explicit calls.",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "WritePatch",
+    "capability": "PatchGeneration",
+    "instruction": "For SymPy tasks, ensure SEARCH/REPLACE blocks are precise and cover the exact lines that need modification. When dealing with symbolic computation or evaluation issues, make sure to include all necessary imports and method definitions. For substitution issues, ensure changes properly handle argument parsing and expression evaluation. If no clear fix is apparent, write a placeholder comment indicating the need for further investigation. For Django tasks, ensure SEARCH/REPLACE blocks are precise and cover the exact lines that need modification. When dealing with query construction or filtering logic, make sure to include all necessary imports and method definitions. Pay special attention to ordering logic in sql/compiler.py - ensure explicit ordering direction is respected. For SymPy tasks specifically, when generating patches for printers or code generation, ensure that the changes are consistent with existing printer patterns and handle edge cases like single-element tuples properly.",
+    "params": {
+     "max_edits": 7
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ValidatePatch",
+    "capability": "PatchValidation",
+    "instruction": "For SymPy tasks, perform lint checks to ensure the patch doesn't introduce undefined names or syntax errors. Also verify that the changes align with SymPy's coding conventions. For substitution or evaluation issues, also check that symbolic computation logic remains consistent. If validation fails due to malformed SEARCH/REPLACE blocks, attempt to rewrite them with clearer boundaries. For Django tasks, perform lint checks to ensure the patch doesn't introduce undefined names or syntax errors. Also verify that the changes align with Django's coding conventions. Specifically for Django ordering issues, verify that the fix correctly handles explicit ordering direction from order_by() calls. For SymPy tasks, also validate that the generated code would actually work in a Python interpreter and that printer methods are properly integrated into the class hierarchy.",
+    "params": {
+     "check": "lint"
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "Submit",
+    "capability": "Deliver",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "ReadIssue",
+    "target": "SearchCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "SearchCode",
+    "target": "PickFile",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "PickFile",
+    "target": "LocalizeElements",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "LocalizeElements",
+    "target": "ReadCode",
+    "guard": "has_locations",
+    "introduced_by": null
+   },
+   {
+    "source": "LocalizeElements",
+    "target": "ReadCode",
+    "guard": "not has_locations",
+    "introduced_by": null
+   },
+   {
+    "source": "ReadCode",
+    "target": "AnalyzeIssue",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "AnalyzeIssue",
+    "target": "WritePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "WritePatch",
+    "target": "ValidatePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "ValidatePatch",
+    "target": "WritePatch",
+    "guard": "patch_invalid and budget_available and not patch_empty",
+    "introduced_by": null
+   },
+   {
+    "source": "ValidatePatch",
+    "target": "Submit",
+    "guard": "patch_valid or patch_empty",
+    "introduced_by": null
+   }
+  ]
+ },
+ "tools": [
+  "RepositoryAccess"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 25,
+  "max_steps": 40,
+  "max_llm_calls": 20,
+  "require_verification": true
+ },
+ "metadata": {
+  "domain": "swe"
+ }
+}

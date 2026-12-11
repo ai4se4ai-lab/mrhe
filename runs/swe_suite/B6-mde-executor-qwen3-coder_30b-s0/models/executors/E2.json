@@ -1,0 +1,114 @@
+{
+ "id": "RepairAgent",
+ "version": 2,
+ "architecture": "swe_pipeline",
+ "workflow": {
+  "initial": "ReadIssue",
+  "states": [
+   {
+    "name": "ReadIssue",
+    "capability": "Intake",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "IssueAnalysisStep",
+    "capability": "IssueAnalysis",
+    "instruction": "",
+    "params": {},
+    "introduced_by": "TA-011"
+   },
+   {
+    "name": "SearchCode",
+    "capability": "CodeSearch",
+    "instruction": "",
+    "params": {
+     "top_k": 20
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "PickFile",
+    "capability": "FileLocalization",
+    "instruction": "",
+    "params": {
+     "n_files": 1
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "ReadCode",
+    "capability": "ContextRetrieval",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "WritePatch",
+    "capability": "PatchGeneration",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "Submit",
+    "capability": "Deliver",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "IssueAnalysisStep",
+    "target": "SearchCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "SearchCode",
+    "target": "PickFile",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "PickFile",
+    "target": "ReadCode",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "ReadCode",
+    "target": "WritePatch",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "WritePatch",
+    "target": "Submit",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "ReadIssue",
+    "target": "IssueAnalysisStep",
+    "guard": "always",
+    "introduced_by": "TA-011"
+   }
+  ]
+ },
+ "tools": [
+  "RepositoryAccess"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 20,
+  "max_steps": 30,
+  "max_llm_calls": 12,
+  "require_verification": false
+ },
+ "metadata": {
+  "domain": "swe"
+ }
+}

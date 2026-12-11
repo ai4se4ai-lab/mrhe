@@ -1,0 +1,209 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "3fcf1d2f8087",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.25,
+    "rationale": "The improved harness includes additional steps for query expansion and deduplication to ensure more comprehensive and unique queries. The EvidenceVerification and CoverageEstimation steps are added to",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-002",
+   "step": 5,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "3fcf1d2f8087",
+   "target_executor": "0f51d546894a",
+   "source_version": 1,
+   "target_version": 2,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original structure but adds a guard condition to the 'CoverageEstimation' state to ensure that the 'budget_available' condition is met before transitioning to 'Gener",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-003",
+   "step": 6,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "0f51d546894a",
+   "target_executor": "e59a5f180e25",
+   "source_version": 2,
+   "target_version": 3,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original structure but adds a 'Budget' state to manage the budget availability, which is crucial for the 'CoverageEstimation' and 'GenerateAnswer' states. This ensur",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-004",
+   "step": 7,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "e59a5f180e25",
+   "target_executor": "73d6fdaec653",
+   "source_version": 3,
+   "target_version": 4,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.04490833333333333,
+    "rationale": "The improved harness increases the number of queries generated and expanded to ensure more comprehensive coverage. It also increases the number of documents retrieved and filtered to improve the chanc",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-005",
+   "step": 8,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "73d6fdaec653",
+   "target_executor": "42c7e9e1bc36",
+   "source_version": 4,
+   "target_version": 5,
+   "motivation": [
+    "ExcessiveToolCalls"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original structure but introduces a more refined approach to managing the search budget and ensuring that the evidence retrieval process is more efficient. The key c",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-006",
+   "step": 9,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "42c7e9e1bc36",
+   "target_executor": "9132b3a335e4",
+   "source_version": 5,
+   "target_version": 6,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness maintains the original structure but introduces a more detailed and specific approach to handling enumeration tasks. The key changes include adjusting the number of queries and se",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  },
+  {
+   "id": "TA-007",
+   "step": 10,
+   "creator_version": 0,
+   "rule_key": "FreeEdit",
+   "rule_snapshot": {},
+   "binding": {},
+   "source_executor": "9132b3a335e4",
+   "target_executor": "4bfcac4165de",
+   "source_version": 6,
+   "target_version": 7,
+   "motivation": [
+    "ExcessiveToolCalls"
+   ],
+   "evidence": [],
+   "validation": {
+    "gain": 0.0,
+    "rationale": "The improved harness reduces the number of search calls by lowering the 'max_search_calls' policy parameter from 20 to 15. This should help in managing the search budget more effectively, thereby addr",
+    "source": "nonmde"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [],
+ "hot_applications": [],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-001"
+  },
+  "2": {
+   "parent": 1,
+   "ta": "TA-002"
+  },
+  "3": {
+   "parent": 2,
+   "ta": "TA-003"
+  },
+  "4": {
+   "parent": 3,
+   "ta": "TA-004"
+  },
+  "5": {
+   "parent": 4,
+   "ta": "TA-005"
+  },
+  "6": {
+   "parent": 5,
+   "ta": "TA-006"
+  },
+  "7": {
+   "parent": 6,
+   "ta": "TA-007"
+  }
+ },
+ "dependency_edges": []
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "kind": "dev",
+  "step": 0,
+  "version": 0,
+  "score": 0.216675,
+  "by_type": {
+   "django": 0.216675
+  },
+  "validated": true
+ },
+ {
+  "kind": "dev",
+  "step": 2,
+  "version": 1,
+  "score": 0.1770875,
+  "by_type": {
+   "django": 0.279175,
+   "sympy": 0.075
+  },
+  "validated": true
+ }
+]

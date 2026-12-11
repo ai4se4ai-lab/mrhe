@@ -1,0 +1,23 @@
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# LaTeX build intermediates (keep PDFs).
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Local credentials and environment settings.
+.env
+.env.*
+!.env.example

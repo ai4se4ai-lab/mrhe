@@ -1,0 +1,147 @@
+{
+ "config": {
+  "name": "B4-gated-coevolution",
+  "mode": "nonmde",
+  "evolve_executor": true,
+  "creator_schedule": "always",
+  "gated": true,
+  "hot": false,
+  "provenance": false,
+  "adaptive": false,
+  "creator_gate": "portfolio",
+  "executor": "sequential",
+  "steps": 6,
+  "batch_size": 6,
+  "task_change_step": 3,
+  "evo_per_type": 10,
+  "dev_per_type": 4,
+  "test_per_type": 6,
+  "max_candidates": 3,
+  "max_hots": 6,
+  "budget": Infinity,
+  "seed": 0,
+  "with_oracle": true,
+  "preservation_tolerance": 0.1,
+  "min_gain": 0.02,
+  "regression_tolerance": 0.15,
+  "final_test": true
+ },
+ "model": "mock",
+ "seconds": 0.1,
+ "final_executor": 1,
+ "final_creator": 0,
+ "counters": {
+  "proposals": 18,
+  "ill_formed": 0,
+  "not_applicable": 0,
+  "structurally_invalid": 0,
+  "invalid_executions": 0,
+  "candidates_evaluated": 18
+ },
+ "budget": {
+  "total": Infinity,
+  "spent": 193.085,
+  "by_purpose": {
+   "execution": {
+    "prompt_tokens": 4882,
+    "completion_tokens": 436,
+    "tokens": 5318,
+    "llm_calls": 72,
+    "search_calls": 36,
+    "seconds": 0.001
+   },
+   "creator_evolution": {
+    "prompt_tokens": 855,
+    "completion_tokens": 90,
+    "tokens": 945,
+    "llm_calls": 6,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "creator_validation": {
+    "prompt_tokens": 87371,
+    "completion_tokens": 3029,
+    "tokens": 90400,
+    "llm_calls": 548,
+    "search_calls": 24,
+    "seconds": 0.002
+   },
+   "validation": {
+    "prompt_tokens": 77559,
+    "completion_tokens": 419,
+    "tokens": 77978,
+    "llm_calls": 612,
+    "search_calls": 36,
+    "seconds": 0.001
+   },
+   "creator": {
+    "prompt_tokens": 11934,
+    "completion_tokens": 1710,
+    "tokens": 13644,
+    "llm_calls": 18,
+    "search_calls": 0,
+    "seconds": 0.001
+   }
+  }
+ },
+ "test": {
+  "E0": {
+   "version": 0,
+   "n": 18,
+   "score": 0.6073,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.8218
+   },
+   "evidence_recall": 0.8019,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 134.8,
+   "invalid": 0
+  },
+  "final": {
+   "version": 1,
+   "n": 18,
+   "score": 0.6335,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 0.0,
+    "enumeration": 0.9005
+   },
+   "evidence_recall": 0.9287,
+   "search_calls": 1.0,
+   "llm_calls": 2.0,
+   "tokens": 156.4,
+   "invalid": 0
+  },
+  "gain": 0.0262
+ },
+ "creator_complexity": {
+  "rules": 5,
+  "specific_rules": 0,
+  "diagnostics": 3,
+  "notes": 0
+ },
+ "executor_complexity": {
+  "states": 5,
+  "transitions": 4,
+  "guarded_transitions": 0,
+  "prompt_chars": 0
+ },
+ "committed_executor_transformations": 1,
+ "accepted_executor_candidates": 3,
+ "executor_candidates": 18,
+ "hot_applications": {
+  "accepted": 0,
+  "rejected": 0
+ },
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ]
+}

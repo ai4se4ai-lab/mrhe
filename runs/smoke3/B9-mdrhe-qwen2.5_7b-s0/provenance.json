@@ -1,0 +1,1654 @@
+{
+ "transformation_applications": [
+  {
+   "id": "TA-002",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "Decompose",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_before",
+      "target": "anchor",
+      "args": {
+       "name": "DecomposeStep",
+       "capability": "Decompose"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:Decompose"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "GenerateQuery",
+    "$new": "DecomposeStep"
+   },
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "ef5cfdbcfc97",
+   "source_version": 0,
+   "target_version": 1,
+   "motivation": [
+    "LowEvidenceRecall"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00004",
+    "EV-00006"
+   ],
+   "validation": {
+    "gain": 0.25,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.5
+    },
+    "reasons": [
+     "accepted: gain +0.250, focus gain +0.500"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "LowEvidenceRecall",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 1.75,
+    "tokens_delta": 251.9,
+    "dev": {
+     "version": 1,
+     "n": 8,
+     "score": 1.0,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 2.75,
+     "llm_calls": 3.0,
+     "tokens": 541.8,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_before(anchor, name='DecomposeStep', capability='Decompose')",
+    "reified": true
+   },
+   "dependencies": [],
+   "created_elements": [
+    "DecomposeStep"
+   ],
+   "status": "validated"
+  }
+ ],
+ "rejected_applications": [
+  {
+   "id": "TA-001",
+   "step": 1,
+   "creator_version": 1,
+   "rule_key": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 6
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "RetrieveDocuments"
+   },
+   "source_executor": "4518ee5c6b24",
+   "target_executor": "b0ede82f1076",
+   "source_version": 0,
+   "target_version": null,
+   "motivation": [
+    "LowEvidenceRecall"
+   ],
+   "evidence": [
+    "EV-00001",
+    "EV-00004",
+    "EV-00006"
+   ],
+   "validation": {
+    "gain": 0.125,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.25
+    },
+    "reasons": [
+     "accepted: gain +0.125, focus gain +0.250"
+    ],
+    "context": {
+     "task.multi_constraint": true,
+     "task.enumeration": false,
+     "task.n_years": 2.0,
+     "task.n_entities": 2.0,
+     "task.n_constraints": 4.0,
+     "task.length": 17.0,
+     "task.inferred_type": "multi_constraint",
+     "obs.query_count": 1.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 1.0,
+     "obs.search_budget_used": 0.05,
+     "obs.steps": 5.0,
+     "obs.llm_calls": 2.0,
+     "obs.docs_retrieved": 3.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 1.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "multi_constraint",
+     "failure.type": "LowEvidenceRecall",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 66.5,
+    "dev": {
+     "version": 1,
+     "n": 8,
+     "score": 0.875,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.75
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 1.0,
+     "llm_calls": 2.0,
+     "tokens": 356.4,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=6)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-003",
+   "step": 5,
+   "creator_version": 2,
+   "rule_key": "R_tune:capability=AnswerSynthesis|key=max_docs|value=10@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=AnswerSynthesis|key=max_docs|value=10",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "max_docs",
+       "value": 10
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateAnswer"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "a9ee3724bb06",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00049",
+    "EV-00050"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 3.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 3.5,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9524,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8571
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 3.0,
+     "tokens": 584.8,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='max_docs', value=10)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-004",
+   "step": 5,
+   "creator_version": 2,
+   "rule_key": "R_tune:capability=EvidenceRetrieval|key=top_k|value=5@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=EvidenceRetrieval|key=top_k|value=5",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 5
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "RetrieveDocuments"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "71c049520a6b",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00049",
+    "EV-00050"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 3.0,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 36.8,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9524,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8571
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.17,
+     "llm_calls": 3.0,
+     "tokens": 618.1,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=5)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-005",
+   "step": 6,
+   "creator_version": 2,
+   "rule_key": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+   "rule_snapshot": {
+    "id": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6",
+    "name": "TuneParameter",
+    "version": 1,
+    "kind": "specific",
+    "description": "Set a typed parameter of a capability, e.g. EvidenceRetrieval.top_k (documents per query), QueryGeneration.n_queries (queries per sub-question), Decompose.max_subquestions, EvidenceVerification.mode, AnswerSynthesis.max_docs.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "s",
+      "args": {
+       "key": "top_k",
+       "value": 6
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_tune@v1",
+    "parent": "R_tune@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "RetrieveDocuments"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "98a93e42a95a",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [
+    "EV-00050",
+    "EV-00083",
+    "EV-00084"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.667,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.333,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "MissingEvidence",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_tune@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 40.0,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9524,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8571
+     },
+     "evidence_recall": 1.0,
+     "search_calls": 3.17,
+     "llm_calls": 3.0,
+     "tokens": 621.2,
+     "invalid": 0
+    },
+    "summary": "TuneParameter: set_param(s, key='top_k', value=6)"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-006",
+   "step": 6,
+   "creator_version": 2,
+   "rule_key": "R_insert:anchor=EvidenceRetrieval|capability=EvidenceVerification|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=EvidenceRetrieval|capability=EvidenceVerification|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "EvidenceVerification",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "EvidenceVerificationStep",
+       "capability": "EvidenceVerification"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:EvidenceVerification"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "RetrieveDocuments",
+    "$new": "EvidenceVerificationStep"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "90f71f3e2b3c",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [
+    "EV-00050",
+    "EV-00083",
+    "EV-00084"
+   ],
+   "validation": {
+    "gain": -0.0159,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": -0.048
+    },
+    "reasons": [
+     "objective gain -0.016 (focus -0.048) below 0.020",
+     "overall score decreased -0.016"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.667,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.333,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "MissingEvidence",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 633.8,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9365,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8095
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 4.0,
+     "tokens": 1215.0,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='EvidenceVerificationStep', capability='EvidenceVerification')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "EvidenceVerificationStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-007",
+   "step": 6,
+   "creator_version": 2,
+   "rule_key": "R_prompt:capability=QueryGeneration@v1",
+   "rule_snapshot": {
+    "id": "R_prompt:capability=QueryGeneration",
+    "name": "RefinePrompt",
+    "version": 1,
+    "kind": "specific",
+    "description": "Append guidance to the instruction of the state performing a capability.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "s",
+      "capability": "QueryGeneration",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "append_instruction",
+      "target": "s",
+      "args": {
+       "text": "Ensure that the generated queries cover all necessary years and entities."
+      }
+     }
+    ],
+    "postconditions": [],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_prompt@v1",
+    "parent": "R_prompt@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "s": "GenerateQuery"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "7750453b4e20",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "MissingEvidence"
+   ],
+   "evidence": [
+    "EV-00050",
+    "EV-00083",
+    "EV-00084"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.667,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.333,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "MissingEvidence",
+     "failure.confidence": 0.7
+    },
+    "lib_key": "R_prompt@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 12.5,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9524,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8571
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 3.0,
+     "tokens": 593.8,
+     "invalid": 0
+    },
+    "summary": "RefinePrompt: append_instruction(s, text='Ensure that the generated queries cover all necessary years and entities.')"
+   },
+   "dependencies": [],
+   "created_elements": [],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-008",
+   "step": 7,
+   "creator_version": 3,
+   "rule_key": "R2@v1",
+   "rule_snapshot": {
+    "id": "R2",
+    "name": "EnsureVerificationBeforeAnswer",
+    "version": 1,
+    "kind": "specific",
+    "description": "Ensure that evidence verification is performed before generating the final answer to avoid incorrect answers in enumeration tasks.",
+    "addresses": [
+     "IncorrectAnswer"
+    ],
+    "pattern": [
+     {
+      "var": "r",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "g",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "v",
+      "capability": "EvidenceVerification",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.enumeration",
+      "op": "==",
+      "value": true
+     }
+    ],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "r",
+      "args": {
+       "name": "VerifyEvidence",
+       "capability": "EvidenceVerification",
+       "bind": "v"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "v",
+      "args": {
+       "to": "g",
+       "guard": "evidence_complete and budget_available"
+      }
+     }
+    ],
+    "postconditions": [
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SynthesizeRule",
+    "parent": null,
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "r": "RetrieveDocuments",
+    "g": "GenerateAnswer",
+    "v": "VerifyEvidence"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "4957dc33a55d",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00083",
+    "EV-00084",
+    "EV-00125",
+    "EV-00127"
+   ],
+   "validation": {
+    "gain": -0.0159,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": -0.048
+    },
+    "reasons": [
+     "objective gain -0.016 (focus -0.048) below 0.020",
+     "overall score decreased -0.016"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.5,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R2@v1",
+    "source": "library",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 633.8,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9365,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8095
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 4.0,
+     "tokens": 1215.0,
+     "invalid": 0
+    },
+    "summary": "EnsureVerificationBeforeAnswer: insert_after(r, name='VerifyEvidence', capability='EvidenceVerification', bind='v'); add_transition(v, to='g', guard='evidence_complete and budget_available')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "VerifyEvidence",
+    "VerifyEvidence->GenerateAnswer"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-009",
+   "step": 8,
+   "creator_version": 3,
+   "rule_key": "R_insert:anchor=AnswerSynthesis|capability=EvidenceVerification|instruction=|position=after@v1",
+   "rule_snapshot": {
+    "id": "R_insert:anchor=AnswerSynthesis|capability=EvidenceVerification|instruction=|position=after",
+    "name": "InsertWorkflowStep",
+    "version": 1,
+    "kind": "specific",
+    "description": "Insert a new workflow state with a given capability before or after an anchor state.",
+    "addresses": [],
+    "pattern": [
+     {
+      "var": "anchor",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "dup",
+      "capability": "EvidenceVerification",
+      "state_name": null,
+      "negative": true
+     }
+    ],
+    "guards": [],
+    "actions": [
+     {
+      "op": "insert_after",
+      "target": "anchor",
+      "args": {
+       "name": "EvidenceVerificationStep",
+       "capability": "EvidenceVerification"
+      }
+     }
+    ],
+    "postconditions": [
+     "has:EvidenceVerification"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [
+     {
+      "metric": "score",
+      "direction": "increase",
+      "tolerance": 0.0
+     }
+    ],
+    "slots": {},
+    "status": "proposed",
+    "origin": "instance-of:R_insert@v1",
+    "parent": "R_insert@v1",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "anchor": "GenerateAnswer",
+    "$new": "EvidenceVerificationStep"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "402cc162c88e",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "IncompleteEvidence"
+   ],
+   "evidence": [
+    "EV-00125",
+    "EV-00127",
+    "EV-00143",
+    "EV-00144",
+    "EV-00145"
+   ],
+   "validation": {
+    "gain": 0.0,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": 0.0,
+     "enumeration": 0.0
+    },
+    "reasons": [
+     "objective gain +0.000 (focus +0.000) below 0.020"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 6.8,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.4,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncompleteEvidence",
+     "failure.confidence": 0.95
+    },
+    "lib_key": "R_insert@v1",
+    "source": "llm",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 492.5,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.9524,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 1.0,
+      "enumeration": 0.8571
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 4.0,
+     "tokens": 1073.8,
+     "invalid": 0
+    },
+    "summary": "InsertWorkflowStep: insert_after(anchor, name='EvidenceVerificationStep', capability='EvidenceVerification')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "EvidenceVerificationStep"
+   ],
+   "status": "rejected"
+  },
+  {
+   "id": "TA-010",
+   "step": 10,
+   "creator_version": 4,
+   "rule_key": "R1s@v1",
+   "rule_snapshot": {
+    "id": "R1s",
+    "name": "EnsureVerificationBeforeAnswerForEnumerations",
+    "version": 1,
+    "kind": "specific",
+    "description": "Ensure that verification is performed before answering for enumeration tasks to match the reference answer.",
+    "addresses": [
+     "IncorrectAnswer"
+    ],
+    "pattern": [
+     {
+      "var": "a",
+      "capability": "AnswerSynthesis",
+      "state_name": null,
+      "negative": false
+     },
+     {
+      "var": "v",
+      "capability": "EvidenceVerification",
+      "state_name": null,
+      "negative": true
+     },
+     {
+      "var": "r",
+      "capability": "EvidenceRetrieval",
+      "state_name": null,
+      "negative": false
+     }
+    ],
+    "guards": [
+     {
+      "feature": "task.enumeration",
+      "op": "==",
+      "value": true
+     }
+    ],
+    "actions": [
+     {
+      "op": "set_param",
+      "target": "a",
+      "args": {
+       "key": "answer_format",
+       "value": "list"
+      }
+     },
+     {
+      "op": "insert_after",
+      "target": "r",
+      "args": {
+       "name": "VerifyEvidence",
+       "capability": "EvidenceVerification",
+       "bind": "v"
+      }
+     },
+     {
+      "op": "add_transition",
+      "target": "v",
+      "args": {
+       "to": "a",
+       "guard": "evidence_complete"
+      }
+     }
+    ],
+    "postconditions": [
+     "bounded"
+    ],
+    "invariants": [
+     "conformant",
+     "tools_preserved",
+     "budget_preserved"
+    ],
+    "validation": [],
+    "slots": {},
+    "status": "proposed",
+    "origin": "hot:SpecializeForTaskSemantics<-R1@v2",
+    "parent": "R1@v2",
+    "stats": {
+     "applications": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "not_applicable": 0,
+     "total_gain": 0.0,
+     "total_cost_delta": 0.0,
+     "helped": [],
+     "no_gain": []
+    }
+   },
+   "binding": {
+    "a": "GenerateAnswer",
+    "r": "RetrieveDocuments",
+    "v": "VerifyEvidence"
+   },
+   "source_executor": "ef5cfdbcfc97",
+   "target_executor": "2be2a01823b1",
+   "source_version": 1,
+   "target_version": null,
+   "motivation": [
+    "IncorrectAnswer"
+   ],
+   "evidence": [
+    "EV-00162",
+    "EV-00163",
+    "EV-00167",
+    "EV-00168",
+    "EV-00169"
+   ],
+   "validation": {
+    "gain": -0.0992,
+    "deltas": {
+     "single_fact": 0.0,
+     "multi_constraint": -0.25,
+     "enumeration": -0.048
+    },
+    "reasons": [
+     "objective gain -0.099 (focus -0.048) below 0.020",
+     "overall score decreased -0.099",
+     "preservation obligation violated on multi_constraint: -0.250"
+    ],
+    "context": {
+     "task.multi_constraint": false,
+     "task.enumeration": true,
+     "task.n_years": 2.0,
+     "task.n_entities": 1.0,
+     "task.n_constraints": 1.0,
+     "task.length": 14.0,
+     "task.inferred_type": "enumeration",
+     "obs.query_count": 4.0,
+     "obs.duplicate_queries": 0.0,
+     "obs.duplicate_query_rate": 0.0,
+     "obs.search_calls": 4.0,
+     "obs.search_budget_used": 0.2,
+     "obs.steps": 6.0,
+     "obs.llm_calls": 3.0,
+     "obs.docs_retrieved": 7.0,
+     "obs.verification_performed": false,
+     "obs.verification_rounds": 0.0,
+     "obs.verifier_complete": false,
+     "obs.coverage_rounds": 0.0,
+     "obs.answer_items": 2.4,
+     "obs.answer_supported": true,
+     "obs.answer_empty": false,
+     "obs.insufficient": false,
+     "obs.forced_termination": false,
+     "obs.format_errors": 0.0,
+     "obs.budget_exhausted": false,
+     "obs.invalid_harness": false,
+     "task.type": "enumeration",
+     "failure.type": "IncorrectAnswer",
+     "failure.confidence": 0.5
+    },
+    "lib_key": "R1s@v1",
+    "source": "library",
+    "search_calls_delta": 0.0,
+    "tokens_delta": 640.9,
+    "dev": {
+     "version": 2,
+     "n": 12,
+     "score": 0.8532,
+     "by_type": {
+      "single_fact": 1.0,
+      "multi_constraint": 0.75,
+      "enumeration": 0.8095
+     },
+     "evidence_recall": 0.9458,
+     "search_calls": 3.17,
+     "llm_calls": 4.0,
+     "tokens": 1222.2,
+     "invalid": 0
+    },
+    "summary": "EnsureVerificationBeforeAnswerForEnumerations: set_param(a, key='answer_format', value='list'); insert_after(r, name='VerifyEvidence', capability='EvidenceVerification', bind='v'); add_transition(v, to='a', guard='evidence_complete')"
+   },
+   "dependencies": [],
+   "created_elements": [
+    "VerifyEvidence",
+    "VerifyEvidence->GenerateAnswer"
+   ],
+   "status": "rejected"
+  }
+ ],
+ "hot_applications": [
+  {
+   "id": "HA-001",
+   "step": 1,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D4"
+   ],
+   "creator_from": 0,
+   "creator_to": 1,
+   "rationale": "AnalyzeLowEvidenceRecall: task.multi_constraint == True AND oracle.evidence_recall < 1.0 AND oracle.score < 1.0 (support 3, precision 1.00, newly explained 3) | preserves 0/0 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-002",
+   "step": 2,
+   "hot": "ReifyValidatedApplication",
+   "inputs": [
+    "TA-002",
+    "R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before@v1"
+   ],
+   "outputs": [
+    "R1@v1"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "reify R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before@v1 applied in TA-002 as reusable rule IntroduceDecomposeBeforeQueryGeneration | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-003",
+   "step": 2,
+   "hot": "IntroduceValidation",
+   "inputs": [
+    "R1@v1"
+   ],
+   "outputs": [
+    "R1@v2"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "IntroduceDecomposeBeforeQueryGeneration increased search calls by 1.8; bound future increases | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-004",
+   "step": 2,
+   "hot": "TuneSelectionPolicy",
+   "inputs": [
+    "selection"
+   ],
+   "outputs": [
+    "selection:hybrid"
+   ],
+   "creator_from": 1,
+   "creator_to": 2,
+   "rationale": "1 validated reusable rules available: rank them before asking the LLM | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-005",
+   "step": 7,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D5"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "AnalyzeIncompleteEvidence: task.enumeration == True AND oracle.evidence_recall < 1.0 AND oracle.score < 1.0 (support 5, precision 1.00, newly explained 5) | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-006",
+   "step": 7,
+   "hot": "SynthesizeRule",
+   "inputs": [
+    "IncorrectAnswer"
+   ],
+   "outputs": [
+    "R2@v1"
+   ],
+   "creator_from": 2,
+   "creator_to": 3,
+   "rationale": "new rule EnsureVerificationBeforeAnswer for unresolved IncorrectAnswer | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-007",
+   "step": 10,
+   "hot": "MineDiagnostic",
+   "inputs": [
+    "diagnostics"
+   ],
+   "outputs": [
+    "D6"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "AnalyzeUnverifiedAnswer: task.enumeration == True AND obs.verification_performed == False AND oracle.score < 1.0 (support 14, precision 0.78, newly explained 2) | preserves 1/1 validated improvements",
+   "status": "accepted"
+  },
+  {
+   "id": "HA-008",
+   "step": 10,
+   "hot": "SpecializeForTaskSemantics",
+   "inputs": [
+    "R1@v2"
+   ],
+   "outputs": [
+    "R1s@v1"
+   ],
+   "creator_from": 3,
+   "creator_to": 4,
+   "rationale": "IntroduceDecomposeBeforeQueryGeneration specialised for task.enumeration tasks failing with IncorrectAnswer | preserves 1/1 validated improvements",
+   "status": "accepted"
+  }
+ ],
+ "executor_lineage": {
+  "0": {
+   "parent": null,
+   "ta": null
+  },
+  "1": {
+   "parent": 0,
+   "ta": "TA-002"
+  }
+ },
+ "dependency_edges": []
+}

@@ -1,0 +1,192 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2926.25,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 2989.25,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 2,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 0,
+  "cost": 3297.5,
+  "problem": "WrongFileLocalization"
+ },
+ {
+  "step": 3,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.0625,
+  "reasons": [
+   "accepted: gain +0.062, focus gain +0.062"
+  ],
+  "creator_version": 1,
+  "cost": 3644.5,
+  "problem": "ZeroLocationIssue"
+ },
+ {
+  "step": 4,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 2,
+  "cost": 4054.875,
+  "problem": "ZeroLocationIssue"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.04374999999999998,
+  "reasons": [
+   "accepted: gain +0.044, focus gain +0.088"
+  ],
+  "creator_version": 2,
+  "cost": 4005.875,
+  "problem": "ZeroLocationIssue"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 3,
+  "cost": 4005.875,
+  "problem": "IncompletePatchValidation"
+ },
+ {
+  "step": 6,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": false,
+  "gain": -0.04374999999999998,
+  "reasons": [
+   "objective gain -0.044 (focus -0.075) below 0.020",
+   "overall score decreased -0.044"
+  ],
+  "creator_version": 3,
+  "cost": 5106.75,
+  "problem": "IncompletePatchValidation"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R1s@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 3,
+  "cost": 4207.25,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 7,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": -0.0062500000000000056,
+  "reasons": [
+   "objective gain -0.006 (focus +0.000) below 0.020",
+   "overall score decreased -0.006"
+  ],
+  "creator_version": 3,
+  "cost": 4077.625,
+  "problem": "EmptyPatch"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R3@v1",
+  "accepted": false,
+  "gain": -0.07499999999999998,
+  "reasons": [
+   "objective gain -0.075 (focus -0.150) below 0.020",
+   "overall score decreased -0.075",
+   "preservation obligation violated on sympy: -0.150"
+  ],
+  "creator_version": 4,
+  "cost": 7936.625,
+  "problem": "IncompletePatchValidation"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R2ss@v1",
+  "accepted": false,
+  "gain": -0.07499999999999998,
+  "reasons": [
+   "objective gain -0.075 (focus +0.000) below 0.020",
+   "overall score decreased -0.075",
+   "preservation obligation violated on sympy: -0.150"
+  ],
+  "creator_version": 4,
+  "cost": 7936.625,
+  "problem": "IncompletePatchValidation"
+ },
+ {
+  "step": 8,
+  "kind": "executor",
+  "source": "library",
+  "rule_key": "R2sss@v1",
+  "accepted": false,
+  "gain": -0.07499999999999998,
+  "reasons": [
+   "objective gain -0.075 (focus +0.000) below 0.020",
+   "overall score decreased -0.075",
+   "preservation obligation violated on sympy: -0.150"
+  ],
+  "creator_version": 4,
+  "cost": 7936.625,
+  "problem": "IncompletePatchValidation"
+ }
+]

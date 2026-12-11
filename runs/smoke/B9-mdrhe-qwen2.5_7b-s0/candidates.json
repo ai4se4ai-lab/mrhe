@@ -1,0 +1,58 @@
+[
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": true,
+  "gain": 0.125,
+  "reasons": [
+   "accepted: gain +0.125, focus gain +0.250"
+  ],
+  "creator_version": 1,
+  "cost": 356.375,
+  "problem": "LowEvidenceRecall"
+ },
+ {
+  "step": 1,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_insert@v1",
+  "accepted": true,
+  "gain": 0.25,
+  "reasons": [
+   "accepted: gain +0.250, focus gain +0.500"
+  ],
+  "creator_version": 1,
+  "cost": 541.75,
+  "problem": "LowEvidenceRecall"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_tune@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 2,
+  "cost": 621.25,
+  "problem": "IncorrectAnswer"
+ },
+ {
+  "step": 5,
+  "kind": "executor",
+  "source": "llm",
+  "rule_key": "R_prompt@v1",
+  "accepted": false,
+  "gain": 0.0,
+  "reasons": [
+   "objective gain +0.000 (focus +0.000) below 0.020"
+  ],
+  "creator_version": 2,
+  "cost": 593.25,
+  "problem": "IncorrectAnswer"
+ }
+]

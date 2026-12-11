@@ -1,0 +1,85 @@
+{
+ "id": "ResearchAssistant",
+ "version": 4,
+ "architecture": "sequential",
+ "workflow": {
+  "initial": "ReceiveQuestion",
+  "states": [
+   {
+    "name": "ReceiveQuestion",
+    "capability": "Intake",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "GenerateQuery",
+    "capability": "QueryGeneration",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "RetrieveDocuments",
+    "capability": "EvidenceRetrieval",
+    "instruction": "",
+    "params": {
+     "top_k": 11
+    },
+    "introduced_by": null
+   },
+   {
+    "name": "GenerateAnswer",
+    "capability": "AnswerSynthesis",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   },
+   {
+    "name": "Deliver",
+    "capability": "Deliver",
+    "instruction": "",
+    "params": {},
+    "introduced_by": null
+   }
+  ],
+  "transitions": [
+   {
+    "source": "ReceiveQuestion",
+    "target": "GenerateQuery",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "GenerateQuery",
+    "target": "RetrieveDocuments",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "RetrieveDocuments",
+    "target": "GenerateAnswer",
+    "guard": "always",
+    "introduced_by": null
+   },
+   {
+    "source": "GenerateAnswer",
+    "target": "Deliver",
+    "guard": "always",
+    "introduced_by": null
+   }
+  ]
+ },
+ "tools": [
+  "DocumentSearch",
+  "FullDocumentRetrieval"
+ ],
+ "memory": "ConversationMemory",
+ "policy": {
+  "max_search_calls": 20,
+  "max_steps": 30,
+  "max_llm_calls": 30,
+  "require_verification": false
+ },
+ "metadata": {}
+}

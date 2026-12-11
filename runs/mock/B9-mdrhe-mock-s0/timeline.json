@@ -1,0 +1,765 @@
+[
+ {
+  "step": 1,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (0) / low coverage (0.00): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 1,
+    "hots": [
+     "MineDiagnostic"
+    ]
+   },
+   "executor": {
+    "accepted": true,
+    "ta": "TA-001",
+    "rule": "R_insert:anchor=QueryGeneration|capability=Decompose|instruction=|position=before@v1",
+    "gain": 0.5,
+    "new_executor": 1,
+    "candidates": 3
+   }
+  },
+  "creator_version": 1,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 0.3333,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 1.0,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.5,
+   "llm_calls": 3.0,
+   "tokens": 226.4,
+   "invalid": 0
+  },
+  "budget_spent": 11.74,
+  "state": {
+   "step": 1,
+   "creator_version": 0,
+   "executor_version": 0,
+   "creator_frozen": false,
+   "window_score": 0.3333,
+   "window_score_by_type": {
+    "multi_constraint": 0.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 1.0,
+   "recent_executor_gain": 0.0,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "multi_constraint",
+    "single_fact"
+   ],
+   "unresolved_failures": [
+    "MissingEvidence",
+    "IncorrectAnswer"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 5,
+   "specific_rules": 0,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 2,
+  "action": "EvolveCreator",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 2,
+    "hots": [
+     "ReifyValidatedApplication",
+     "TuneSelectionPolicy"
+    ]
+   }
+  },
+  "creator_version": 2,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 1.0,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 1.0,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.5,
+   "llm_calls": 3.0,
+   "tokens": 226.4,
+   "invalid": 0
+  },
+  "budget_spent": 17.28,
+  "state": {
+   "step": 2,
+   "creator_version": 1,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 1.0,
+   "window_score_by_type": {
+    "multi_constraint": 1.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 1.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.375,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "multi_constraint",
+    "single_fact"
+   ],
+   "unresolved_failures": [],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_complexity": {
+   "rules": 6,
+   "specific_rules": 1,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 3,
+  "action": "SuspendEvolution",
+  "reasons": [
+   "objectives met (score 1.00); monitoring only"
+  ],
+  "outcome": {},
+  "creator_version": 2,
+  "creator_frozen": false,
+  "executor_version": 1,
+  "window_score": 1.0,
+  "dev": {
+   "version": 1,
+   "n": 8,
+   "score": 1.0,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "evidence_recall": 1.0,
+   "search_calls": 1.5,
+   "llm_calls": 3.0,
+   "tokens": 226.4,
+   "invalid": 0
+  },
+  "budget_spent": 22.7,
+  "state": {
+   "step": 3,
+   "creator_version": 2,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 1.0,
+   "window_score_by_type": {
+    "multi_constraint": 1.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 1.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.375,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 6,
+   "specific_rules": 1,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 4,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.00; executor evolution expected to help"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": true,
+    "ta": "TA-005",
+    "rule": "R_tune:capability=EvidenceRetrieval|key=top_k|value=6@v1",
+    "gain": 0.0482,
+    "new_executor": 2,
+    "candidates": 3
+   }
+  },
+  "creator_version": 2,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9444,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 46.36,
+  "state": {
+   "step": 4,
+   "creator_version": 2,
+   "executor_version": 1,
+   "creator_frozen": false,
+   "window_score": 0.9722,
+   "window_score_by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.889
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.375,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "enumeration"
+   ],
+   "unresolved_failures": [
+    "MissingEvidence",
+    "IncorrectAnswer"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 6,
+   "specific_rules": 1,
+   "diagnostics": 4,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 5,
+  "action": "CoEvolve",
+  "reasons": [
+   "1 validated executor transformations not yet captured as reusable knowledge",
+   "failures remain: evolve creator, then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 3,
+    "hots": [
+     "ReifyValidatedApplication",
+     "MineDiagnostic"
+    ]
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 2,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 3,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.919,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 67.83,
+  "state": {
+   "step": 5,
+   "creator_version": 2,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.919,
+   "window_score_by_type": {
+    "enumeration": 0.838,
+    "multi_constraint": 1.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 0,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [
+    "enumeration"
+   ],
+   "unresolved_failures": [
+    "IncorrectAnswer",
+    "MissingEvidence"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 1
+  },
+  "creator_complexity": {
+   "rules": 7,
+   "specific_rules": 2,
+   "diagnostics": 5,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 6,
+  "action": "EvolveExecutor",
+  "reasons": [
+   "rule coverage 0.33; executor evolution expected to help"
+  ],
+  "outcome": {
+   "executor": {
+    "accepted": false,
+    "candidates": 0,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 3,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9428,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 79.53,
+  "state": {
+   "step": 6,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.9309,
+   "window_score_by_type": {
+    "enumeration": 0.862,
+    "multi_constraint": 1.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 0.333,
+   "failure_novelty": 0.333,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 1,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "IncorrectAnswer",
+    "MissingEvidence",
+    "IncompleteCoverage"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 7,
+   "specific_rules": 2,
+   "diagnostics": 5,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 7,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (2) / low coverage (0.33): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": true,
+    "new_creator": 4,
+    "hots": [
+     "MineDiagnostic",
+     "SynthesizeRule"
+    ]
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 1,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 4,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 1.0,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 98.63,
+  "state": {
+   "step": 7,
+   "creator_version": 3,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.9714,
+   "window_score_by_type": {
+    "enumeration": 0.943,
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "rule_coverage": 0.333,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 2,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "IncorrectAnswer",
+    "IncompleteCoverage",
+    "MissingEvidence"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 6,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 8,
+  "action": "SuspendEvolution",
+  "reasons": [
+   "objectives met (score 1.00); monitoring only"
+  ],
+  "outcome": {},
+  "creator_version": 4,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 1.0,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 106.55,
+  "state": {
+   "step": 8,
+   "creator_version": 4,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 1.0,
+   "window_score_by_type": {
+    "enumeration": 1.0,
+    "multi_constraint": 1.0,
+    "single_fact": 1.0
+   },
+   "rule_coverage": 1.0,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 3,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 6,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 9,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (3) / low coverage (0.00): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": false,
+    "hots": 0
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 0,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 4,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9762,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 118.29,
+  "state": {
+   "step": 9,
+   "creator_version": 4,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.9881,
+   "window_score_by_type": {
+    "enumeration": 0.976,
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "rule_coverage": 0.0,
+   "failure_novelty": 0.5,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 3,
+   "creator_stall": 0,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "UnverifiedMultiConstraint",
+    "IncorrectAnswer"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 6,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ },
+ {
+  "step": 10,
+  "action": "CoEvolve",
+  "reasons": [
+   "executor evolution unresolved (4) / low coverage (0.50): improve creator then executor"
+  ],
+  "outcome": {
+   "creator": {
+    "accepted": false,
+    "hots": 0
+   },
+   "executor": {
+    "accepted": false,
+    "candidates": 0,
+    "invalid": 0,
+    "notes": []
+   }
+  },
+  "creator_version": 4,
+  "creator_frozen": false,
+  "executor_version": 2,
+  "window_score": 0.9333,
+  "dev": {
+   "version": 2,
+   "n": 12,
+   "score": 0.9673,
+   "by_type": {
+    "single_fact": 1.0,
+    "multi_constraint": 1.0,
+    "enumeration": 0.9018
+   },
+   "evidence_recall": 0.9458,
+   "search_calls": 1.33,
+   "llm_calls": 3.0,
+   "tokens": 248.8,
+   "invalid": 0
+  },
+  "budget_spent": 130.75,
+  "state": {
+   "step": 10,
+   "creator_version": 4,
+   "executor_version": 2,
+   "creator_frozen": false,
+   "window_score": 0.9548,
+   "window_score_by_type": {
+    "enumeration": 0.91,
+    "single_fact": 1.0,
+    "multi_constraint": 1.0
+   },
+   "rule_coverage": 0.5,
+   "failure_novelty": 0.0,
+   "recent_executor_gain": 0.0482,
+   "unresolved_streak": 4,
+   "creator_stall": 1,
+   "remaining_budget": 1.0,
+   "evidence_confidence": 1.0,
+   "regression_types": [],
+   "new_task_types": [],
+   "unresolved_failures": [
+    "IncompleteCoverage",
+    "IncorrectAnswer",
+    "MissingEvidence",
+    "UnverifiedMultiConstraint"
+   ],
+   "suspect_rules": [],
+   "pending_knowledge": 0
+  },
+  "creator_complexity": {
+   "rules": 8,
+   "specific_rules": 3,
+   "diagnostics": 6,
+   "notes": 0
+  },
+  "executor_complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded_transitions": 0,
+   "prompt_chars": 0
+  }
+ }
+]
