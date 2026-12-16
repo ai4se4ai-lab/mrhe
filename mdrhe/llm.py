@@ -63,8 +63,15 @@ class Budget:
         self.reserve_per_call = reserve_per_call
         self.spent = 0.0
         self.by_purpose: dict[str, Usage] = {}
-        self._purpose_stack: list[str] = ["unattributed"]
+        self._local = threading.local()
         self._lock = threading.Lock()
+
+    @property
+    def _purpose_stack(self) -> list[str]:
+        st = getattr(self._local, "stack", None)
+        if st is None:
+            st = self._local.stack = ["unattributed"]
+        return st
 
     # -- purpose attribution -------------------------------------------------
     def purpose(self, name: str):
@@ -169,6 +176,9 @@ class LLM:
         self.temperature = temperature
         self.seed = seed
         self.usage = Usage()
+        self.calls_made = 0
+        self.cache_hits = 0
+        self.fresh_seconds = 0.0
 
     # subclasses -------------------------------------------------------------
     def _complete(self, messages: list[dict], json_mode: bool, max_tokens: int) -> LLMResponse:
@@ -182,22 +192,30 @@ class LLM:
 
     def chat(self, messages: list[dict], json_mode: bool = True, max_tokens: int = 512) -> LLMResponse:
         self.budget.check()
+        self.calls_made += 1
         key = self._cache_key(messages, json_mode, max_tokens)
         resp = None
         if self.cache_dir:
             p = self.cache_dir / key[:2] / f"{key}.json"
             if p.exists():
-                d = json.loads(p.read_text())
-                resp = LLMResponse(d["text"], d["pt"], d["ct"], cached=True)
+                try:
+                    d = json.loads(p.read_text())
+                    resp = LLMResponse(d["text"], d["pt"], d["ct"], cached=True)
+                    self.cache_hits += 1
+                except (json.JSONDecodeError, KeyError):
+                    resp = None
         if resp is None:
             t0 = time.time()
             resp = self._complete(messages, json_mode, max_tokens)
             resp.seconds = time.time() - t0
+            self.fresh_seconds += resp.seconds
             if self.cache_dir:
                 p = self.cache_dir / key[:2] / f"{key}.json"
                 p.parent.mkdir(parents=True, exist_ok=True)
-                p.write_text(json.dumps({"text": resp.text, "pt": resp.prompt_tokens,
-                                         "ct": resp.completion_tokens}))
+                tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
+                tmp.write_text(json.dumps({"text": resp.text, "pt": resp.prompt_tokens,
+                                           "ct": resp.completion_tokens}))
+                os.replace(tmp, p)
         # Cached calls are charged as if executed: cost accounting reflects the method.
         self.budget.charge_llm(resp.prompt_tokens, resp.completion_tokens, resp.seconds)
         self.usage.add(Usage(resp.prompt_tokens, resp.completion_tokens, 1, 0, resp.seconds))
@@ -231,7 +249,7 @@ class OllamaLLM(LLM):
         self.timeout = timeout
 
     def _complete(self, messages, json_mode, max_tokens) -> LLMResponse:
-        payload = {"model": self.model, "messages": messages, "stream": False,
+        payload = {"model": self.model, "messages": messages, "stream": False, "keep_alive": "30m",
                    "options": {"temperature": self.temperature, "seed": self.seed,
                                "num_ctx": self.num_ctx, "num_predict": max_tokens}}
         if json_mode:
@@ -239,11 +257,11 @@ class OllamaLLM(LLM):
         req = urllib.request.Request(self.host + "/api/chat", data=json.dumps(payload).encode(),
                                      headers={"Content-Type": "application/json"})
         last = None
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     d = json.loads(r.read())
-                return LLMResponse(d["message"]["content"], int(d.get("prompt_eval_count") or 0),
+                return LLMResponse(d["message"].get("content") or "", int(d.get("prompt_eval_count") or 0),
                                    int(d.get("eval_count") or 0))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 last = e
@@ -266,10 +284,46 @@ class CallableLLM(LLM):
         return LLMResponse(text, max(1, len((system + user).split())), max(1, len(text.split())))
 
 
+class OpenAICompatLLM(LLM):
+    """Client for an OpenAI-compatible server (vLLM, llama.cpp server, ...): ``openai:<model>@<url>``."""
+
+    def __init__(self, model: str, base_url: str, timeout: float = 600.0, **kw):
+        super().__init__(**kw)
+        self.model = model
+        self.base_url = base_url.rstrip("/")
+        self.timeout = timeout
+
+    def _complete(self, messages, json_mode, max_tokens) -> LLMResponse:
+        payload = {"model": self.model, "messages": messages, "temperature": self.temperature,
+                   "seed": self.seed, "max_tokens": max_tokens}
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(self.base_url + "/v1/chat/completions", data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json",
+                                              "Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "none")})
+        last = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    d = json.loads(r.read())
+                u = d.get("usage") or {}
+                return LLMResponse(d["choices"][0]["message"]["content"] or "", int(u.get("prompt_tokens") or 0),
+                                   int(u.get("completion_tokens") or 0))
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                last = e
+                time.sleep(3 * (attempt + 1))
+        raise RuntimeError(f"OpenAI-compatible request failed: {last}")
+
+
 def make_llm(spec: str, budget: Budget | None = None, cache_dir=None, temperature: float = 0.0,
-             seed: int = 0) -> LLM:
-    """``spec`` is ``mock`` or an Ollama model name such as ``qwen2.5:7b``."""
-    if spec == "mock":
-        from .mock_llm import HeuristicMockLLM
-        return HeuristicMockLLM(budget=budget, cache_dir=None, temperature=temperature, seed=seed)
-    return OllamaLLM(model=spec, budget=budget, cache_dir=cache_dir, temperature=temperature, seed=seed)
+             seed: int = 0, num_ctx: int = 16384) -> LLM:
+    """``spec``: ``sim`` (simulated LLM for tests), ``openai:<model>@<url>``, or an Ollama model name."""
+    if spec == "sim":
+        from .sim_llm import SimLLM
+        return SimLLM(budget=budget, cache_dir=None, temperature=temperature, seed=seed)
+    if spec.startswith("openai:"):
+        model, _, url = spec[len("openai:"):].partition("@")
+        return OpenAICompatLLM(model, url or "http://localhost:8000", budget=budget, cache_dir=cache_dir,
+                               temperature=temperature, seed=seed)
+    return OllamaLLM(model=spec, budget=budget, cache_dir=cache_dir, temperature=temperature, seed=seed,
+                     num_ctx=num_ctx)
