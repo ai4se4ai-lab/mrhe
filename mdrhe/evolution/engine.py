@@ -41,6 +41,7 @@ class Config:
     steps: int = 8
     batch: int = 6
     window: int = 2
+    min_failures: int = 3               # widen the evidence window when it holds fewer failed runs
     candidates: int = 3
     schedule: str = "adaptive"          # static | fixed | partial | full | adaptive
     partial_until: int = 4
@@ -52,6 +53,7 @@ class Config:
     rollback: bool = True
     rollback_roots: str = "oldest"      # oldest | evidence
     rollback_width: int = 4
+    tabu_tenure: int = 3          # steps a tried (rule, base executor) pair stays tabu
     lookahead: bool = True
     screening: bool = True
     oracle_diagnosis: bool = True
@@ -97,7 +99,9 @@ class Engine:
                          "hot_candidates": 0, "hot_accepted": 0, "hot_rejected_conformance": 0,
                          "hot_rejected_preservation": 0, "rollbacks": 0, "rollback_attempts": 0}
         self.ta_n = 0
-        self.tabu: set[tuple[str, str, str]] = set()   # (rule semantic key, base model hash, dev-set key)
+        # (rule effect, base model hash) -> step it was tried.  Entries expire after cfg.tabu_tenure steps so a
+        # rule can be retried once the evidence stream has moved on; a new base executor clears it implicitly.
+        self.tabu: dict[tuple[str, str], int] = {}
         self.out = Path(out_dir) if out_dir else None
         self.log = log
         self.notes = ""     # free-form creator "harness" (only used by the freeform baselines)
@@ -139,11 +143,24 @@ class Engine:
                     out.append(x)
         return out
 
+    def _seen_evolution(self, t: int) -> list[Task]:
+        seen, out = set(), []
+        for k in range(0, t + 1):
+            for x in self._batch(k):
+                if x.id not in seen:
+                    seen.add(x.id)
+                    out.append(x)
+        return out
+
     def _dev(self) -> list[Task]:
         return [x for x in self.splits.dev if x.repo in self.kn.seen_task_types]
 
-    def _tabu_key(self, p: Proposal, base: Executor) -> tuple[str, str, str]:
-        return (p.rule.effect_key(), model_hash(base), ",".join(sorted(x.id for x in self._dev())))
+    def _tabu_key(self, p: Proposal, base: Executor) -> tuple[str, str]:
+        return (p.rule.effect_key(), model_hash(base))
+
+    def _is_tabu(self, p: Proposal, base: Executor, t: int) -> bool:
+        s = self.tabu.get(self._tabu_key(p, base))
+        return s is not None and t - s < self.cfg.tabu_tenure
 
     def _diagnose(self, ev: Evaluation) -> Diagnosis:
         return diagnose(ev.failed(), self.tasks, [d for d in self.creator.diagnostics if d.status != "deprecated"],
@@ -207,6 +224,12 @@ class Engine:
                 evidence = self._evidence(t)
                 with self.llm.budget.purpose("evidence"):
                     ev = self.evaluator.evaluate(self.E, evidence, "evidence")
+                    if len(ev.failed()) < self.cfg.min_failures:
+                        # too little failure evidence in the window: widen it to every evolution task seen so far
+                        # (runs of the current executor are memoised, so only unseen tasks cost anything)
+                        seen = self._seen_evolution(t)
+                        if len(seen) > len(evidence):
+                            ev = self.evaluator.evaluate(self.E, seen, "evidence")
                 dev = self._dev()
                 dev_ev = self.evaluator.evaluate(self.E, dev, "dev")
                 self._update_best(dev_ev)
@@ -285,7 +308,7 @@ class Engine:
                    target_tasks: list[Task], rec: dict, base_for_contract: Evaluation | None = None) -> dict | None:
         """Transform -> static checks -> screening -> dev evaluation -> contract.  Returns a result dict."""
         self.counters["proposed"] += 1
-        self.tabu.add(self._tabu_key(p, base))
+        self.tabu[self._tabu_key(p, base)] = t
         ctx = Context({p.failure_type}, p.task_type)
         tr = transform(p.rule, base, ctx, self._ta_id(), t, self.creator.version)
         if tr is None:
@@ -316,8 +339,12 @@ class Engine:
                 entry["result"] = "screened out (no target task newly resolved)"
                 rec["events"].append(entry)
                 self._record_stats(p, None, False, "resolved no target task", self.evaluator.task_runs - runs0, t)
-                no_loss = not any(base_target.records[i].resolved and not cand_target.records[i].resolved
-                                  for i in base_target.records)
+                b, c = base_target.records, cand_target.records
+                no_loss = not any(b[i].resolved and not c[i].resolved for i in b)
+                # progress short of resolution: more failing tests fixed, or the patch moved to another file
+                progress = any(c[i].f2p_frac > b[i].f2p_frac + 1e-9
+                               or set(c[i].edited_files) - set(b[i].edited_files) for i in b)
+                no_loss = no_loss and progress
                 return {"p": p, "E": E2, "ta": ta, "dec": None, "dev": None, "target": cand_target,
                         "screened": True, "no_loss": no_loss, "cost": self.evaluator.task_runs - runs0}
         with self.llm.budget.purpose("dev_eval"):
@@ -359,9 +386,14 @@ class Engine:
             return
         focus = self._focus_type(diag)
         props = propose(self.creator, self.kn, self.E, diag, ev.records, self.tasks,
-                        self.llm if self.cfg.explore else None, focus, f"X{t}_", 2 * self.cfg.candidates,
+                        self.llm if self.cfg.explore else None, focus, f"X{t}_", 3 * self.cfg.candidates,
                         allow_explore=self.cfg.explore)
-        fresh = [p for p in props if self._tabu_key(p, self.E) not in self.tabu]
+        fresh, seen = [], set()
+        for p in props:                      # drop repeats within the round and recently tried changes
+            k = p.rule.effect_key()
+            if k not in seen and not self._is_tabu(p, self.E, t):
+                fresh.append(p)
+            seen.add(k)
         self.counters["tabu_skipped"] = self.counters.get("tabu_skipped", 0) + len(props) - len(fresh)
         props = fresh[: self.cfg.candidates]
         groups = {g.failure_type: g for g in diag.groups}
@@ -437,7 +469,7 @@ class Engine:
             for p in others:
                 if tried >= 3:
                     return False
-                if p.rule.semantic_key() in used or self._tabu_key(p, n["E"]) in self.tabu:
+                if p.rule.semantic_key() in used or self._is_tabu(p, n["E"], t):
                     continue
                 used.add(p.rule.semantic_key())
                 ctx = Context({p.failure_type}, p.task_type)
@@ -450,7 +482,11 @@ class Engine:
                 target_tasks = [self.tasks[i] for i in ids]
                 base_target = self.evaluator.evaluate(self.E, target_tasks, "screening") if target_tasks else None
                 tried += 1
+                k0 = len(rec["events"])
                 r2 = self._candidate(p, n["E"], t, dev_ev, base_target, target_tasks, rec, base_for_contract=dev_ev)
+                for e in rec["events"][k0:]:
+                    if isinstance(e, dict):
+                        e["pair"] = f"{n['p'].rule.name} + {p.rule.name}"
                 if r2 is None or r2["dec"] is None:
                     continue
                 self._record_stats(r2["p"], r2["dec"], r2["dec"].accepted, "lookahead:" + r2["dec"].reason,

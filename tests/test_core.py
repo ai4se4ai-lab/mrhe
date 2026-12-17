@@ -130,6 +130,26 @@ def test_contract_rejects_regression_and_cost():
     assert not accept(base, costly, ContractParams()).conditions["B4"]
 
 
+def test_contract_stratum_granularity():
+    """One lost task in a 3-task stratum is tolerated; two are a regression."""
+    ids = [f"t{i}" for i in range(20)]
+    repo = {i: ("small" if k < 3 else "big") for k, i in enumerate(ids)}
+
+    def ev(res):
+        e = _ev(res)
+        for k, r in e.records.items():
+            r.repo = repo[k]
+        return e
+    base = ev({i: k in (0, 1, 2, 3, 4) for k, i in enumerate(ids)})
+    one = ev({i: k in (1, 2, 3, 4, 5, 6, 7) for k, i in enumerate(ids)})          # loses t0, wins t5-t7
+    two = ev({i: k in (2, 3, 4, 5, 6, 7, 8) for k, i in enumerate(ids)})          # loses t0, t1 (same stratum)
+    tgt = ids[5:8]
+    d1 = accept(base, one, ContractParams(), base_target=base.subset(tgt), cand_target=one.subset(tgt))
+    d2 = accept(base, two, ContractParams(), base_target=base.subset(tgt), cand_target=two.subset(tgt))
+    assert d1.accepted, d1.reason
+    assert not d2.conditions["B3"]
+
+
 def test_sign_test():
     assert sign_test_p(6, 0) < 0.05
     assert sign_test_p(1, 1) > 0.5

@@ -6,8 +6,14 @@ WORK=${WORK:-/scratch/$USER/mrhe}
 ROOT=$WORK/data/ollama
 mkdir -p "$ROOT/models"
 if [[ ! -x "$ROOT/bin/ollama" ]]; then
-  curl -fL --retry 5 -o "$ROOT/ollama.tgz" https://ollama.com/download/ollama-linux-amd64.tgz
-  tar -C "$ROOT" -xzf "$ROOT/ollama.tgz" && rm -f "$ROOT/ollama.tgz"
+  # recent releases ship .tar.zst; older ones .tgz
+  if curl -fL --retry 5 -o "$ROOT/ollama.tar.zst" https://ollama.com/download/ollama-linux-amd64.tar.zst; then
+    (command -v zstd >/dev/null || module load zstd 2>/dev/null || true)
+    tar -C "$ROOT" --use-compress-program=unzstd -xf "$ROOT/ollama.tar.zst" && rm -f "$ROOT/ollama.tar.zst"
+  else
+    curl -fL --retry 5 -o "$ROOT/ollama.tgz" https://ollama.com/download/ollama-linux-amd64.tgz
+    tar -C "$ROOT" -xzf "$ROOT/ollama.tgz" && rm -f "$ROOT/ollama.tgz"
+  fi
 fi
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')
 export OLLAMA_HOST="127.0.0.1:$port" OLLAMA_MODELS="$ROOT/models"

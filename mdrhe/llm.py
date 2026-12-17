@@ -247,6 +247,7 @@ class OllamaLLM(LLM):
             self.host = "http://" + self.host
         self.num_ctx = num_ctx
         self.timeout = timeout
+        self._think: bool | None = os.environ.get("MDRHE_THINK", "0") == "1"
 
     def _complete(self, messages, json_mode, max_tokens) -> LLMResponse:
         payload = {"model": self.model, "messages": messages, "stream": False, "keep_alive": "30m",
@@ -254,15 +255,27 @@ class OllamaLLM(LLM):
                                "num_ctx": self.num_ctx, "num_predict": max_tokens}}
         if json_mode:
             payload["format"] = "json"
-        req = urllib.request.Request(self.host + "/api/chat", data=json.dumps(payload).encode(),
-                                     headers={"Content-Type": "application/json"})
+        # Reasoning ("thinking") models would spend the num_predict budget on hidden reasoning and make costs
+        # incomparable across models, so thinking is off unless MDRHE_THINK=1.
+        if self._think is not None:
+            payload["think"] = self._think
         last = None
         for attempt in range(4):
+            req = urllib.request.Request(self.host + "/api/chat", data=json.dumps(payload).encode(),
+                                         headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     d = json.loads(r.read())
                 return LLMResponse(d["message"].get("content") or "", int(d.get("prompt_eval_count") or 0),
                                    int(d.get("eval_count") or 0))
+            except urllib.error.HTTPError as e:
+                body = e.read().decode(errors="replace")
+                if e.code == 400 and "think" in body and "think" in payload:
+                    payload.pop("think")          # model without a thinking switch
+                    self._think = None
+                    continue
+                last = RuntimeError(f"HTTP {e.code}: {body[:200]}")
+                time.sleep(2 * (attempt + 1))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 last = e
                 time.sleep(2 * (attempt + 1))

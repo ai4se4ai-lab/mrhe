@@ -26,7 +26,7 @@ def _run(dom, name, tmp_path, steps=6):
 
 def test_repairbench_tasks_verified(dom):
     ts = dom.tasks()
-    assert len(ts) == 80
+    assert len(ts) == 120
     assert all(t.oracle["f2p"] for t in ts)
 
 
@@ -49,3 +49,16 @@ def test_md_rhe_improves_and_records_provenance(dom, tmp_path):
     assert model_hash(eng.prov.replay(set())[0]) == model_hash(eng.E)
     # I2: every accepted transformation added a preservation test
     assert len(eng.suite.tests) == s["counters"]["accepted"]
+
+
+def test_phi_on_saved_creators(dom, tmp_path):
+    from mdrhe.evolution.phi import creator_versions, load_creator, phi
+    eng, s = _run(dom, "B9", tmp_path, steps=6)
+    vs = creator_versions(tmp_path)
+    assert vs[0] == 0 and vs[-1] == s["creator"]["version"]
+    splits = make_splits(dom.tasks(), ["intervals", "graphkit"], 0)
+    llm = SimLLM(tasks=dom.tasks(), budget=Budget())
+    c, kn = load_creator(tmp_path, vs[-1])
+    r = phi(c, kn, dom, llm, splits, ["element", "wide"], steps=2)
+    assert set(r["per_executor"]) == {"element", "wide"}
+    assert all(v["q"] >= 0 for v in r["per_executor"].values())

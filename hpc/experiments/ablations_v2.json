@@ -1,0 +1,58 @@
+{
+ "_doc": "Ablations rerun with contract v2.",
+ "name": "ablations_v2",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+ "matrix": {
+  "config": [
+   "A_learn_only",
+   "A_no_lookahead",
+   "A_no_screening",
+   "A_no_oracle",
+   "A_no_explore",
+   "A_no_static",
+   "A_evidence_roots"
+  ],
+  "llm": [
+   "qwen3-coder:30b"
+  ],
+  "seed": [
+   0,
+   1,
+   2
+  ]
+ },
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "03:00:00",
+  "array_parallel": 30
+ },
+ "smoke": {
+  "matrix": {
+   "config": [
+    "B0",
+    "B9"
+   ],
+   "llm": [
+    "qwen3-coder:30b"
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 2 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+  "resources": {
+   "time": "00:45:00"
+  }
+ }
+}

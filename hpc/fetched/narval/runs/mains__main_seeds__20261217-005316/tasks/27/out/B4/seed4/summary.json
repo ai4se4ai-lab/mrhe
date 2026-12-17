@@ -1,0 +1,254 @@
+{
+ "config": {
+  "name": "B4",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "fixed",
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "none",
+  "hots": [],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 140.9,
+ "steps_done": 10,
+ "test": {
+  "q": 0.30357142857142855,
+  "q_initial": 0.25,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.0,
+   "inventory": 1.0,
+   "textkit": 0.6666666666666666,
+   "geometry": 0.6666666666666666,
+   "units": 0.6666666666666666,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.0,
+   "intervals": 0.2,
+   "graphkit": 0.2222222222222222,
+   "matrixlite": 0.1
+  },
+  "by_category": {
+   "SL": 0.3333333333333333,
+   "ML": 0.0
+  },
+  "partial": 0.3763392857142857,
+  "mean_tokens": 732.6428571428571,
+  "mean_calls": 3.0,
+  "resolved": [
+   "confkit-cross-ref",
+   "datelib-negative-days",
+   "geometry-radius",
+   "geometry-rotate-sign",
+   "graphkit-cycle",
+   "graphkit-reconstruct",
+   "intervals-fit-boundary",
+   "intervals-unsorted",
+   "inventory-low-threshold",
+   "inventory-qty-check-ml",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-boundary",
+   "matrixlite-means-divisor",
+   "textkit-apostrophe",
+   "textkit-slug-trim",
+   "units-alias-case",
+   "units-fahrenheit"
+  ],
+  "resolved_initial": [
+   "confkit-cross-ref",
+   "datelib-negative-days",
+   "geometry-radius",
+   "geometry-rotate-sign",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "graphkit-visited",
+   "intervals-unsorted",
+   "inventory-qty-check-ml",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-boundary",
+   "matrixlite-means-divisor",
+   "matrixlite-nonsquare",
+   "units-alias-case"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.5714285714285714,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.75,
+   "inventory": 0.6666666666666666,
+   "textkit": 0.6666666666666666,
+   "geometry": 1.0,
+   "units": 0.6666666666666666,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.6666666666666666
+  }
+ },
+ "executor": {
+  "version": 8,
+  "render": "Executor RepairAgent v8 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] params={'n_files': 3}\n  state ElementLocalization [ElementLocalization] params={'max_elements': 2} instruction=\"Limit the number of elements to ensure the patch is localized accurately.\"\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration] params={'max_edits': 2}\n  state PatchValidation [PatchValidation] params={'level': 'compile'} instruction=\"Ensure the patch is validated against all tests to catch any unintended side effects. Ensure the patch is validated agai\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  ElementLocalization -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  PatchValidation -> Deliver (default)\n  WritePatch -> PatchValidation (default)\n  PickFile -> ElementLocalization (default)",
+  "complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded": 0,
+   "instruction_chars": 267
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 0,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 0,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 0,
+  "contract_reject": 0,
+  "accepted": 8,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 0
+ },
+ "evolution_tokens": 255295,
+ "budget": {
+  "total": Infinity,
+  "spent": 332.382,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 65741,
+    "completion_tokens": 12413,
+    "tokens": 78154,
+    "llm_calls": 282,
+    "search_calls": 0,
+    "seconds": 202.678
+   },
+   "dev": {
+    "prompt_tokens": 17113,
+    "completion_tokens": 4250,
+    "tokens": 21363,
+    "llm_calls": 65,
+    "search_calls": 0,
+    "seconds": 63.843
+   },
+   "unattributed": {
+    "prompt_tokens": 24527,
+    "completion_tokens": 5721,
+    "tokens": 30248,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 52.24
+   },
+   "dev_eval": {
+    "prompt_tokens": 103828,
+    "completion_tokens": 21702,
+    "tokens": 125530,
+    "llm_calls": 450,
+    "search_calls": 0,
+    "seconds": 131.357
+   },
+   "final_test": {
+    "prompt_tokens": 64874,
+    "completion_tokens": 12213,
+    "tokens": 77087,
+    "llm_calls": 280,
+    "search_calls": 0,
+    "seconds": 263.376
+   }
+  }
+ },
+ "task_runs": 409,
+ "llm_cache_hits": 669,
+ "llm_calls": 1097,
+ "fresh_llm_seconds": 713.5,
+ "preservation_tests": 8,
+ "rollbacks": [],
+ "actions": [
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor"
+ ],
+ "q_dev_trajectory": [
+  0.2857,
+  0.4,
+  0.5,
+  0.5263,
+  0.52,
+  0.5714,
+  0.5714,
+  0.5714,
+  0.5714,
+  0.5714
+ ]
+}

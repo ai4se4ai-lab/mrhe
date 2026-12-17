@@ -16,7 +16,8 @@
    "B9"
   ],
   "llm": [
-   "qwen3-coder:30b"
+   "qwen3-coder:30b",
+   "qwen2.5-coder:7b"
   ],
   "seed": [
    0,
@@ -37,7 +38,7 @@
    "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
    "narval": "gpu:a100:1"
   },
-  "time": "03:00:00",
+  "time": "02:00:00",
   "array_parallel": 30
  },
  "smoke": {

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# run phi__phi__20261217-020633 task 3: {"llm": "qwen3-coder:30b", "seed": 3}
+set -euo pipefail
+export PYTHONHASHSEED=0
+
+export MDRHE_CACHE=$PO_TMP/repairbench; cp -r hpc/phi_inputs/$(echo qwen3-coder:30b | tr : _)/seed3 $PO_OUT/run && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions first,last --steps 4 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 3 --cache $PO_WORK/cache/llm/qwen3-coder:30b

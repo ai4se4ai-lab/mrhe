@@ -1,0 +1,270 @@
+{
+ "config": {
+  "name": "B3",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "fixed",
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "paired",
+  "hots": [],
+  "preservation": true,
+  "rollback": true,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 194.4,
+ "steps_done": 10,
+ "test": {
+  "q": 0.375,
+  "q_initial": 0.32142857142857145,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.3333333333333333,
+   "inventory": 0.6666666666666666,
+   "textkit": 0.6666666666666666,
+   "geometry": 1.0,
+   "units": 0.3333333333333333,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.6666666666666666,
+   "intervals": 0.3,
+   "graphkit": 0.4444444444444444,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.42857142857142855,
+   "ML": 0.0
+  },
+  "partial": 0.4404761904761904,
+  "mean_tokens": 808.3392857142857,
+  "mean_calls": 2.0,
+  "resolved": [
+   "confkit-cross-ref",
+   "csvtools-header-strip",
+   "csvtools-sum-missing",
+   "datelib-sort",
+   "geometry-inclusive",
+   "geometry-radius",
+   "geometry-shoelace-abs",
+   "graphkit-cycle",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "graphkit-visited",
+   "intervals-adjacent",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-bulk-edge",
+   "inventory-low-threshold",
+   "jobqueue-cost-ignored",
+   "ledger-top-order",
+   "textkit-sentences",
+   "textkit-wrap-exact",
+   "units-dimension"
+  ],
+  "resolved_initial": [
+   "confkit-cross-ref",
+   "csvtools-float-type",
+   "csvtools-sum-missing",
+   "datelib-sort",
+   "geometry-radius",
+   "geometry-shoelace-abs",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "graphkit-visited",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-bulk-edge",
+   "jobqueue-deadline-boundary",
+   "ledger-top-order",
+   "matrixlite-nonsquare",
+   "textkit-sentences",
+   "textkit-wrap-exact",
+   "units-dimension"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.5,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.5,
+   "inventory": 1.0,
+   "textkit": 0.0,
+   "geometry": 0.6666666666666666,
+   "units": 0.6666666666666666,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.6666666666666666
+  }
+ },
+ "executor": {
+  "version": 1,
+  "render": "Executor RepairAgent v1 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] params={'n_files': 2}\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration]\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  WritePatch -> Deliver (default)",
+  "complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded": 0,
+   "instruction_chars": 0
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 0,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 26,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 25,
+  "dev_evaluated": 1,
+  "contract_reject": 0,
+  "accepted": 1,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 9
+ },
+ "evolution_tokens": 186897,
+ "budget": {
+  "total": Infinity,
+  "spent": 269.504,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 28935,
+    "completion_tokens": 5230,
+    "tokens": 34165,
+    "llm_calls": 88,
+    "search_calls": 0,
+    "seconds": 411.691
+   },
+   "dev": {
+    "prompt_tokens": 17255,
+    "completion_tokens": 3879,
+    "tokens": 21134,
+    "llm_calls": 56,
+    "search_calls": 0,
+    "seconds": 78.368
+   },
+   "unattributed": {
+    "prompt_tokens": 23911,
+    "completion_tokens": 5833,
+    "tokens": 29744,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 44.812
+   },
+   "screening": {
+    "prompt_tokens": 78162,
+    "completion_tokens": 15325,
+    "tokens": 93487,
+    "llm_calls": 192,
+    "search_calls": 0,
+    "seconds": 121.038
+   },
+   "dev_eval": {
+    "prompt_tokens": 7220,
+    "completion_tokens": 1147,
+    "tokens": 8367,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 5.172
+   },
+   "final_test": {
+    "prompt_tokens": 67259,
+    "completion_tokens": 15348,
+    "tokens": 82607,
+    "llm_calls": 224,
+    "search_calls": 0,
+    "seconds": 129.384
+   }
+  }
+ },
+ "task_runs": 279,
+ "llm_cache_hits": 345,
+ "llm_calls": 600,
+ "fresh_llm_seconds": 790.5,
+ "preservation_tests": 1,
+ "rollbacks": [],
+ "actions": [
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor"
+ ],
+ "q_dev_trajectory": [
+  0.4286,
+  0.5,
+  0.5,
+  0.5263,
+  0.48,
+  0.5,
+  0.5,
+  0.5,
+  0.5,
+  0.5
+ ]
+}

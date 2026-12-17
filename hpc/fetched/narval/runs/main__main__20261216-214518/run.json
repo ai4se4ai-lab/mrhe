@@ -1,0 +1,679 @@
+{
+  "run_id": "main__main__20261216-214518",
+  "tag": "main",
+  "name": "main",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/main.json",
+  "spec": {
+    "_doc": "E1-E3 main comparison on RepairBench-Py: baselines B0-B9 x seeds x base models. One array task = one evolution run.",
+    "name": "main",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+    "matrix": {
+      "config": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen2.5-coder:7b"
+      ],
+      "seed": [
+        0,
+        1,
+        2
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "02:00:00",
+      "array_parallel": 30
+    },
+    "smoke": {
+      "matrix": {
+        "config": [
+          "B0",
+          "B9"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 2 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+      "resources": {
+        "time": "00:45:00"
+      }
+    }
+  },
+  "effective": {
+    "_doc": "E1-E3 main comparison on RepairBench-Py: baselines B0-B9 x seeds x base models. One array task = one evolution run.",
+    "name": "main",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+    "matrix": {
+      "config": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen2.5-coder:7b"
+      ],
+      "seed": [
+        0,
+        1,
+        2
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "02:00:00",
+      "array_parallel": 30
+    },
+    "smoke": {
+      "matrix": {
+        "config": [
+          "B0",
+          "B9"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps 2 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+      "resources": {
+        "time": "00:45:00"
+      }
+    }
+  },
+  "git": {
+    "sha": "4945b60c5b7b64ae56e1177c206695ad5386ca30",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-17T04:45:18Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 6,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 7,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 8,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 9,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 10,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 11,
+      "vars": {
+        "config": "B1",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B1 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 12,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 13,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 14,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 15,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 16,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 17,
+      "vars": {
+        "config": "B2",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B2 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 18,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 19,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 20,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 21,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 22,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 23,
+      "vars": {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B3 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 24,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 25,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 26,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 27,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 28,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 29,
+      "vars": {
+        "config": "B4",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B4 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 30,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 31,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 32,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 33,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 34,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 35,
+      "vars": {
+        "config": "B5",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B5 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 36,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 37,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 38,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 39,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 40,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 41,
+      "vars": {
+        "config": "B6",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B6 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 42,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 43,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 44,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 45,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 46,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 47,
+      "vars": {
+        "config": "B7",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B7 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 48,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 49,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 50,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 51,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 52,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 53,
+      "vars": {
+        "config": "B8",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B8 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 54,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 55,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 56,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 57,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 58,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen2.5-coder:7b --seed 1 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    },
+    {
+      "id": 59,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen2.5-coder:7b --seed 2 --steps 10 --batch 6 --workers 8 --out $PO_OUT --cache $PO_WORK/cache/llm/qwen2.5-coder:7b"
+    }
+  ]
+}

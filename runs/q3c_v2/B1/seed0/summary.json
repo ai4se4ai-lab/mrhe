@@ -1,0 +1,234 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 8,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 180.6,
+ "steps_done": 8,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.35135135135135137,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0
+  },
+  "by_category": {
+   "ML": 0.0,
+   "SL": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 223.1891891891892,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "geometry-inclusive",
+   "geometry-rotate-sign",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-unsorted",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "ledger-frac-pad",
+   "textkit-digits",
+   "textkit-tie-order",
+   "units-inverse"
+  ],
+  "harness_errors": 37
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0
+  }
+ },
+ "executor": {
+  "version": 8,
+  "render": "Executor RepairAgent v8 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] instruction=\"Select the most relevant file for bug localization based on search results and context with enhanced accuracy checks, cr\"\n  state ReadContext [ContextRetrieval] instruction=\"Retrieve full context of the selected file including surrounding code and related components with cross-reference valida\"\n  state ValidateLocalization [Validation] params={'confidence_threshold': 0.97, 'validation_layers': ['semantic', 'syntactic', 'contextual', 'cross_reference', 'dependency_analysis']} instruction=\"Verify that the localized file is correct and relevant to the bug report with confidence scoring, multiple validation la\"\n  state AnalyzeBug [BugAnalysis] instruction=\"Analyze the bug symptoms and determine root cause with detailed code pattern matching, cross-reference validation, seman\"\n  state ValidateBugAnalysis [Validation] params={'pattern_consistency_check': True, 'cross_reference_validation': True, 'semantic_verification': True, 'impact_scope_validation': True} instruction=\"Confirm that the bug analysis is accurate and complete before patch generation with cross-reference validation, pattern \"\n  state WritePatch [PatchGeneration] params={'safety_validation': True, 'semantic_consistency_check': True, 'impact_scope_analysis': True} instruction=\"Generate patch with detailed explanation of changes and their impact on surrounding code with safety validation, semanti\"\n  state PrePatchValidation [Validation] params={'syntax_check': True, 'semantic_check': True, 'compatibility_check': True, 'cross_reference_validation': True, 'impact_scope_verification': True} instruction=\"Validate that the patch can be correctly applied to the target file before execution with syntax, semantic, compatibilit\"\n  state ValidatePatch [Validation] params={'edge_case_testing': True, 'regression_check': True, 'semantic_consistency_check': True, 'impact_scope_validation': True} instruction=\"Check that the patch addresses the symptom and doesn't introduce regressions with comprehensive validation including edg\"\n  state TestPatch [TestExecution] params={'coverage_analysis': True, 'validation_steps': ['unit', 'integration', 'regression'], 'cross_reference_validation': True, 'impact_scope_verification': True} instruction=\"Run existing tests to ensure no regression is introduced by the patch with test coverage analysis, additional validation\"\n  state VerifyFix [Validation] params={'manual_verification': True, 'comprehensive_testing': True, 'semantic_consistency_check': True, 'impact_scope_validation': True} instruction=\"Confirm that the fix resolves the original bug without side effects with manual verification steps, comprehensive testin\"\n  state PostPatchValidation [Validation] params={'edge_case_testing': True, 'regression_check': True, 'final_verification': True, 'cross_reference_validation': True, 'impact_scope_assessment': True} instruction=\"Perform comprehensive validation after patch application to ensure correctness and stability with edge case testing, reg\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> ValidateLocalization (default)\n  ValidateLocalization -> AnalyzeBug (default)\n  AnalyzeBug -> ValidateBugAnalysis (default)\n  ValidateBugAnalysis -> WritePatch (default)\n  WritePatch -> PrePatchValidation (default)\n  PrePatchValidation -> ValidatePatch (default)\n  ValidatePatch -> TestPatch (default)\n  TestPatch -> VerifyFix (default)\n  VerifyFix -> PostPatchValidation (default)\n  PostPatchValidation -> Deliver (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 14,
+   "transitions": 13,
+   "guarded": 0,
+   "instruction_chars": 2099
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 8,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 8,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 8,
+  "contract_reject": 0,
+  "accepted": 8,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 88146,
+ "budget": {
+  "total": Infinity,
+  "spent": 137.987,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 20003,
+    "completion_tokens": 4148,
+    "tokens": 24151,
+    "llm_calls": 96,
+    "search_calls": 0,
+    "seconds": 41.135
+   },
+   "dev": {
+    "prompt_tokens": 6959,
+    "completion_tokens": 3517,
+    "tokens": 10476,
+    "llm_calls": 26,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "unattributed": {
+    "prompt_tokens": 13985,
+    "completion_tokens": 11980,
+    "tokens": 25965,
+    "llm_calls": 16,
+    "search_calls": 0,
+    "seconds": 157.58
+   },
+   "dev_eval": {
+    "prompt_tokens": 26132,
+    "completion_tokens": 1422,
+    "tokens": 27554,
+    "llm_calls": 128,
+    "search_calls": 0,
+    "seconds": 101.992
+   },
+   "final_test": {
+    "prompt_tokens": 27458,
+    "completion_tokens": 22383,
+    "tokens": 49841,
+    "llm_calls": 111,
+    "search_calls": 0,
+    "seconds": 64.101
+   }
+  }
+ },
+ "task_runs": 311,
+ "llm_cache_hits": 212,
+ "llm_calls": 377,
+ "fresh_llm_seconds": 364.8,
+ "preservation_tests": 0,
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

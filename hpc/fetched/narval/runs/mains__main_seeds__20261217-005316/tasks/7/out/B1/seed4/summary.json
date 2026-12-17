@@ -1,0 +1,257 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 178.0,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.42857142857142855,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.0,
+   "ML": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 260.17857142857144,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-cycle",
+   "confkit-default-fallback",
+   "csvtools-doubled-quote",
+   "csvtools-ragged-check",
+   "datelib-negative-days",
+   "geometry-radius",
+   "geometry-rotate-sign",
+   "geometry-touching",
+   "graphkit-negative",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-unsorted",
+   "inventory-qty-check-ml",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-boundary",
+   "ledger-frac-pad",
+   "ledger-fx-direction",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "textkit-apostrophe",
+   "textkit-slug-trim",
+   "textkit-tie-order",
+   "units-mile"
+  ],
+  "harness_errors": 56
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 10,
+  "render": "Executor RepairAgent v10 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch] params={'multi_strategy_search': True, 'cross_reference_results': True, 'semantic_analysis': True, 'advanced_pattern_matching': True, 'iterative_refinement': True, 'comprehensive_validation': True, 'enhanced_miss_detection': True, 'adaptive_query_expansion': True, 'dynamic_threshold_adjustment': True, 'deep_code_similarity_analysis': True} instruction=\"Execute robust search with multiple query strategies, cross-reference results, semantic analysis, advanced pattern match\"\n  state PickFile [FileLocalization] params={'validation_enabled': True, 'cross_reference_tests': True, 'structural_analysis': True, 'semantic_context_analysis': True, 'deployment_environment_awareness': True, 'iterative_verification': True, 'diagnostic_accuracy_enhancement': True, 'confidence_scoring': True, 'deep_code_similarity_analysis': True, 'multi_level_validation': True, 'precision_metrics': True} instruction=\"Ensure precise file identification with multiple validation checks, cross-reference with test cases, structural code ana\"\n  state ReadContext [ContextRetrieval] params={'include_related_files': True, 'include_test_context': True, 'analyze_dependencies': True, 'code_structure_analysis': True, 'semantic_relationships': True, 'deployment_configuration': True, 'environment_constraints': True, 'diagnostic_context_inclusion': True, 'confidence_based_prioritization': True, 'context_caching': True, 'incremental_updates': True, 'contextual_awareness_enhancement': True, 'cross_reference_verification': True} instruction=\"Retrieve comprehensive code context including related files, test cases, dependency analysis, code structure, semantic r\"\n  state AnalyzeSymptom [SymptomAnalysis] params={'detailed_analysis': True, 'pattern_recognition': True, 'failure_classification': True, 'diagnostic_accuracy_validation': True, 'semantic_understanding': True, 'deployment_impact_assessment': True, 'confidence_scoring': True, 'enhanced_verification': True, 'automated_failure_classification': True, 'anomaly_detection': True, 'historical_pattern_comparison': True, 'contextual_failure_correlation': True, 'deployment_specific_modeling': True, 'real_time_diagnostic_feedback': True} instruction=\"Perform detailed symptom analysis with root cause identification, failure pattern recognition, diagnostic accuracy valid\"\n  state WritePatch [PatchGeneration] params={'validate_fix': True, 'prevent_regression': True, 'diagnostic_validation': True, 'pre_deployment_harness_check': True, 'deployment_readiness_assessment': True, 'environment_specific_testing': True, 'iterative_refinement': True, 'enhanced_deployment_validation': True, 'confidence_based_patch_selection': True, 'patch_impact_simulation': True, 'rollback_capability': True, 'deployment_specific_validation': True, 'multi_stage_validation': True, 'real_time_deployment_feedback': True} instruction=\"Generate patch with validation, regression prevention, comprehensive diagnostic checks, pre-deployment harness verificat\"\n  state ValidateFix [FixValidation] params={'run_regression_tests': True, 'validate_comprehensive': True, 'verify_harness': True, 'diagnostic_confirmation': True, 'deployment_readiness_check': True, 'post_deployment_monitoring': True, 'environment_validation': True, 'confidence_based_acceptance': True, 'enhanced_deployment_validation': True, 'automated_success_criteria_evaluation': True, 'real_time_monitoring': True, 'adaptive_validation_thresholds': True, 'deployment_feedback_integration': True, 'continuous_improvement_mechanisms': True} instruction=\"Comprehensive validation of the generated fix including regression testing, harness verification, diagnostic confirmatio\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> AnalyzeSymptom (default)\n  AnalyzeSymptom -> WritePatch (default)\n  WritePatch -> ValidateFix (default)\n  ValidateFix -> Deliver (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 8,
+   "transitions": 7,
+   "guarded": 0,
+   "instruction_chars": 2664
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 10,
+  "contract_reject": 0,
+  "accepted": 10,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 131410,
+ "budget": {
+  "total": Infinity,
+  "spent": 217.708,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 27093,
+    "completion_tokens": 3005,
+    "tokens": 30098,
+    "llm_calls": 120,
+    "search_calls": 0,
+    "seconds": 190.334
+   },
+   "dev": {
+    "prompt_tokens": 9078,
+    "completion_tokens": 4810,
+    "tokens": 13888,
+    "llm_calls": 35,
+    "search_calls": 0,
+    "seconds": 125.674
+   },
+   "unattributed": {
+    "prompt_tokens": 18366,
+    "completion_tokens": 14181,
+    "tokens": 32547,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 98.342
+   },
+   "dev_eval": {
+    "prompt_tokens": 52355,
+    "completion_tokens": 2522,
+    "tokens": 54877,
+    "llm_calls": 217,
+    "search_calls": 0,
+    "seconds": 134.266
+   },
+   "final_test": {
+    "prompt_tokens": 44223,
+    "completion_tokens": 42075,
+    "tokens": 86298,
+    "llm_calls": 168,
+    "search_calls": 0,
+    "seconds": 1076.111
+   }
+  }
+ },
+ "task_runs": 471,
+ "llm_cache_hits": 13,
+ "llm_calls": 560,
+ "fresh_llm_seconds": 1624.7,
+ "preservation_tests": 0,
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

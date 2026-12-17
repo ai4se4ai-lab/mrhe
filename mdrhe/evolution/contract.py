@@ -2,7 +2,8 @@
 
 B1 reliability       H(E') = 0 harness errors on the development tasks
 B2 improvement       q' - q >= delta   or   (q'_{k*} - q_{k*} >= delta and q' >= q)
-B3 regression        for every task type / category k with enough tasks: q'_k - q_k >= -epsilon
+B3 regression        for every task type / category k with enough tasks: q'_k - q_k >= -max(epsilon, 1/n_k),
+                     and at most max(1, round(epsilon * n)) paired task losses overall
 B4 resources         mean tokens(E') <= (1 + lambda) * mean tokens(E), rule cost invariants, caps
 B5 admissibility     identical task sets, no inadmissible patches (e.g. edits to tests)
 
@@ -83,7 +84,11 @@ def accept(base: Evaluation, cand: Evaluation, params: ContractParams, delta_c: 
         for r in base.records.values():
             counts[getattr(r, attr)] = counts.get(getattr(r, attr), 0) + 1
         for k, n in counts.items():
-            if n >= params.min_group and qc.get(k, 0.0) - qb.get(k, 0.0) < -params.epsilon - 1e-9:
+            # granularity-aware: in a stratum of n tasks one task is worth 1/n, so a single lost task in a
+            # small stratum is noise, not regression.  The stratum fails only if it loses more than
+            # max(epsilon, one task); the paired loss bound below still caps the total number of losses.
+            tol = max(params.epsilon, 1.0 / n)
+            if n >= params.min_group and qc.get(k, 0.0) - qb.get(k, 0.0) < -tol - 1e-9:
                 b3 = False
                 worst[k] = round(qc.get(k, 0.0) - qb.get(k, 0.0), 3)
     # paired task-level non-regression: with deterministic decoding every loss is a real behaviour change

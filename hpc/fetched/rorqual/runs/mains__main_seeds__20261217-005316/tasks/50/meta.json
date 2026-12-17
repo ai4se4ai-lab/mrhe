@@ -1,0 +1,1 @@
+{"task": 50, "rc": 0, "start": "2026-12-17T08:19:21Z", "end": "2026-12-17T08:21:53Z", "elapsed_s": 152, "host": "rg13003", "gpu": "1 NVIDIA H100 80GB HBM3", "job": "29578540_50", "site": "rorqual", "code": "/scratch/mbabaei/mrhe/code/20261217-001023-4945b60", "cpus": "8", "mem_mb": "49152"}

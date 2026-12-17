@@ -1,0 +1,139 @@
+{
+  "run_id": "scale__scaling__20261217-005418",
+  "tag": "scale",
+  "name": "scaling",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/scaling.json",
+  "spec": {
+    "_doc": "RQ4 scaling: B9 with 3, 6 and 9 evolution libraries (held-out set fixed).",
+    "name": "scaling",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --families {{families}} --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+    "matrix": {
+      "families": [
+        "datelib,ledger,inventory",
+        "datelib,ledger,inventory,textkit,geometry,units"
+      ],
+      "llm": [
+        "qwen3-coder:30b"
+      ],
+      "seed": [
+        0,
+        1,
+        2
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "03:00:00",
+      "array_parallel": 30
+    }
+  },
+  "effective": {
+    "_doc": "RQ4 scaling: B9 with 3, 6 and 9 evolution libraries (held-out set fixed).",
+    "name": "scaling",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --families {{families}} --out $PO_OUT --cache $PO_WORK/cache/llm/{{llm}}",
+    "matrix": {
+      "families": [
+        "datelib,ledger,inventory",
+        "datelib,ledger,inventory,textkit,geometry,units"
+      ],
+      "llm": [
+        "qwen3-coder:30b"
+      ],
+      "seed": [
+        0,
+        1,
+        2
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "03:00:00",
+      "array_parallel": 30
+    }
+  },
+  "git": {
+    "sha": "4945b60c5b7b64ae56e1177c206695ad5386ca30",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-17T07:54:18Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "families": "datelib,ledger,inventory",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "families": "datelib,ledger,inventory",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "families": "datelib,ledger,inventory",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "families": "datelib,ledger,inventory,textkit,geometry,units",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory,textkit,geometry,units --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "families": "datelib,ledger,inventory,textkit,geometry,units",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory,textkit,geometry,units --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "families": "datelib,ledger,inventory,textkit,geometry,units",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --families datelib,ledger,inventory,textkit,geometry,units --out $PO_OUT --cache $PO_WORK/cache/llm/qwen3-coder:30b"
+    }
+  ]
+}

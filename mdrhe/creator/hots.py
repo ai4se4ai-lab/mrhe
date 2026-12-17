@@ -376,6 +376,11 @@ def synthesize_rule(c: Creator, kn: Knowledge, prov, llm: LLM | None = None, exe
                 **{k: v for k, v in _concat(parts).items() if k != "post"},
                 guard={"failure_types": [f]},
                 failure_types=[f], status="proposed", origin="synthesize")
+    # a synthesised rule must add something: not an existing rule, and not a change already tried and rejected
+    if any(r.effect_key() == comp.effect_key() for r in c.specific if r.status != "deprecated"):
+        return []
+    if any(e.get("rule_name") == comp.name and not e.get("accepted") for e in kn.experiences[-32:]):
+        return []
     c2 = copy.deepcopy(c)
     c2.specific.append(comp)
     return [HOTCandidate("SynthesizeRule", c2, f"synthesised {comp.id} ({comp.name}) for {f}", True)]

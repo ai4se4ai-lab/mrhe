@@ -1,0 +1,241 @@
+{
+ "config": {
+  "name": "B4",
+  "steps": 8,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "fixed",
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "none",
+  "hots": [],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 391.1,
+ "steps_done": 8,
+ "test": {
+  "q": 0.4594594594594595,
+  "q_initial": 0.35135135135135137,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.6666666666666666,
+   "inventory": 0.6666666666666666,
+   "textkit": 0.3333333333333333,
+   "geometry": 1.0,
+   "units": 0.0,
+   "intervals": 0.4,
+   "graphkit": 0.4444444444444444
+  },
+  "by_category": {
+   "ML": 0.0,
+   "SL": 0.53125
+  },
+  "partial": 0.527027027027027,
+  "mean_tokens": 1761.3783783783783,
+  "mean_calls": 4.0,
+  "resolved": [
+   "datelib-century-leap",
+   "geometry-inclusive",
+   "geometry-rotate-sign",
+   "geometry-shoelace-wrap",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-reconstruct",
+   "graphkit-self-path",
+   "intervals-adjacent",
+   "intervals-contained",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "ledger-frac-pad",
+   "ledger-fx-direction",
+   "textkit-tie-order"
+  ],
+  "resolved_initial": [
+   "geometry-inclusive",
+   "geometry-rotate-sign",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-unsorted",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "ledger-frac-pad",
+   "textkit-digits",
+   "textkit-tie-order",
+   "units-inverse"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.5789473684210527,
+  "by_repo": {
+   "datelib": 1.0,
+   "ledger": 0.5,
+   "inventory": 0.3333333333333333,
+   "textkit": 0.6666666666666666,
+   "geometry": 0.6666666666666666,
+   "units": 0.3333333333333333
+  }
+ },
+ "executor": {
+  "version": 8,
+  "render": "Executor RepairAgent v8 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] params={'n_files': 5} instruction=\"When localizing files, prioritize those that contain core logic related to the issue's symptom and avoid selecting files\"\n  state ElementLocalization [ElementLocalization]\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration]\n  state ReproductionTest [ReproductionTest]\n  state PatchValidation [PatchValidation] params={'level': 'compile'} instruction=\"Ensure the generated patch is validated with unit tests to prevent incorrect fixes.\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  ElementLocalization -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  PatchValidation -> Deliver (default)\n  PickFile -> ElementLocalization (default)\n  WritePatch -> ReproductionTest (default)\n  ReproductionTest -> PatchValidation (default)",
+  "complexity": {
+   "states": 9,
+   "transitions": 8,
+   "guarded": 0,
+   "instruction_chars": 420
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 0,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 0,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 0,
+  "contract_reject": 0,
+  "accepted": 8,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 0
+ },
+ "evolution_tokens": 308376,
+ "budget": {
+  "total": Infinity,
+  "spent": 415.13,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 56992,
+    "completion_tokens": 54055,
+    "tokens": 111047,
+    "llm_calls": 276,
+    "search_calls": 0,
+    "seconds": 907.961
+   },
+   "dev": {
+    "prompt_tokens": 11440,
+    "completion_tokens": 8779,
+    "tokens": 20219,
+    "llm_calls": 50,
+    "search_calls": 0,
+    "seconds": 85.114
+   },
+   "unattributed": {
+    "prompt_tokens": 17922,
+    "completion_tokens": 4956,
+    "tokens": 22878,
+    "llm_calls": 16,
+    "search_calls": 0,
+    "seconds": 57.824
+   },
+   "dev_eval": {
+    "prompt_tokens": 95428,
+    "completion_tokens": 58804,
+    "tokens": 154232,
+    "llm_calls": 422,
+    "search_calls": 0,
+    "seconds": 256.29
+   },
+   "final_test": {
+    "prompt_tokens": 51161,
+    "completion_tokens": 55593,
+    "tokens": 106754,
+    "llm_calls": 222,
+    "search_calls": 0,
+    "seconds": 2230.608
+   }
+  }
+ },
+ "task_runs": 311,
+ "llm_cache_hits": 677,
+ "llm_calls": 986,
+ "fresh_llm_seconds": 3537.8,
+ "preservation_tests": 8,
+ "rollbacks": [],
+ "actions": [
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.6,
+  0.6875,
+  0.6316,
+  0.5263,
+  0.5789,
+  0.5789,
+  0.5789
+ ]
+}

@@ -34,7 +34,7 @@
    "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
    "narval": "gpu:a100:1"
   },
-  "time": "03:00:00",
+  "time": "02:00:00",
   "array_parallel": 30
  },
  "smoke": {

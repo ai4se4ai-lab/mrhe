@@ -1,0 +1,257 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 206.1,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.42857142857142855,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "ML": 0.0,
+   "SL": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 328.55357142857144,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-cycle",
+   "confkit-list-empty",
+   "csvtools-ragged-check",
+   "csvtools-sum-missing",
+   "geometry-inclusive",
+   "geometry-rotate-sign",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-fit-boundary",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-tiebreak",
+   "jobqueue-refill",
+   "ledger-frac-pad",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "textkit-digits",
+   "textkit-tie-order",
+   "units-inverse"
+  ],
+  "harness_errors": 56
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 10,
+  "render": "Executor RepairAgent v10 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] instruction=\"Apply additional validation to ensure file selection is within scope of the bug report and not a test file. Implement co\"\n  state ReadContext [ContextRetrieval]\n  state GenerateTestCases [TestGeneration] instruction=\"Create comprehensive test cases covering edge cases and known good behaviors before patch generation to ensure robust va\"\n  state WritePatch [PatchGeneration] instruction=\"Generate patches with comprehensive test coverage and validate against known good behaviors before finalization. Impleme\"\n  state ValidatePatch [PatchValidation] instruction=\"Perform sanity checks on generated patch to ensure it addresses the root cause and doesn't introduce new issues. Include\"\n  state VerifyPatch [PatchValidation] instruction=\"Run comprehensive verification of the patch against original bug report and test cases. Ensure no regressions are introd\"\n  state PostProcess [PostProcessing] instruction=\"Perform final quality checks on the patch including code style compliance, documentation updates, and integration with e\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> GenerateTestCases (default)\n  GenerateTestCases -> WritePatch (default)\n  WritePatch -> ValidatePatch (default)\n  ValidatePatch -> VerifyPatch (default)\n  VerifyPatch -> PostProcess (default)\n  PostProcess -> Deliver (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 10,
+   "transitions": 9,
+   "guarded": 0,
+   "instruction_chars": 4506
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 10,
+  "contract_reject": 0,
+  "accepted": 10,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 166687,
+ "budget": {
+  "total": Infinity,
+  "spent": 253.223,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 36229,
+    "completion_tokens": 12737,
+    "tokens": 48966,
+    "llm_calls": 132,
+    "search_calls": 0,
+    "seconds": 249.871
+   },
+   "dev": {
+    "prompt_tokens": 10678,
+    "completion_tokens": 6530,
+    "tokens": 17208,
+    "llm_calls": 38,
+    "search_calls": 0,
+    "seconds": 44.033
+   },
+   "unattributed": {
+    "prompt_tokens": 16380,
+    "completion_tokens": 14140,
+    "tokens": 30520,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 107.284
+   },
+   "dev_eval": {
+    "prompt_tokens": 64067,
+    "completion_tokens": 5926,
+    "tokens": 69993,
+    "llm_calls": 224,
+    "search_calls": 0,
+    "seconds": 193.743
+   },
+   "final_test": {
+    "prompt_tokens": 47565,
+    "completion_tokens": 38971,
+    "tokens": 86536,
+    "llm_calls": 168,
+    "search_calls": 0,
+    "seconds": 80.777
+   }
+  }
+ },
+ "task_runs": 471,
+ "llm_cache_hits": 139,
+ "llm_calls": 582,
+ "fresh_llm_seconds": 675.7,
+ "preservation_tests": 0,
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.5,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

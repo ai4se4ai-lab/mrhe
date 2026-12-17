@@ -20,8 +20,19 @@ from .executor.metamodel import PORTFOLIO
 from .llm import Budget, make_llm
 from .splits import make_splits
 
-DEFAULT_FAMILIES = "datelib,ledger,inventory,textkit,geometry,units"
-HELDOUT = "intervals,graphkit"
+DEFAULT_FAMILIES = "datelib,ledger,inventory,textkit,geometry,units,confkit,jobqueue,csvtools"
+HELDOUT = "intervals,graphkit,matrixlite"
+
+
+def _domain(args):
+    if getattr(args, "domain", "repairbench") == "swebench":
+        from .domains.swebench import SWEBenchLite
+        if args.families == DEFAULT_FAMILIES:
+            args.families = "django,sympy"
+        if args.heldout == HELDOUT:
+            args.heldout = "pytest"
+        return SWEBenchLite()
+    return RepairBench()
 
 
 def _llm(args, budget):
@@ -37,7 +48,7 @@ def _log(*a):
 
 
 def run_one(args, name: str, out_root: Path, log=_log) -> dict:
-    dom = RepairBench()
+    dom = _domain(args)
     fams = args.families.split(",")
     held = [f for f in args.heldout.split(",") if f] if args.heldout else []
     splits = make_splits(dom.tasks(), fams, args.seed, heldout_families=held)
@@ -53,6 +64,26 @@ def run_one(args, name: str, out_root: Path, log=_log) -> dict:
         f"E{s['executor']['version']} C{s['creator']['version']}  accepted={s['counters']['accepted']} "
         f"evol_tokens={s['evolution_tokens']}  runs={s['task_runs']}  {s['seconds']}s")
     return s
+
+
+def run_phi(args) -> int:
+    from .evolution.phi import creator_versions, load_creator, phi
+    dom = RepairBench()
+    vs = creator_versions(args.run_dir)
+    if args.versions == "first,last":
+        vs = sorted({vs[0], vs[-1]})
+    elif args.versions != "all":
+        vs = [int(x) for x in args.versions.split(",")]
+    splits = make_splits(dom.tasks(), args.families.split(","), args.seed)
+    llm = _llm(args, Budget(total=args.budget))
+    res = {}
+    for v in vs:
+        c, kn = load_creator(args.run_dir, v)
+        r = phi(c, kn, dom, llm, splits, args.executors.split(","), args.steps, args.batch, args.workers)
+        res[v] = r
+        _log(f"C{v}: phi={r['phi']:+.3f}  " + "  ".join(f"{k}:{x['q0']:.2f}->{x['q']:.2f}" for k, x in r["per_executor"].items()))
+    Path(args.run_dir, "phi.json").write_text(json.dumps(res, indent=1))
+    return 0
 
 
 def main(argv=None):
@@ -76,6 +107,21 @@ def main(argv=None):
         p.add_argument("--num-ctx", type=int, default=16384)
         p.add_argument("--cache", default=None)
         p.add_argument("--out", default="runs/dev")
+        p.add_argument("--domain", default="repairbench", choices=["repairbench", "swebench"])
+    ph = sub.add_parser("phi", help="creator quality Phi per creator version of a run (RQ2)")
+    ph.add_argument("--run-dir", required=True)
+    ph.add_argument("--versions", default="all", help="'all', 'first,last' or comma-separated numbers")
+    ph.add_argument("--executors", default="direct,element,checked,wide")
+    ph.add_argument("--families", default=HELDOUT)
+    ph.add_argument("--steps", type=int, default=4)
+    ph.add_argument("--batch", type=int, default=6)
+    ph.add_argument("--workers", type=int, default=8)
+    ph.add_argument("--seed", type=int, default=0)
+    ph.add_argument("--llm", default="sim")
+    ph.add_argument("--sim-skill", type=float, default=0.0)
+    ph.add_argument("--num-ctx", type=int, default=16384)
+    ph.add_argument("--cache", default=None)
+    ph.add_argument("--budget", type=float, default=float("inf"))
     t = sub.add_parser("tasks")
     t.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
@@ -84,6 +130,8 @@ def main(argv=None):
         ts = RepairBench().tasks()
         print(len(ts), Counter((x.category, x.oracle["distance"]) for x in ts))
         return 0
+    if args.cmd == "phi":
+        return run_phi(args)
     out = Path(args.out)
     names = [args.config] if args.cmd == "run" else args.configs.split(",")
     res = {}

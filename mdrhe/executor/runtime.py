@@ -125,8 +125,11 @@ def _analysis_text(a: dict | None) -> str:
 
 def cap_issue_analysis(state, sigma, env):
     cands = sigma["search_results"]
+    listed = env.ws.source_files()
+    if len(listed) > 40:      # large repositories: list the search results and the files the issue points at
+        listed = list(dict.fromkeys(list(cands) + env.ws.mentioned_files(sigma["issue"])))[:40]
     user = (f"Issue report:\n{sigma['issue']}\n\nRepository files (with their functions):\n"
-            f"{_candidates_block(env, env.ws.source_files(), state.param('show_outlines'))}\n\n"
+            f"{_candidates_block(env, listed, state.param('show_outlines'))}\n\n"
             "Separate the reported SYMPTOM (where the problem is observed) from its likely ROOT CAUSE "
             "(the code that actually computes the wrong value). The function named in the issue often only "
             "calls the defective helper. Consider whether several places share the defect.\n"

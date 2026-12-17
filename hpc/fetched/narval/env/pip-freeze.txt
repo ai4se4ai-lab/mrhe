@@ -1,0 +1,7 @@
+iniconfig==2.3.1+computecanada
+# Editable install with no version control (mdrhe==0.2.0)
+-e /scratch/mbabaei/mrhe/code/20261216-180814-4945b60
+packaging==26.4+computecanada
+pluggy==1.7.0+computecanada
+pygments==2.21.0+computecanada
+pytest==9.2.0+computecanada

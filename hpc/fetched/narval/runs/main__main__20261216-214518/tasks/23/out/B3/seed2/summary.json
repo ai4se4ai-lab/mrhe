@@ -1,0 +1,262 @@
+{
+ "config": {
+  "name": "B3",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "fixed",
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "paired",
+  "hots": [],
+  "preservation": true,
+  "rollback": true,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 258.2,
+ "steps_done": 10,
+ "test": {
+  "q": 0.26785714285714285,
+  "q_initial": 0.2857142857142857,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.0,
+   "inventory": 0.3333333333333333,
+   "textkit": 0.3333333333333333,
+   "geometry": 0.3333333333333333,
+   "units": 1.0,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.3333333333333333,
+   "intervals": 0.2,
+   "graphkit": 0.2222222222222222,
+   "matrixlite": 0.1
+  },
+  "by_category": {
+   "SL": 0.29411764705882354,
+   "ML": 0.0
+  },
+  "partial": 0.29642857142857143,
+  "mean_tokens": 663.9821428571429,
+  "mean_calls": 2.0,
+  "resolved": [
+   "confkit-hex",
+   "csvtools-median-even",
+   "datelib-sort",
+   "geometry-shoelace-abs",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-bulk-edge",
+   "jobqueue-fifo",
+   "matrixlite-nonsquare",
+   "textkit-case",
+   "units-abs-zero",
+   "units-alias-case",
+   "units-dimension"
+  ],
+  "resolved_initial": [
+   "csvtools-median-even",
+   "datelib-sort",
+   "geometry-shoelace-abs",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "graphkit-visited",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-bulk-edge",
+   "jobqueue-fifo",
+   "matrixlite-nonsquare",
+   "textkit-case",
+   "textkit-wrap-tail",
+   "units-abs-zero",
+   "units-alias-case",
+   "units-dimension"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.4642857142857143,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.75,
+   "inventory": 1.0,
+   "textkit": 0.0,
+   "geometry": 0.3333333333333333,
+   "units": 0.0,
+   "confkit": 0.6666666666666666,
+   "jobqueue": 1.0,
+   "csvtools": 0.3333333333333333
+  }
+ },
+ "executor": {
+  "version": 1,
+  "render": "Executor RepairAgent v1 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] instruction=\"Prioritize files that are commonly involved in date and time operations.\"\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration]\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  WritePatch -> Deliver (default)",
+  "complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded": 0,
+   "instruction_chars": 72
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 0,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 31,
+  "not_applicable": 0,
+  "structural_reject": 2,
+  "screened_out": 21,
+  "dev_evaluated": 8,
+  "contract_reject": 6,
+  "accepted": 1,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 7
+ },
+ "evolution_tokens": 317860,
+ "budget": {
+  "total": Infinity,
+  "spent": 391.705,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 22378,
+    "completion_tokens": 4064,
+    "tokens": 26442,
+    "llm_calls": 84,
+    "search_calls": 0,
+    "seconds": 394.928
+   },
+   "dev": {
+    "prompt_tokens": 15154,
+    "completion_tokens": 3954,
+    "tokens": 19108,
+    "llm_calls": 56,
+    "search_calls": 0,
+    "seconds": 54.886
+   },
+   "unattributed": {
+    "prompt_tokens": 25268,
+    "completion_tokens": 6092,
+    "tokens": 31360,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 47.342
+   },
+   "screening": {
+    "prompt_tokens": 90419,
+    "completion_tokens": 25896,
+    "tokens": 116315,
+    "llm_calls": 340,
+    "search_calls": 0,
+    "seconds": 137.097
+   },
+   "dev_eval": {
+    "prompt_tokens": 100864,
+    "completion_tokens": 23771,
+    "tokens": 124635,
+    "llm_calls": 432,
+    "search_calls": 0,
+    "seconds": 236.66
+   },
+   "final_test": {
+    "prompt_tokens": 63342,
+    "completion_tokens": 10503,
+    "tokens": 73845,
+    "llm_calls": 224,
+    "search_calls": 0,
+    "seconds": 57.045
+   }
+  }
+ },
+ "task_runs": 476,
+ "llm_cache_hits": 657,
+ "llm_calls": 1156,
+ "fresh_llm_seconds": 928.0,
+ "preservation_tests": 1,
+ "rollbacks": [],
+ "actions": [
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor"
+ ],
+ "q_dev_trajectory": [
+  0.4286,
+  0.6,
+  0.4375,
+  0.3684,
+  0.48,
+  0.4643,
+  0.4643,
+  0.4643,
+  0.4643,
+  0.4643
+ ]
+}

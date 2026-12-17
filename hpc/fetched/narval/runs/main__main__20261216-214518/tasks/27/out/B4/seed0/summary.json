@@ -1,0 +1,251 @@
+{
+ "config": {
+  "name": "B4",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "fixed",
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "none",
+  "hots": [],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": true,
+  "explore": true,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 202.7,
+ "steps_done": 10,
+ "test": {
+  "q": 0.23214285714285715,
+  "q_initial": 0.26785714285714285,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.6666666666666666,
+   "textkit": 0.0,
+   "geometry": 0.3333333333333333,
+   "units": 0.6666666666666666,
+   "confkit": 0.6666666666666666,
+   "jobqueue": 0.0,
+   "csvtools": 0.3333333333333333,
+   "intervals": 0.1,
+   "graphkit": 0.2222222222222222,
+   "matrixlite": 0.2
+  },
+  "by_category": {
+   "ML": 0.14285714285714285,
+   "SL": 0.24489795918367346
+  },
+  "partial": 0.28422619047619047,
+  "mean_tokens": 1082.0357142857142,
+  "mean_calls": 3.5714285714285716,
+  "resolved": [
+   "confkit-key-case",
+   "confkit-list-empty",
+   "csvtools-sum-missing",
+   "geometry-rotate-sign",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "intervals-unsorted",
+   "inventory-bulk-edge",
+   "inventory-exact-stock",
+   "matrixlite-nonsquare",
+   "matrixlite-singular-ml",
+   "units-fahrenheit",
+   "units-inverse"
+  ],
+  "resolved_initial": [
+   "confkit-list-empty",
+   "csvtools-sum-missing",
+   "geometry-rotate-sign",
+   "graphkit-reconstruct",
+   "graphkit-relax",
+   "graphkit-visited",
+   "intervals-unsorted",
+   "intervals-zero-gap",
+   "inventory-bulk-edge",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-tiebreak",
+   "matrixlite-means-divisor",
+   "matrixlite-nonsquare",
+   "units-inverse"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.4642857142857143,
+  "by_repo": {
+   "datelib": 1.0,
+   "ledger": 0.0,
+   "inventory": 0.3333333333333333,
+   "textkit": 0.6666666666666666,
+   "geometry": 0.6666666666666666,
+   "units": 0.3333333333333333,
+   "confkit": 0.3333333333333333,
+   "jobqueue": 0.3333333333333333,
+   "csvtools": 0.6666666666666666
+  }
+ },
+ "executor": {
+  "version": 4,
+  "render": "Executor RepairAgent v4 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ElementLocalization [ElementLocalization] params={'max_elements': 2} instruction=\"Limit the number of elements to 2 to focus on the most relevant parts of the code.\"\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration]\n  state Validate [PatchValidation] params={'level': 'tests'}\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  ElementLocalization -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  Validate -> Deliver (default)\n  WritePatch -> Validate (default)\n  Validate -> WritePatch if patch_invalid and retries_left (priority 0) consumes repair<= 2\n  PickFile -> ElementLocalization (default)",
+  "complexity": {
+   "states": 8,
+   "transitions": 8,
+   "guarded": 1,
+   "instruction_chars": 82
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 0,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_searchmiss",
+   "D_wrongfile",
+   "D_symptom",
+   "D_incomplete",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 0,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 0,
+  "contract_reject": 0,
+  "accepted": 4,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 0
+ },
+ "evolution_tokens": 158396,
+ "budget": {
+  "total": Infinity,
+  "spent": 257.12,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 50748,
+    "completion_tokens": 16021,
+    "tokens": 66769,
+    "llm_calls": 220,
+    "search_calls": 0,
+    "seconds": 557.092
+   },
+   "dev": {
+    "prompt_tokens": 15959,
+    "completion_tokens": 3590,
+    "tokens": 19549,
+    "llm_calls": 75,
+    "search_calls": 0,
+    "seconds": 46.104
+   },
+   "unattributed": {
+    "prompt_tokens": 24653,
+    "completion_tokens": 6247,
+    "tokens": 30900,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 46.861
+   },
+   "dev_eval": {
+    "prompt_tokens": 32725,
+    "completion_tokens": 8453,
+    "tokens": 41178,
+    "llm_calls": 143,
+    "search_calls": 0,
+    "seconds": 64.227
+   },
+   "final_test": {
+    "prompt_tokens": 76669,
+    "completion_tokens": 22055,
+    "tokens": 98724,
+    "llm_calls": 312,
+    "search_calls": 0,
+    "seconds": 360.686
+   }
+  }
+ },
+ "task_runs": 257,
+ "llm_cache_hits": 442,
+ "llm_calls": 770,
+ "fresh_llm_seconds": 1075.0,
+ "preservation_tests": 4,
+ "rollbacks": [],
+ "actions": [
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor",
+  "EvolveExecutor"
+ ],
+ "q_dev_trajectory": [
+  0.4286,
+  0.4,
+  0.5,
+  0.4737,
+  0.44,
+  0.4643,
+  0.4643,
+  0.4643,
+  0.4643,
+  0.4643
+ ]
+}

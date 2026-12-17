@@ -1,0 +1,190 @@
+{
+  "abl__ablations__20261216-214625": {
+    "tag": "abl",
+    "name": "ablations",
+    "smoke": false,
+    "tasks": 21,
+    "done": 21,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "abls__ablations_seeds__20261217-005329": {
+    "tag": "abls",
+    "name": "ablations_seeds",
+    "smoke": false,
+    "tasks": 14,
+    "done": 14,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "ablv2__ablations_v2__20261217-001044": {
+    "tag": "ablv2",
+    "name": "ablations_v2",
+    "smoke": false,
+    "tasks": 21,
+    "done": 21,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "main27__main_27b__20261216-223510": {
+    "tag": "main27",
+    "name": "main_27b",
+    "smoke": false,
+    "tasks": 30,
+    "done": 30,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "main__main__20261216-214518": {
+    "tag": "main",
+    "name": "main",
+    "smoke": false,
+    "tasks": 60,
+    "done": 60,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "mains__main_seeds__20261217-005316": {
+    "tag": "mains",
+    "name": "main_seeds",
+    "smoke": false,
+    "tasks": 60,
+    "done": 60,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "mainv2__main_v2__20261217-001033": {
+    "tag": "mainv2",
+    "name": "main_v2",
+    "smoke": false,
+    "tasks": 63,
+    "done": 63,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "phi__phi__20261217-020633": {
+    "tag": "phi",
+    "name": "phi",
+    "smoke": false,
+    "tasks": 10,
+    "done": 10,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "phismoke__phi__20261217-020251": {
+    "tag": "phismoke",
+    "name": "phi",
+    "smoke": true,
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "scale__scaling__20261217-005418": {
+    "tag": "scale",
+    "name": "scaling",
+    "smoke": false,
+    "tasks": 6,
+    "done": 6,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke27__main_27b__20261216-223158": {
+    "tag": "smoke27",
+    "name": "main_27b",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__main__20261216-183433": {
+    "tag": "smoke",
+    "name": "main",
+    "smoke": true,
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "missing": 2,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1
+    ]
+  },
+  "smoke__main__20261216-211441": {
+    "tag": "smoke",
+    "name": "main",
+    "smoke": true,
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "missing": 2,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1
+    ]
+  },
+  "smoke__main__20261216-211446": {
+    "tag": "smoke",
+    "name": "main",
+    "smoke": true,
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "missing": 2,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1
+    ]
+  },
+  "smoke__main__20261216-211733": {
+    "tag": "smoke",
+    "name": "main",
+    "smoke": true,
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "missing": 2,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1
+    ]
+  },
+  "smoke__main__20261216-212915": {
+    "tag": "smoke",
+    "name": "main",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  }
+}
