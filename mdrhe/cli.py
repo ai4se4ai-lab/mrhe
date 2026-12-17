@@ -1,0 +1,98 @@
+"""Command line interface.
+
+  python -m mdrhe tasks                                  # build and list RepairBench-Py tasks
+  python -m mdrhe run --config B9 --llm sim --steps 6    # one evolution run
+  python -m mdrhe compare --configs B0,B3,B9 --llm sim   # several configurations, same splits
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+from .baselines import DESCRIPTIONS, make_config
+from .domains.repairbench import RepairBench
+from .evolution.engine import Engine
+from .executor.metamodel import PORTFOLIO
+from .llm import Budget, make_llm
+from .splits import make_splits
+
+DEFAULT_FAMILIES = "datelib,ledger,inventory,textkit,geometry,units"
+HELDOUT = "intervals,graphkit"
+
+
+def _llm(args, budget):
+    cache = args.cache or os.environ.get("MDRHE_LLM_CACHE") or str(Path(".cache") / "llm" / args.llm.replace("/", "_").replace(":", "_"))
+    llm = make_llm(args.llm, budget, cache_dir=cache, seed=args.seed, num_ctx=args.num_ctx)
+    if args.llm == "sim":
+        llm.skill = args.sim_skill
+    return llm
+
+
+def _log(*a):
+    print(*a, flush=True)
+
+
+def run_one(args, name: str, out_root: Path, log=_log) -> dict:
+    dom = RepairBench()
+    fams = args.families.split(",")
+    held = [f for f in args.heldout.split(",") if f] if args.heldout else []
+    splits = make_splits(dom.tasks(), fams, args.seed, heldout_families=held)
+    budget = Budget(total=args.budget)
+    llm = _llm(args, budget)
+    cfg = make_config(name, steps=args.steps, batch=args.batch, workers=args.workers, candidates=args.candidates)
+    out = out_root / name / f"seed{args.seed}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "timeline.jsonl").write_text("")
+    eng = Engine(cfg, dom, llm, PORTFOLIO[args.executor](), splits, out, log=log)
+    s = eng.run()
+    log(f"[{name}] test q={s['test']['q']:.3f} (initial {s['test']['q_initial']:.3f})  dev q={s['dev']['q']:.3f}  "
+        f"E{s['executor']['version']} C{s['creator']['version']}  accepted={s['counters']['accepted']} "
+        f"evol_tokens={s['evolution_tokens']}  runs={s['task_runs']}  {s['seconds']}s")
+    return s
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="mdrhe")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("run", "compare"):
+        p = sub.add_parser(name)
+        p.add_argument("--config", default="B9")
+        p.add_argument("--configs", default="B0,B3,B9")
+        p.add_argument("--llm", default="sim")
+        p.add_argument("--sim-skill", type=float, default=0.0)
+        p.add_argument("--executor", default="pipeline", choices=sorted(PORTFOLIO))
+        p.add_argument("--families", default=DEFAULT_FAMILIES)
+        p.add_argument("--heldout", default=HELDOUT)
+        p.add_argument("--steps", type=int, default=8)
+        p.add_argument("--batch", type=int, default=6)
+        p.add_argument("--candidates", type=int, default=3)
+        p.add_argument("--workers", type=int, default=8)
+        p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--budget", type=float, default=float("inf"))
+        p.add_argument("--num-ctx", type=int, default=16384)
+        p.add_argument("--cache", default=None)
+        p.add_argument("--out", default="runs/dev")
+    t = sub.add_parser("tasks")
+    t.add_argument("--verbose", action="store_true")
+    args = ap.parse_args(argv)
+    if args.cmd == "tasks":
+        from collections import Counter
+        ts = RepairBench().tasks()
+        print(len(ts), Counter((x.category, x.oracle["distance"]) for x in ts))
+        return 0
+    out = Path(args.out)
+    names = [args.config] if args.cmd == "run" else args.configs.split(",")
+    res = {}
+    for n in names:
+        print(f"== {n}: {DESCRIPTIONS.get(n, '')}", flush=True)
+        res[n] = run_one(args, n, out)
+    if len(res) > 1:
+        print("\nconfig  test_q  initial  dev_q  accepted  evol_tokens  runs")
+        for n, s in res.items():
+            print(f"{n:7s} {s['test']['q']:.3f}   {s['test']['q_initial']:.3f}    {s['dev']['q']:.3f}  "
+                  f"{s['counters']['accepted']:8d}  {s['evolution_tokens']:11d}  {s['task_runs']}")
+    return 0

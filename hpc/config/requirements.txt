@@ -1,0 +1,2 @@
+# MD-RHE needs only the Python standard library at run time.
+pytest

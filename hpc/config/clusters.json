@@ -1,0 +1,24 @@
+{
+  "_doc": "Four-cluster fleet config for MD-RHE (same pattern as MORPH-FL). Open sessions yourself with `bash hpc/scripts/ssh-session.sh connect all`. Submission preference (Dec 2026): fir first (fastest), narval and rorqual second, nibi last (slow).",
+  "username": "mbabaei",
+  "project": "mrhe",
+  "default_account": "def-mbabaei_gpu",
+  "modules": ["StdEnv/2023", "python/3.11.5"],
+  "preferred_weights": "fir=0.55,narval=0.2,rorqual=0.2,nibi=0.05",
+  "clusters": {
+    "fir":     {"enabled": true, "host": "fir.alliancecan.ca",     "gpu_type": "h100", "work": "/scratch/{username}/{project}"},
+    "narval":  {"enabled": true, "host": "narval.alliancecan.ca",  "gpu_type": "a100", "work": "/scratch/{username}/{project}"},
+    "rorqual": {"enabled": true, "host": "rorqual.alliancecan.ca", "gpu_type": "h100", "work": "/scratch/{username}/{project}"},
+    "nibi":    {"enabled": true, "host": "nibi.alliancecan.ca",    "gpu_type": "h100", "work": "/scratch/{username}/{project}"}
+  },
+  "env": {
+    "requirements": "hpc/config/requirements.txt",
+    "setup_commands": ["pip install --no-index --no-deps -e ."]
+  },
+  "sync": {
+    "respect_gitignore": true,
+    "exclude": ["legacy/", "runs/", ".cache/llm/", ".cache/swe/", "hpc/logs/", "hpc/fetched/", "hpc/runs/", "docs/", "*.safetensors", "*.gguf"],
+    "include": []
+  },
+  "fetch": {"exclude": ["*.safetensors", "*.gguf"]}
+}
