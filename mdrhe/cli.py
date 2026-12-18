@@ -16,7 +16,7 @@ from pathlib import Path
 from .baselines import DESCRIPTIONS, make_config
 from .domains.repairbench import RepairBench
 from .evolution.engine import Engine
-from .executor.metamodel import PORTFOLIO
+from .executor.metamodel import PHI_EXECUTORS, PORTFOLIO
 from .llm import Budget, make_llm
 from .splits import make_splits
 
@@ -54,11 +54,20 @@ def run_one(args, name: str, out_root: Path, log=_log) -> dict:
     splits = make_splits(dom.tasks(), fams, args.seed, heldout_families=held)
     budget = Budget(total=args.budget)
     llm = _llm(args, budget)
-    cfg = make_config(name, steps=args.steps, batch=args.batch, workers=args.workers, candidates=args.candidates)
+    cfg = make_config(name, steps=args.steps, batch=args.batch, workers=args.workers, candidates=args.candidates,
+                      plateau_k=getattr(args, "plateau_k", None))
     out = out_root / name / f"seed{args.seed}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "timeline.jsonl").write_text("")
-    eng = Engine(cfg, dom, llm, PORTFOLIO[args.executor](), splits, out, log=log)
+    creator = knowledge = None
+    if getattr(args, "init_creator", None):
+        # cross-run transfer (Phase B3): start from the last creator of another run, with its rule statistics
+        from .evolution.phi import creator_versions, load_creator
+        creator, knowledge = load_creator(args.init_creator, creator_versions(args.init_creator)[-1])
+        creator.frozen, creator.version = False, 0
+        knowledge.seen_task_types, knowledge.seen_failure_types = set(), set()
+        knowledge.pending, knowledge.unresolved, knowledge.experiences = [], {}, []
+    eng = Engine(cfg, dom, llm, PORTFOLIO[args.executor](), splits, out, creator=creator, knowledge=knowledge, log=log)
     s = eng.run()
     log(f"[{name}] test q={s['test']['q']:.3f} (initial {s['test']['q_initial']:.3f})  dev q={s['dev']['q']:.3f}  "
         f"E{s['executor']['version']} C{s['creator']['version']}  accepted={s['counters']['accepted']} "
@@ -72,6 +81,8 @@ def run_phi(args) -> int:
     vs = creator_versions(args.run_dir)
     if args.versions == "first,last":
         vs = sorted({vs[0], vs[-1]})
+    elif args.versions in ("first", "last"):
+        vs = [vs[0] if args.versions == "first" else vs[-1]]
     elif args.versions != "all":
         vs = [int(x) for x in args.versions.split(",")]
     splits = make_splits(dom.tasks(), args.families.split(","), args.seed)
@@ -82,7 +93,7 @@ def run_phi(args) -> int:
         r = phi(c, kn, dom, llm, splits, args.executors.split(","), args.steps, args.batch, args.workers)
         res[v] = r
         _log(f"C{v}: phi={r['phi']:+.3f}  " + "  ".join(f"{k}:{x['q0']:.2f}->{x['q']:.2f}" for k, x in r["per_executor"].items()))
-    Path(args.run_dir, "phi.json").write_text(json.dumps(res, indent=1))
+    Path(args.out or Path(args.run_dir, "phi.json")).write_text(json.dumps(res, indent=1))
     return 0
 
 
@@ -108,12 +119,15 @@ def main(argv=None):
         p.add_argument("--cache", default=None)
         p.add_argument("--out", default="runs/dev")
         p.add_argument("--domain", default="repairbench", choices=["repairbench", "swebench"])
+        p.add_argument("--init-creator", default=None, help="run directory whose last creator starts this run")
+        p.add_argument("--plateau-k", type=int, default=None)
     ph = sub.add_parser("phi", help="creator quality Phi per creator version of a run (RQ2)")
     ph.add_argument("--run-dir", required=True)
     ph.add_argument("--versions", default="all", help="'all', 'first,last' or comma-separated numbers")
-    ph.add_argument("--executors", default="direct,element,checked,wide")
+    ph.add_argument("--executors", default=",".join(PHI_EXECUTORS))
     ph.add_argument("--families", default=HELDOUT)
-    ph.add_argument("--steps", type=int, default=4)
+    ph.add_argument("--steps", type=int, default=6)
+    ph.add_argument("--out", default=None, help="file for the results (default: <run-dir>/phi.json)")
     ph.add_argument("--batch", type=int, default=6)
     ph.add_argument("--workers", type=int, default=8)
     ph.add_argument("--seed", type=int, default=0)

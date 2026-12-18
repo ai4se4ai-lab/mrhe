@@ -67,6 +67,14 @@ class RuleStats:
     costs: list[float] = field(default_factory=list)       # evaluation cost (task runs) per application
     by_type: dict[str, list[int]] = field(default_factory=dict)   # task type -> [accepted, evaluated]
     rejected_reasons: dict[str, int] = field(default_factory=dict)
+    transfer: list[float] = field(default_factory=list)    # Phi-gate probe gains on other executors
+
+    @property
+    def transfer_factor(self) -> float:
+        """Rules that also improved the probe executors rank higher on executors they were not learned on."""
+        if not self.transfer:
+            return 1.0
+        return 0.5 + 5.0 * sum(self.transfer) / len(self.transfer) + 0.5 * (max(self.transfer) > 0)
 
     @property
     def p_accept(self) -> float:          # Laplace / Beta(1,1)
@@ -100,7 +108,7 @@ class Knowledge:
             return s.p_accept
         if strategy == "gain":
             return s.mean_gain
-        return s.p_accept * s.mean_gain / max(s.mean_cost, 1e-6)
+        return s.p_accept * s.mean_gain / max(s.mean_cost, 1e-6) * s.transfer_factor
 
     def type_success(self, failure_type: str, creator: Creator) -> float:
         rules = [r for r in creator.usable() if failure_type in r.failure_types]

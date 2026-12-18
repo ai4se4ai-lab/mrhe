@@ -1,0 +1,64 @@
+{
+ "_doc": "Long horizon (B4): 30 steps, the stream revisits every task type five times, no plateau stop.",
+ "name": "long",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps {{steps}} --batch 6 --workers 8 {{extra}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/{{config}}",
+ "matrix": {
+  "config": [
+   "B9",
+   "B7",
+   "B8"
+  ],
+  "llm": [
+   "qwen3-coder:30b"
+  ],
+  "seed": [
+   0,
+   1,
+   2
+  ],
+  "steps": [
+   30
+  ],
+  "extra": [
+   "--plateau-k 1000"
+  ]
+ },
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "12:00:00",
+  "array_parallel": 40
+ },
+ "smoke": {
+  "matrix": {
+   "config": [
+    "B9"
+   ],
+   "llm": [
+    "qwen3-coder:30b"
+   ],
+   "seed": [
+    0
+   ],
+   "steps": [
+    2
+   ],
+   "extra": [
+    ""
+   ]
+  },
+  "resources": {
+   "time": "01:30:00"
+  }
+ }
+}

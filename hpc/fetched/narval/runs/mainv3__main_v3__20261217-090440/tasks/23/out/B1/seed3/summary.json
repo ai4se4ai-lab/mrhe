@@ -1,0 +1,276 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": false,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 389.4,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.4069767441860465,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.0,
+   "ML": 0.0
+  },
+  "partial": 0.44543828264758495,
+  "mean_tokens": 1182.3139534883721,
+  "mean_calls": 2.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-bool-case",
+   "confkit-default-fallback",
+   "csvtools-ragged-check",
+   "datelib-negative-days",
+   "geometry-radius",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-fit-boundary",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-exact-stock",
+   "inventory-qty-check-ml",
+   "jobqueue-deadline-boundary",
+   "jobqueue-deadline-tiebreak",
+   "jobqueue-fifo",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "matrixlite-transpose-index",
+   "textkit-apostrophe",
+   "units-parse-negative"
+  ],
+  "harness_errors": 86
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 7,
+  "render": "Executor RepairAgent v7 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration]\n  state VerifyHarness [HarnessVerification] instruction=\"Verify that the repair harness is correctly configured and functional before proceeding with validation steps. Retry or \"\n  state ValidateFix [PatchValidation] instruction=\"Validate the generated patch for correctness, regression, and completeness. Ensure fix addresses root cause and does not\"\n  state MalformedPatchCheck [MalformedPatchCheck] instruction=\"Detect and reject malformed patches before proceeding with further validation steps.\"\n  state PostValidationCheck [PostValidationCheck] instruction=\"Perform additional checks on the patch after initial validation including malformed patch detection, multi-location fix \"\n  state RootCauseVerification [RootCauseVerification] instruction=\"Verify that the fix addresses the root cause of the issue, not just symptoms. Confirm alignment with identified root cau\"\n  state MultiLocationCoverageCheck [MultiLocationCoverageCheck] instruction=\"Ensure the patch covers all relevant locations where the bug manifests. Validate completeness across multiple affected a\"\n  state AnalyzeFixQuality [FixQualityAssessment] instruction=\"Perform detailed analysis of fix quality including symptom vs root cause resolution, multi-location coverage, and patch \"\n  state FinalValidation [FinalValidation] instruction=\"Perform final validation checks including comprehensive root cause alignment, multi-location coverage verification, and \"\n  state TestRegression [RegressionTesting] instruction=\"Run regression tests to ensure no new issues were introduced. Include full test suite execution and edge case validation\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  WritePatch -> VerifyHarness (default)\n  VerifyHarness -> ValidateFix if harness_valid == true (priority 0)\n  VerifyHarness -> Intake if harness_valid == false (priority 0)\n  ValidateFix -> MalformedPatchCheck if validation_passed == true (priority 0)\n  ValidateFix -> Intake if validation_passed == false (priority 0)\n  MalformedPatchCheck -> PostValidationCheck if patch_is_valid == true (priority 0)\n  MalformedPatchCheck -> Intake if patch_is_valid == false (priority 0)\n  PostValidationCheck -> RootCauseVerification if post_validation_passed == true (priority 0)\n  PostValidationCheck -> Intake if post_validation_passed == false (priority 0)\n  RootCauseVerification -> MultiLocationCoverageCheck if root_cause_aligned == true (priority 0)\n  RootCauseVerification -> Intake if root_cause_aligned == false (priority 0)\n  MultiLocationCoverageCheck -> AnalyzeFixQuality if multi_location_coverage_complete == true (priority 0)\n  MultiLocationCoverageCheck -> Intake if multi_location_coverage_complete == false (priority 0)\n  AnalyzeFixQuality -> FinalValidation if fix_quality_assessment == 'pass' (priority 0)\n  AnalyzeFixQuality -> Intake if fix_quality_assessment == 'fail' (priority 0)\n  FinalValidation -> TestRegression if final_validation_passed == true (priority 0)\n  FinalValidation -> Intake if final_validation_passed == false (priority 0)\n  TestRegression -> Deliver if regression_test_passed == true (priority 0)\n  TestRegression -> Intake if regression_test_passed == false (priority 0)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 15,
+   "transitions": 23,
+   "guarded": 18,
+   "instruction_chars": 1208
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 3,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 7,
+  "contract_reject": 0,
+  "accepted": 7,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 345456,
+ "budget": {
+  "total": Infinity,
+  "spent": 548.814,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 54699,
+    "completion_tokens": 54318,
+    "tokens": 109017,
+    "llm_calls": 204,
+    "search_calls": 0,
+    "seconds": 578.162
+   },
+   "dev": {
+    "prompt_tokens": 15305,
+    "completion_tokens": 19295,
+    "tokens": 34600,
+    "llm_calls": 56,
+    "search_calls": 0,
+    "seconds": 468.152
+   },
+   "unattributed": {
+    "prompt_tokens": 21421,
+    "completion_tokens": 17861,
+    "tokens": 39282,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 123.57
+   },
+   "dev_eval": {
+    "prompt_tokens": 74913,
+    "completion_tokens": 87644,
+    "tokens": 162557,
+    "llm_calls": 266,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "final_test": {
+    "prompt_tokens": 92180,
+    "completion_tokens": 111178,
+    "tokens": 203358,
+    "llm_calls": 344,
+    "search_calls": 0,
+    "seconds": 1393.402
+   }
+  }
+ },
+ "task_runs": 435,
+ "llm_cache_hits": 570,
+ "llm_calls": 890,
+ "fresh_llm_seconds": 2563.3,
+ "preservation_tests": 0,
+ "phi_trace": [],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": false,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 151.0,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.46511627906976744,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.0,
+   "ML": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 188.72093023255815,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-cycle",
+   "confkit-list-empty",
+   "csvtools-header-strip",
+   "csvtools-ragged-check",
+   "datelib-pad",
+   "geometry-centroid",
+   "geometry-inclusive",
+   "geometry-rotate-origin",
+   "graphkit-component-order",
+   "graphkit-cycle",
+   "graphkit-default-weight",
+   "graphkit-negative",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-fit-placement",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-clip",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-coupon-floor",
+   "inventory-rollback",
+   "inventory-sku-case",
+   "jobqueue-throughput-elapsed",
+   "ledger-currency-check",
+   "matrixlite-empty",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "textkit-digits",
+   "units-parse-negative"
+  ],
+  "harness_errors": 86
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 10,
+  "render": "Executor RepairAgent v10 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ReadContext [ContextRetrieval]\n  state AnalyzeSymptom [SymptomAnalysis] instruction=\"Analyze the root cause and symptom patterns to prevent empty or incorrect patches. Identify potential failure modes, pat\"\n  state WritePatch [PatchGeneration]\n  state ValidatePatch [PatchValidation] params={'validation_type': 'comprehensive', 'check_empty': True, 'check_symptom': True, 'check_semantic_alignment': True, 'check_root_cause_addressed': True, 'check_patch_content': True, 'check_consistency': True, 'check_contextual_relevance': True, 'check_implementation_feasibility': True, 'check_logical_soundness': True, 'check_completeness': True} instruction=\"Validate patch for correctness, non-emptiness, and symptom avoidance. Ensure the patch addresses the root cause without \"\n  state VerifyPatch [PatchVerification] params={'check_syntax': True, 'check_semantic': True, 'check_compatibility': True, 'check_patch_constraints': True, 'check_contextual_relevance': True, 'check_no_regression': True, 'check_code_quality': True, 'check_logical_coherence': True} instruction=\"Perform detailed verification of generated patches including syntax checks, semantic correctness, compatibility with exi\"\n  state SanityCheck [PatchSanity] params={'check_patch_type': True, 'check_consistency': True, 'check_output_format': True, 'check_no_regression': True, 'check_final_semantic_correctness': True, 'check_logical_completeness': True} instruction=\"Perform final sanity checks to ensure patch integrity and prevent delivery of invalid patches. Check for patch type corr\"\n  state Deliver [Deliver]\n  state CategorizeFailure [FailureClassification] instruction=\"Analyze and categorize patch failures into specific types (EmptyPatch, SymptomPatch, SyntaxError, SemanticMismatch, Comp\"\n  state RecoveryStep [Recovery] params={'retry_analysis': True, 'refine_patch': True, 'reject_patch': False, 'max_recovery_attempts': 3, 'recovery_strategy': 'adaptive'} instruction=\"Execute targeted recovery actions based on failure type. For EmptyPatch and SymptomPatch, re-initiate analysis; for othe\"\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> AnalyzeSymptom (default)\n  AnalyzeSymptom -> WritePatch (default)\n  WritePatch -> ValidatePatch (default)\n  ValidatePatch -> VerifyPatch (default)\n  VerifyPatch -> SanityCheck (default)\n  SanityCheck -> CategorizeFailure if not patch_valid (priority 1)\n  SanityCheck -> Deliver if patch_valid (priority 0)\n  CategorizeFailure -> RecoveryStep if failure_type == 'EmptyPatch' or failure_type == 'SymptomPatch' (priority 2)\n  CategorizeFailure -> Deliver if failure_type != 'EmptyPatch' and failure_type != 'SymptomPatch' (priority 3)\n  RecoveryStep -> Intake (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 12,
+   "transitions": 13,
+   "guarded": 4,
+   "instruction_chars": 1181
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 10,
+  "contract_reject": 0,
+  "accepted": 10,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 117889,
+ "budget": {
+  "total": Infinity,
+  "spent": 239.999,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 23715,
+    "completion_tokens": 4362,
+    "tokens": 28077,
+    "llm_calls": 120,
+    "search_calls": 0,
+    "seconds": 125.242
+   },
+   "dev": {
+    "prompt_tokens": 8524,
+    "completion_tokens": 3137,
+    "tokens": 11661,
+    "llm_calls": 35,
+    "search_calls": 0,
+    "seconds": 96.942
+   },
+   "unattributed": {
+    "prompt_tokens": 18777,
+    "completion_tokens": 15477,
+    "tokens": 34254,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 102.645
+   },
+   "dev_eval": {
+    "prompt_tokens": 41230,
+    "completion_tokens": 2667,
+    "tokens": 43897,
+    "llm_calls": 217,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "final_test": {
+    "prompt_tokens": 61294,
+    "completion_tokens": 60816,
+    "tokens": 122110,
+    "llm_calls": 258,
+    "search_calls": 0,
+    "seconds": 1467.623
+   }
+  }
+ },
+ "task_runs": 531,
+ "llm_cache_hits": 387,
+ "llm_calls": 650,
+ "fresh_llm_seconds": 1792.5,
+ "preservation_tests": 0,
+ "phi_trace": [],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.2857,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

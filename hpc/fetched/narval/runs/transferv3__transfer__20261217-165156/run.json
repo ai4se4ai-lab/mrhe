@@ -1,0 +1,503 @@
+{
+  "run_id": "transferv3__transfer__20261217-165156",
+  "tag": "transferv3",
+  "name": "transfer",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/transfer.json",
+  "spec": {
+    "_doc": "B3: cross-run creator transfer. B9X starts from the final B9 creator of another seed (same model) or of the other model (same seed).",
+    "name": "transfer",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/{{src}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/B9X_{{kind}}",
+    "matrix": {},
+    "include": [
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed5"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed6"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed7"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed8"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed9"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed5"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed6"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed7"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed8"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed9"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed0"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed1"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed2"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed3"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed4"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed0"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed1"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed2"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed3"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed4"
+      }
+    ],
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "06:00:00",
+      "array_parallel": 40
+    }
+  },
+  "effective": {
+    "_doc": "B3: cross-run creator transfer. B9X starts from the final B9 creator of another seed (same model) or of the other model (same seed).",
+    "name": "transfer",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/{{src}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/B9X_{{kind}}",
+    "matrix": {},
+    "include": [
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed5"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed6"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed7"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed8"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed9"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed5"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed6"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed7"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed8"
+      },
+      {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed9"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed0"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed1"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed2"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed3"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed4"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed0"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed1"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed2"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed3"
+      },
+      {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed4"
+      }
+    ],
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "06:00:00",
+      "array_parallel": 40
+    }
+  },
+  "git": {
+    "sha": "4925b4abbf1e6d536f7b8f92af65a87f7cf338bf",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-17T23:51:56Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed5"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed5 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_seed"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed6"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed6 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_seed"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed7"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed7 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_seed"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed8"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 3 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed8 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_seed"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed9"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 4 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed9 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_seed"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed5"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 0 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed5 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_seed"
+    },
+    {
+      "id": 6,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed6"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 1 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed6 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_seed"
+    },
+    {
+      "id": 7,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed7"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 2 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed7 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_seed"
+    },
+    {
+      "id": 8,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed8"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 3 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed8 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_seed"
+    },
+    {
+      "id": 9,
+      "vars": {
+        "kind": "seed",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed9"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 4 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed9 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_seed"
+    },
+    {
+      "id": 10,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "src": "qwen3.8_27b/seed0"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 0 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed0 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_model"
+    },
+    {
+      "id": 11,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "src": "qwen3.8_27b/seed1"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 1 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed1 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_model"
+    },
+    {
+      "id": 12,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "src": "qwen3.8_27b/seed2"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 2 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed2 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_model"
+    },
+    {
+      "id": 13,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "src": "qwen3.8_27b/seed3"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 3 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed3 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_model"
+    },
+    {
+      "id": 14,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "src": "qwen3.8_27b/seed4"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3-coder:30b --seed 4 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3.8_27b/seed4 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9X_model"
+    },
+    {
+      "id": 15,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "src": "qwen3-coder_30b/seed0"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 0 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed0 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_model"
+    },
+    {
+      "id": 16,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "src": "qwen3-coder_30b/seed1"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 1 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed1 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_model"
+    },
+    {
+      "id": 17,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "src": "qwen3-coder_30b/seed2"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 2 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed2 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_model"
+    },
+    {
+      "id": 18,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "src": "qwen3-coder_30b/seed3"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 3 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed3 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_model"
+    },
+    {
+      "id": 19,
+      "vars": {
+        "kind": "model",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "src": "qwen3-coder_30b/seed4"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm qwen3.8:27b --seed 4 --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed4 --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/B9X_model"
+    }
+  ]
+}

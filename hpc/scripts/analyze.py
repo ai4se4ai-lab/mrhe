@@ -29,12 +29,12 @@ def load(tags: list[str]) -> list[dict]:
         for t in run["tasks"]:
             for s in (HPC / "fetched").glob(f"*/runs/{run['run_id']}/tasks/{t['id']}/out/*/seed*/summary.json"):
                 d = json.loads(s.read_text())
-                if d.get("status") != "completed":
+                if d.get("status") not in ("completed", "suspended"):
                     continue
                 v = t["vars"]
-                key = (v["llm"], v["config"], int(v["seed"]))
+                key = (v["llm"], v.get("config", "B0E"), int(v["seed"]))
                 meta = s.parents[3] / "meta.json"
-                rows[key] = {"llm": v["llm"], "config": v["config"], "seed": int(v["seed"]), "s": d,
+                rows[key] = {"llm": v["llm"], "config": v.get("config", "B0E"), "seed": int(v["seed"]), "s": d,
                              "site": s.parts[s.parts.index("fetched") + 1],
                              "meta": json.loads(meta.read_text()) if meta.exists() else {}}
     return list(rows.values())

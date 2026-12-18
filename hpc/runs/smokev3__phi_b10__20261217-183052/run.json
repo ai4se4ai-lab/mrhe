@@ -1,0 +1,144 @@
+{
+  "run_id": "smokev3__phi_b10__20261217-183052",
+  "tag": "smokev3",
+  "name": "phi_b10",
+  "smoke": true,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/phi_b10.json",
+  "spec": {
+    "_doc": "Reviewer control: Phi of the last creator of B10 (v1 design) runs, to separate the new mechanisms from the extended benchmark.",
+    "name": "phi_b10",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions {{version}} --steps 6 --batch 6 --workers 8 --llm {{llm}} --seed {{seed}} --cache $PO_WORK/cache/llm_v3/{{llm}}/phi --out $PO_OUT/phi_{{src}}_{{version}}.json",
+    "matrix": {
+      "src": [
+        "B10"
+      ],
+      "version": [
+        "last"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "08:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "src": [
+          "B10"
+        ],
+        "version": [
+          "last"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    }
+  },
+  "effective": {
+    "_doc": "Reviewer control: Phi of the last creator of B10 (v1 design) runs, to separate the new mechanisms from the extended benchmark.",
+    "name": "phi_b10",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions {{version}} --steps 6 --batch 6 --workers 8 --llm {{llm}} --seed {{seed}} --cache $PO_WORK/cache/llm_v3/{{llm}}/phi --out $PO_OUT/phi_{{src}}_{{version}}.json",
+    "matrix": {
+      "src": [
+        "B10"
+      ],
+      "version": [
+        "last"
+      ],
+      "llm": [
+        "qwen3-coder:30b"
+      ],
+      "seed": [
+        0
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "01:30:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "src": [
+          "B10"
+        ],
+        "version": [
+          "last"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    },
+    "max_tasks": 2
+  },
+  "git": {
+    "sha": "4925b4abbf1e6d536f7b8f92af65a87f7cf338bf",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-18T01:30:52Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed0/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 0 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    }
+  ]
+}

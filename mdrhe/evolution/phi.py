@@ -39,7 +39,7 @@ def phi(creator: Creator, knowledge: Knowledge, domain, llm, splits, executors: 
         kn = copy.deepcopy(knowledge)
         kn.seen_task_types = set()          # the held-out task types are new to the creator
         kn.pending = []
-        cfg = Config(name=f"phi-{name}", steps=steps, batch=batch, schedule="fixed", hots=[], rollback=False,
+        cfg = Config(name=f"phi-{name}", steps=steps, batch=batch, schedule="fixed", hots=[], rollback=False, phi_gate=False,
                      workers=workers)
         eng = Engine(cfg, domain, llm, PORTFOLIO[name](), splits, None, creator=c, knowledge=kn, log=log)
         s = eng.run()

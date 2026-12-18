@@ -21,7 +21,7 @@ from typing import Any
 from ..creator.hots import OPERATORS
 from ..creator.model import HOT_NAMES, Creator, Knowledge, check_creator
 from ..creator.preservation import PreservationSuite, pass_set
-from ..creator.propose import Proposal, propose
+from ..creator.propose import Proposal, propose, relocate
 from ..domains.base import Domain, Task
 from ..executor.conformance import check as conformance_check
 from ..executor.metamodel import Executor
@@ -32,6 +32,7 @@ from .contract import ContractParams, Decision, accept, regressions
 from .controller import Controller, EvolutionState, Thresholds
 from .diagnosis import Diagnosis, diagnose, oracle_free_diagnostics, seed_diagnostics
 from .evaluation import Evaluation, Evaluator
+from .probe import Probe
 from .provenance import Provenance
 
 
@@ -43,7 +44,9 @@ class Config:
     window: int = 2
     min_failures: int = 3               # widen the evidence window when it holds fewer failed runs
     candidates: int = 3
-    schedule: str = "adaptive"          # static | fixed | partial | full | adaptive
+    schedule: str = "plateau"           # static | fixed | partial | full | adaptive | plateau
+    rollback_falls_through: bool = False  # a rollback attempt that adopts nothing does not consume the step (B9R)
+    plateau_k: int = 2                  # plateau: suspend after k rounds without acceptance and without new task types
     partial_until: int = 4
     representation: str = "model"       # model | freeform
     static_checks: bool = True
@@ -56,8 +59,13 @@ class Config:
     tabu_tenure: int = 3          # steps a tried (rule, base executor) pair stays tabu
     lookahead: bool = True
     screening: bool = True
-    oracle_diagnosis: bool = True
+    oracle_diagnosis: bool = False      # diagnosis may not see the reference-fix files (Phase A2)
     explore: bool = True
+    repair: bool = True                 # repair-before-reject of structurally invalid insertions (A4)
+    rejection_memory: bool = True       # feed evaluated changes and rejection reasons to exploration (A3)
+    phi_gate: bool = True               # creator changes must not lower the probe estimate Phi-hat (B1)
+    probe_executors: tuple = ("narrow", "loop")
+    probe_tasks: int = 10
     budget: float = float("inf")        # cost units (1 unit = 1k tokens)
     workers: int = 4
     contract_params: ContractParams = field(default_factory=ContractParams)
@@ -106,6 +114,10 @@ class Engine:
         self.log = log
         self.notes = ""     # free-form creator "harness" (only used by the freeform baselines)
         self.t = 0
+        self.last_new_type = 0
+        self.memory: dict[str, tuple[int, str]] = {}    # rejection memory: rule name -> (step, outcome line)
+        self.probe = Probe(self, cfg.probe_executors, cfg.probe_tasks) if cfg.phi_gate else None
+        self.phi_trace: list[dict] = []
         if self.out:
             (self.out / "creators").mkdir(parents=True, exist_ok=True)
             (self.out / "executors").mkdir(parents=True, exist_ok=True)
@@ -198,6 +210,14 @@ class Engine:
             return "Suspend", "budget below reserve"
         if sch == "adaptive":
             return self.ctrl.plan(s)
+        if sch == "plateau":
+            # Protect, then stop on a plateau, otherwise co-evolve (Phase A1)
+            if s.rg and self.cfg.rollback and not s.rollback_tried:
+                return "Rollback", f"cumulative regression on {sorted(s.rg)}"
+            k = self.cfg.plateau_k
+            if t >= k and self.u >= k and t - self.last_new_type >= k:
+                return "Suspend", f"plateau: {self.u} rounds without an accepted change and no new task type"
+            return "CoEvolve", "co-evolution"
         if s.rg and self.cfg.rollback and not s.rollback_tried:
             return "Rollback", "cumulative regression"
         if sch == "static":
@@ -221,6 +241,7 @@ class Engine:
                 self.kn.seen_task_types |= types
                 if new_types:
                     self.rollback_tried = False
+                    self.last_new_type = t
                 evidence = self._evidence(t)
                 with self.llm.budget.purpose("evidence"):
                     ev = self.evaluator.evaluate(self.E, evidence, "evidence")
@@ -257,7 +278,12 @@ class Engine:
 
     def execute(self, action: str, t: int, ev, dev_ev, diag, rec) -> None:
         if action == "Rollback":
+            before = self.counters["rollbacks"]
             self.rollback(t, dev_ev, rec)
+            if self.cfg.rollback_falls_through and self.counters["rollbacks"] == before:
+                rec["events"].append("rollback adopted nothing: co-evolving in the same step")
+                self.creator_round(t, ev, diag, rec)
+                self.executor_round(t, ev, dev_ev, diag, rec)
             return
         if action == "Freeze":
             self.creator.frozen = True
@@ -285,6 +311,14 @@ class Engine:
     # ---------------------------------------------------------- Algorithm 2
     def _focus_type(self, diag: Diagnosis) -> str | None:
         return diag.groups[0].main_repo if diag.groups else None
+
+    def _remember(self, name: str, t: int, line: str) -> None:
+        self.memory[name] = (t, f"{name} (executor E{self.E.version}): {line}")
+
+    def _memory_lines(self, n: int = 20) -> list[str] | None:
+        if not self.cfg.rejection_memory:
+            return None
+        return [x for _, x in sorted(self.memory.values(), key=lambda v: -v[0])[:n]]
 
     def _record_stats(self, p: Proposal, dec: Decision | None, accepted: bool, reason: str, cost: float, t: int):
         st = self.kn.st(p.rule.id)
@@ -320,12 +354,31 @@ class Engine:
         entry = {"ta": ta.id, "rule": p.rule.name, "source": p.source, "failure_type": p.failure_type}
         if self.cfg.static_checks:
             rep = conformance_check(E2)
+            if not rep.ok and self.cfg.repair:
+                fixed = relocate(p.rule, base, ctx, lambda x: conformance_check(x).ok)
+                tr2 = transform(fixed, base, ctx, self._ta_id(), t, self.creator.version) if fixed else None
+                if tr2 is not None:
+                    self.counters["repaired"] = self.counters.get("repaired", 0) + 1
+                    self._remember(p.rule.name, t, f"violated a static check ({rep.summary()[:110]}); "
+                                                   f"repaired as {fixed.name}")
+                    ta.status = "rejected"
+                    entry["result"] = f"repaired: {p.rule.name} -> {fixed.name}"
+                    rec["events"].append(entry)
+                    p = Proposal(fixed, p.source, p.failure_type, p.task_type, p.rationale)
+                    self.tabu[self._tabu_key(p, base)] = t
+                    E2, ta = tr2
+                    ta.failure_types = [p.failure_type]
+                    self.prov.record(ta)
+                    entry = {"ta": ta.id, "rule": p.rule.name, "source": p.source, "failure_type": p.failure_type,
+                             "repaired": True}
+                    rep = conformance_check(E2)
             if not rep.ok:
                 self.counters["structural_reject"] += 1
                 ta.status = "rejected"
                 entry["result"] = f"structural: {rep.summary()[:120]}"
                 rec["events"].append(entry)
                 self._record_stats(p, None, False, "violates " + rep.summary()[:90], 0.0, t)
+                self._remember(p.rule.name, t, f"rejected, violates a static check: {rep.summary()[:140]}")
                 return None
         runs0 = self.evaluator.task_runs
         cand_target = None
@@ -340,6 +393,10 @@ class Engine:
                 rec["events"].append(entry)
                 self._record_stats(p, None, False, "resolved no target task", self.evaluator.task_runs - runs0, t)
                 b, c = base_target.records, cand_target.records
+                edited = sorted({f for i in c for f in c[i].edited_files})[:4]
+                more = sum(c[i].f2p_frac > b[i].f2p_frac + 1e-9 for i in b)
+                self._remember(p.rule.name, t, f"rejected, resolved none of the {len(b)} failed runs it targeted "
+                                               f"({more} fixed more failing tests; patches edited {edited})")
                 no_loss = not any(b[i].resolved and not c[i].resolved for i in b)
                 # progress short of resolution: more failing tests fixed, or the patch moved to another file
                 progress = any(c[i].f2p_frac > b[i].f2p_frac + 1e-9
@@ -354,6 +411,13 @@ class Engine:
                      base_target, cand_target, p.rule.invariants.get("cost_factor"))
         ta.delta_q = dec.dq
         ta.cost_ratio = dec.cost_ratio
+        if dec.accepted:
+            self._remember(p.rule.name, t, f"accepted (+{dec.dq:.2f} on development tasks); already applied")
+        else:
+            why = {"B1": "caused harness errors", "B2": "too small a gain on the development tasks",
+                   "B3": f"lost {dec.losses} development tasks", "B4": "too costly", "B5": "edited tests"}
+            self._remember(p.rule.name, t, "rejected by the contract: " +
+                           "; ".join(why[k] for k, v in dec.conditions.items() if not v) + f" (dq {dec.dq:+.2f})")
         entry.update({"dq": round(dec.dq, 3), "dq_target": None if dec.dq_target is None else round(dec.dq_target, 3),
                       "wins": dec.wins, "losses": dec.losses, "cost_ratio": round(dec.cost_ratio, 2),
                       "result": dec.reason})
@@ -387,7 +451,7 @@ class Engine:
         focus = self._focus_type(diag)
         props = propose(self.creator, self.kn, self.E, diag, ev.records, self.tasks,
                         self.llm if self.cfg.explore else None, focus, f"X{t}_", 3 * self.cfg.candidates,
-                        allow_explore=self.cfg.explore)
+                        allow_explore=self.cfg.explore, memory=self._memory_lines())
         fresh, seen = [], set()
         for p in props:                      # drop repeats within the round and recently tried changes
             k = p.rule.effect_key()
@@ -513,6 +577,11 @@ class Engine:
             if r.resolved:
                 resolved_rows.append(features(r, self.tasks[r.task_id], self.cfg.oracle_diagnosis))
         before = pass_set(self.creator, self.suite) if self.cfg.preservation else set()
+        phi_cur = None
+        if self.probe is not None:
+            phi_cur, per = self.probe.phi_hat(self.creator, self.kn)
+            rec["phi_hat"] = round(phi_cur, 4)
+            self.phi_trace.append({"step": t, "creator": self.creator.version, "phi_hat": round(phi_cur, 4), "per": per})
         for name, op in OPERATORS:
             if name not in self.creator.hots:
                 continue
@@ -529,13 +598,22 @@ class Engine:
                     lost = before - after
                     ok_p = not lost
                 entry = {"step": t, "operator": hc.operator, "description": hc.description, "llm": hc.llm_assisted}
+                ph = None
+                if not viol and ok_p and self.probe is not None:
+                    ph, _ = self.probe.phi_hat(hc.creator, self.kn)
+                    entry["phi_hat"] = round(ph, 4)
                 if viol:
                     self.counters["hot_rejected_conformance"] += 1
                     entry["result"] = "rejected (MM_C): " + "; ".join(viol[:2])
                 elif not ok_p:
                     self.counters["hot_rejected_preservation"] += 1
                     entry["result"] = f"rejected (preservation lost {sorted(lost)})"
+                elif ph is not None and ph < phi_cur - 1e-9:
+                    self.counters["hot_rejected_phi"] = self.counters.get("hot_rejected_phi", 0) + 1
+                    entry["result"] = f"rejected (Phi-hat {phi_cur:.3f} -> {ph:.3f})"
                 else:
+                    if ph is not None:
+                        phi_cur = ph
                     old_rules = {r.id for r in self.creator.specific}
                     hc.creator.version = self.creator.version + 1
                     self.creator = hc.creator
@@ -660,6 +738,7 @@ class Engine:
             "llm_calls": getattr(self.llm, "calls_made", 0),
             "fresh_llm_seconds": round(getattr(self.llm, "fresh_seconds", 0.0), 1),
             "preservation_tests": len(self.suite.tests),
+            "phi_trace": self.phi_trace,
             "rollbacks": self.prov.rollbacks,
             "actions": [x["action"] for x in self.timeline],
             "q_dev_trajectory": [x["q_dev"] for x in self.timeline],

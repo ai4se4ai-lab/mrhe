@@ -211,6 +211,24 @@ else:
     _t("test_means", "assert column_means([[1, 2], [3, 6], [5, 10]]) == [3, 6]"),
     _t("test_rank", "assert rank([[1, 2], [2, 4]]) == 1 and rank([[1, 0], [0, 1]]) == 2"),
     _t("test_rank_wide", "assert rank([[1, 2, 3], [2, 4, 7]]) == 2"),
+    _t("test_det_two_swaps", "assert abs(det([[0, 1, 0], [0, 0, 1], [1, 0, 0]]) - 1) < 1e-9"),
+    _t("test_det_keeps_input", "a = [[0, 1], [1, 0]]\ndet(a)\nassert a == [[0, 1], [1, 0]]"),
+    _t("test_inverse_singular", r"""
+try:
+    inverse([[1, 2], [2, 4]])
+except ValueError:
+    pass
+else:
+    raise AssertionError('singular matrix inverted')
+"""),
+    _t("test_empty", r"""
+try:
+    det([])
+except ValueError:
+    pass
+else:
+    raise AssertionError('empty matrix accepted')
+"""),
     _t("test_ragged", r"""
 try:
     transpose([[1, 2], [3]])
@@ -255,4 +273,35 @@ FAULTS = [
      "issue": "Singular matrices are not detected: rank([[1, 2], [2, 4]]) returns 2 instead of 1, and solve([[1, 2], [2, 4]], [1, 2]) raises ZeroDivisionError instead of ValueError.",
      "edits": [("matrixlite/elim.py", "EPS = 1e-12", "EPS = 0.0"),
                ("matrixlite/api.py", '    u, r, _, pivots = eliminate(a, [[v] for v in b])\n    if len(pivots) < n:\n        raise ValueError("matrix is singular")\n', '    u, r, _, pivots = eliminate(a, [[v] for v in b])\n')]},
+    {"id": "transpose-index", "kind": "wrong-variable",
+     "issue": "transpose([[1, 2, 3], [4, 5, 6]]) raises IndexError instead of returning [[1, 4], [2, 5], [3, 6]].",
+     "edits": [("matrixlite/basic.py", "    return [[a[i][j] for i in range(n)] for j in range(m)]", "    return [[a[j][i] for i in range(n)] for j in range(m)]")]},
+    {"id": "matmul-shape", "kind": "missing-validation",
+     "issue": "matmul([[1, 2]], [[1, 2]]) raises IndexError instead of a ValueError that explains the shape mismatch.",
+     "edits": [("matrixlite/basic.py", '    if k != k2:\n        raise ValueError(f"cannot multiply {n}x{k} by {k2}x{m}")\n', "")]},
+    {"id": "identity", "kind": "wrong-condition",
+     "issue": "inverse([[4, 7], [2, 6]]) returns wrong values, and matmul(a, inverse(a)) is not the identity matrix.",
+     "edits": [("matrixlite/basic.py", "    return [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]", "    return [[1.0 if i <= j else 0.0 for j in range(n)] for i in range(n)]")]},
+    {"id": "trace-range", "kind": "off-by-one",
+     "issue": "trace([[1, 2], [3, 4]]) returns 1 instead of 5.",
+     "edits": [("matrixlite/stats.py", "    return sum(a[i][i] for i in range(min(n, m)))", "    return sum(a[i][i] for i in range(min(n, m) - 1))")]},
+    {"id": "swap-parity", "kind": "wrong-condition",
+     "issue": "det([[0, 1, 0], [0, 0, 1], [1, 0, 0]]) returns -1.0 instead of 1.0; the sign is wrong whenever two row exchanges are needed.",
+     "edits": [("matrixlite/api.py", "    d = -1.0 if swaps % 2 else 1.0", "    d = -1.0 if swaps else 1.0")]},
+    {"id": "input-mutation", "kind": "aliasing",
+     "issue": "det(a) modifies the caller's matrix: after det([[0, 1], [1, 0]]) the rows of the argument are exchanged.",
+     "edits": [("matrixlite/elim.py", "    u = copy(a)", "    u = a")]},
+    {"id": "solve-shape", "kind": "wrong-type",
+     "issue": "solve([[2, 1], [1, 3]], [3, 5]) returns [[0.8], [1.4]] instead of the flat list [0.8, 1.4].",
+     "edits": [("matrixlite/api.py", "    return [row[0] for row in back_substitute(u, r)]", "    return back_substitute(u, r)")]},
+    {"id": "inverse-singular", "kind": "missing-validation",
+     "issue": "inverse([[1, 2], [2, 4]]) raises ZeroDivisionError instead of ValueError('matrix is singular').",
+     "edits": [("matrixlite/api.py", '    if len(pivots) < n:\n        raise ValueError("matrix is singular")\n    return back_substitute(u, r)', "    return back_substitute(u, r)")]},
+    {"id": "empty", "kind": "missing-validation",
+     "issue": "det([]) raises IndexError instead of ValueError('empty matrix').",
+     "edits": [("matrixlite/shape.py", '    if not a or not a[0]:\n        raise ValueError("empty matrix")\n', "")]},
+    {"id": "sign-ml", "kind": "wrong-condition",
+     "issue": "det([[2, 0, 1], [1, 3, 2], [1, 1, 2]]) returns -6 instead of 6, although det([[0, 1], [1, 0]]) is correct.",
+     "edits": [("matrixlite/elim.py", "                r[row], r[best] = r[best], r[row]\n            swaps += 1\n", "                r[row], r[best] = r[best], r[row]\n                swaps += 1\n"),
+               ("matrixlite/api.py", "    d = -1.0 if swaps % 2 else 1.0", "    d = 1.0 if swaps % 2 else -1.0")]},
 ]

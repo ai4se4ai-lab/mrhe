@@ -1,0 +1,679 @@
+{
+ "config": {
+  "name": "B9",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "plateau",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "model",
+  "static_checks": true,
+  "contract": "paired",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": true,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": true,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "suspended",
+ "seconds": 848.7,
+ "steps_done": 10,
+ "test": {
+  "q": 0.7209302325581395,
+  "q_initial": 0.43023255813953487,
+  "by_repo": {
+   "datelib": 0.3333333333333333,
+   "ledger": 0.6666666666666666,
+   "inventory": 1.0,
+   "textkit": 1.0,
+   "geometry": 1.0,
+   "units": 0.6666666666666666,
+   "confkit": 0.6666666666666666,
+   "jobqueue": 0.6666666666666666,
+   "csvtools": 1.0,
+   "intervals": 0.8,
+   "graphkit": 0.7368421052631579,
+   "matrixlite": 0.55
+  },
+  "by_category": {
+   "SL": 0.7721518987341772,
+   "ML": 0.14285714285714285
+  },
+  "partial": 0.7652057245080499,
+  "mean_tokens": 1331.2674418604652,
+  "mean_calls": 2.0,
+  "resolved": [
+   "confkit-cycle",
+   "confkit-list-empty",
+   "csvtools-header-strip",
+   "csvtools-missing-values",
+   "csvtools-ragged-check",
+   "datelib-pad",
+   "geometry-centroid",
+   "geometry-inclusive",
+   "geometry-rotate-origin",
+   "graphkit-component-order",
+   "graphkit-cost-sum",
+   "graphkit-cycle",
+   "graphkit-decrement",
+   "graphkit-default-weight",
+   "graphkit-indegree",
+   "graphkit-negative",
+   "graphkit-reach-self",
+   "graphkit-reconstruct",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "graphkit-unreachable-ml",
+   "intervals-adjacent",
+   "intervals-contained",
+   "intervals-fit-boundary",
+   "intervals-fit-placement",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-recurrence-end",
+   "intervals-reversed",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-trailing-gap",
+   "intervals-unsorted",
+   "intervals-weekly-offset",
+   "intervals-window-clip",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-coupon-floor",
+   "inventory-rollback",
+   "inventory-sku-case",
+   "jobqueue-refill",
+   "jobqueue-throughput-elapsed",
+   "ledger-currency-check",
+   "ledger-tax-round",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-nonsquare",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-swap-sign",
+   "matrixlite-trace-range",
+   "matrixlite-transpose-index",
+   "textkit-digits",
+   "textkit-sentences",
+   "textkit-wrap-exact",
+   "units-alias-case",
+   "units-parse-negative"
+  ],
+  "resolved_initial": [
+   "confkit-comment-quote",
+   "confkit-cycle",
+   "confkit-list-empty",
+   "csvtools-header-strip",
+   "csvtools-ragged-check",
+   "datelib-pad",
+   "geometry-rotate-origin",
+   "graphkit-component-order",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-fit-boundary",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-coupon-floor",
+   "inventory-rollback",
+   "inventory-sku-case",
+   "ledger-currency-check",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "matrixlite-transpose-index",
+   "textkit-digits",
+   "units-parse-negative"
+  ],
+  "harness_errors": 0
+ },
+ "dev": {
+  "q": 0.7857142857142857,
+  "by_repo": {
+   "datelib": 0.6666666666666666,
+   "ledger": 1.0,
+   "inventory": 0.6666666666666666,
+   "textkit": 0.6666666666666666,
+   "geometry": 0.6666666666666666,
+   "units": 0.6666666666666666,
+   "confkit": 0.6666666666666666,
+   "jobqueue": 1.0,
+   "csvtools": 1.0
+  }
+ },
+ "executor": {
+  "version": 3,
+  "render": "Executor RepairAgent v3 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization] params={'n_files': 3} instruction=\"When localizing files for date-related issues, prioritize core calendar modules over API wrappers or utility functions. \"\n  state ReadContext [ContextRetrieval]\n  state WritePatch [PatchGeneration] params={'max_edits': 8}\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> WritePatch (default)\n  WritePatch -> Deliver (default)",
+  "complexity": {
+   "states": 6,
+   "transitions": 5,
+   "guarded": 0,
+   "instruction_chars": 199
+  },
+  "conforms": true
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [
+   {
+    "id": "R1",
+    "name": "RefineFileLocalizationInstruction",
+    "status": "validated",
+    "origin": "reify",
+    "failure_types": [
+     "SymptomPatch"
+    ],
+    "guard": {
+     "failure_types": [
+      "SymptomPatch"
+     ]
+    },
+    "stats": {
+     "evaluated": 1,
+     "accepted": 1,
+     "gains": [
+      0.14285714285714285
+     ],
+     "costs": [
+      1.0
+     ],
+     "by_type": {
+      "datelib": [
+       1,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    }
+   },
+   {
+    "id": "R2",
+    "name": "SetFileLocalization.n_files=3",
+    "status": "validated",
+    "origin": "reify",
+    "failure_types": [
+     "SymptomPatch"
+    ],
+    "guard": {
+     "failure_types": [
+      "SymptomPatch"
+     ]
+    },
+    "stats": {
+     "evaluated": 1,
+     "accepted": 1,
+     "gains": [
+      0.19999999999999996
+     ],
+     "costs": [
+      1.0
+     ],
+     "by_type": {
+      "inventory": [
+       1,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": [
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.0,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   {
+    "id": "RS3",
+    "name": "SetFileLocalization.n_files=5+SetContextRetrieval.max_chars=20000",
+    "status": "proposed",
+    "origin": "synthesize",
+    "failure_types": [
+     "IncompleteMultiLocation"
+    ],
+    "guard": {
+     "failure_types": [
+      "IncompleteMultiLocation"
+     ]
+    },
+    "stats": {
+     "evaluated": 3,
+     "accepted": 0,
+     "gains": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "costs": [
+      1,
+      1,
+      1
+     ],
+     "by_type": {
+      "textkit": [
+       0,
+       2
+      ],
+      "ledger": [
+       0,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   },
+   {
+    "id": "RS4",
+    "name": "SetCodeSearch.top_k=20+SetFileLocalization.n_files=5",
+    "status": "proposed",
+    "origin": "synthesize",
+    "failure_types": [
+     "RegressionIntroduced"
+    ],
+    "guard": {
+     "failure_types": [
+      "RegressionIntroduced"
+     ]
+    },
+    "stats": {
+     "evaluated": 2,
+     "accepted": 0,
+     "gains": [
+      0.0,
+      0.0
+     ],
+     "costs": [
+      2,
+      1
+     ],
+     "by_type": {
+      "textkit": [
+       0,
+       1
+      ],
+      "ledger": [
+       0,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": []
+    }
+   },
+   {
+    "id": "RS5",
+    "name": "SetCodeSearch.top_k=15+SetFileLocalization.n_files=5",
+    "status": "deprecated",
+    "origin": "synthesize",
+    "failure_types": [
+     "SymptomPatch"
+    ],
+    "guard": {
+     "failure_types": [
+      "SymptomPatch"
+     ]
+    },
+    "stats": {
+     "evaluated": 1,
+     "accepted": 0,
+     "gains": [
+      0.0
+     ],
+     "costs": [
+      2
+     ],
+     "by_type": {
+      "textkit": [
+       0,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": [
+      0.1,
+      0.0
+     ]
+    }
+   },
+   {
+    "id": "R6",
+    "name": "SetPatchGeneration.max_edits=8",
+    "status": "validated",
+    "origin": "reify",
+    "failure_types": [
+     "EmptyPatch"
+    ],
+    "guard": {
+     "failure_types": [
+      "EmptyPatch"
+     ]
+    },
+    "stats": {
+     "evaluated": 1,
+     "accepted": 1,
+     "gains": [
+      0.0714285714285714
+     ],
+     "costs": [
+      1.0
+     ],
+     "by_type": {
+      "textkit": [
+       1,
+       1
+      ]
+     },
+     "rejected_reasons": {},
+     "transfer": []
+    }
+   }
+  ],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.51,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 25,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 16,
+  "dev_evaluated": 9,
+  "contract_reject": 5,
+  "accepted": 3,
+  "lookahead_accepted": 0,
+  "hot_candidates": 10,
+  "hot_accepted": 10,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0,
+  "tabu_skipped": 13,
+  "repaired": 2
+ },
+ "evolution_tokens": 535146,
+ "budget": {
+  "total": Infinity,
+  "spent": 753.61,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 64999,
+    "completion_tokens": 39396,
+    "tokens": 104395,
+    "llm_calls": 168,
+    "search_calls": 0,
+    "seconds": 931.049
+   },
+   "dev": {
+    "prompt_tokens": 18896,
+    "completion_tokens": 13400,
+    "tokens": 32296,
+    "llm_calls": 56,
+    "search_calls": 0,
+    "seconds": 283.139
+   },
+   "unattributed": {
+    "prompt_tokens": 24798,
+    "completion_tokens": 5691,
+    "tokens": 30489,
+    "llm_calls": 18,
+    "search_calls": 0,
+    "seconds": 41.931
+   },
+   "screening": {
+    "prompt_tokens": 31263,
+    "completion_tokens": 27967,
+    "tokens": 59230,
+    "llm_calls": 90,
+    "search_calls": 0,
+    "seconds": 125.242
+   },
+   "dev_eval": {
+    "prompt_tokens": 112165,
+    "completion_tokens": 79375,
+    "tokens": 191540,
+    "llm_calls": 358,
+    "search_calls": 0,
+    "seconds": 1592.898
+   },
+   "probe": {
+    "prompt_tokens": 59349,
+    "completion_tokens": 53697,
+    "tokens": 113046,
+    "llm_calls": 162,
+    "search_calls": 0,
+    "seconds": 404.104
+   },
+   "creator": {
+    "prompt_tokens": 2681,
+    "completion_tokens": 1469,
+    "tokens": 4150,
+    "llm_calls": 6,
+    "search_calls": 0,
+    "seconds": 7.239
+   },
+   "final_test": {
+    "prompt_tokens": 110085,
+    "completion_tokens": 108379,
+    "tokens": 218464,
+    "llm_calls": 344,
+    "search_calls": 0,
+    "seconds": 2775.316
+   }
+  }
+ },
+ "task_runs": 551,
+ "llm_cache_hits": 305,
+ "llm_calls": 1202,
+ "fresh_llm_seconds": 6160.9,
+ "preservation_tests": 3,
+ "phi_trace": [
+  {
+   "step": 0,
+   "creator": 0,
+   "phi_hat": 0.0,
+   "per": {}
+  },
+  {
+   "step": 1,
+   "creator": 0,
+   "phi_hat": 0.0,
+   "per": {}
+  },
+  {
+   "step": 2,
+   "creator": 1,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 3,
+   "creator": 2,
+   "phi_hat": 0.15,
+   "per": {
+    "narrow": 0.2,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 4,
+   "creator": 4,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 5,
+   "creator": 5,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 6,
+   "creator": 6,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 7,
+   "creator": 7,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  },
+  {
+   "step": 8,
+   "creator": 9,
+   "phi_hat": 0.1,
+   "per": {
+    "narrow": 0.1,
+    "loop": 0.1
+   }
+  }
+ ],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "Suspend"
+ ],
+ "q_dev_trajectory": [
+  0.2857,
+  0.5,
+  0.6875,
+  0.6316,
+  0.68,
+  0.7143,
+  0.7143,
+  0.7857,
+  0.7857,
+  0.7857
+ ]
+}

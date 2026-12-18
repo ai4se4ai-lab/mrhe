@@ -1,0 +1,64 @@
+{
+ "_doc": "Reviewer control: hand-engineered static executor that uses every capability (B0E).",
+ "name": "engineered",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --executor engineered --llm {{llm}} --seed {{seed}} --steps {{steps}} --batch 6 --workers 8 {{extra}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/B0E",
+ "matrix": {
+  "llm": [
+   "qwen3-coder:30b",
+   "qwen3.8:27b"
+  ],
+  "seed": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "steps": [
+   10
+  ],
+  "extra": [
+   ""
+  ]
+ },
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "06:00:00",
+  "array_parallel": 40
+ },
+ "smoke": {
+  "matrix": {
+   "llm": [
+    "qwen3-coder:30b"
+   ],
+   "seed": [
+    0
+   ],
+   "steps": [
+    2
+   ],
+   "extra": [
+    ""
+   ]
+  },
+  "resources": {
+   "time": "01:00:00"
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+  "run_id": "phib10__phi_b10__20261217-200548",
+  "tag": "phib10",
+  "name": "phi_b10",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/phi_b10.json",
+  "spec": {
+    "_doc": "Reviewer control: Phi of the last creator of B10 (v1 design) runs, to separate the new mechanisms from the extended benchmark.",
+    "name": "phi_b10",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions {{version}} --steps 6 --batch 6 --workers 8 --llm {{llm}} --seed {{seed}} --cache $PO_WORK/cache/llm_v3/{{llm}}/phi --out $PO_OUT/phi_{{src}}_{{version}}.json",
+    "matrix": {
+      "src": [
+        "B10"
+      ],
+      "version": [
+        "last"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "08:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "src": [
+          "B10"
+        ],
+        "version": [
+          "last"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    }
+  },
+  "effective": {
+    "_doc": "Reviewer control: Phi of the last creator of B10 (v1 design) runs, to separate the new mechanisms from the extended benchmark.",
+    "name": "phi_b10",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions {{version}} --steps 6 --batch 6 --workers 8 --llm {{llm}} --seed {{seed}} --cache $PO_WORK/cache/llm_v3/{{llm}}/phi --out $PO_OUT/phi_{{src}}_{{version}}.json",
+    "matrix": {
+      "src": [
+        "B10"
+      ],
+      "version": [
+        "last"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "08:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "src": [
+          "B10"
+        ],
+        "version": [
+          "last"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    }
+  },
+  "git": {
+    "sha": "4925b4abbf1e6d536f7b8f92af65a87f7cf338bf",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-18T03:05:48Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed0/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 0 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed1/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 1 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed2/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 2 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed3/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 3 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed4/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 4 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 5
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed5/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 5 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 6,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 6
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed6/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 6 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 7,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 7
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed7/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 7 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 8,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 8
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed8/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 8 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 9,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 9
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3-coder:30b | tr : _)/seed9/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3-coder:30b --seed 9 --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 10,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed0/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 0 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 11,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed1/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 1 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 12,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed2/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 2 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 13,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed3/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 3 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 14,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed4/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 4 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 15,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 5
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed5/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 5 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 16,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 6
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed6/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 6 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 17,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 7
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed7/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 7 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 18,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 8
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed8/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 8 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    },
+    {
+      "id": 19,
+      "vars": {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 9
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/B10/$(echo qwen3.8:27b | tr : _)/seed9/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions last --steps 6 --batch 6 --workers 8 --llm qwen3.8:27b --seed 9 --cache $PO_WORK/cache/llm_v3/qwen3.8:27b/phi --out $PO_OUT/phi_B10_last.json"
+    }
+  ]
+}

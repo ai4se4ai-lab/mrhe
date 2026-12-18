@@ -15,7 +15,8 @@ from dataclasses import dataclass
 
 from ..executor.metamodel import CAPABILITIES, Executor
 from ..llm import LLM
-from ..transform.rules import INSERTABLE, ApplyError, Context, Rule, bind, find_matches, model_hash, transform
+from ..transform.rules import (INSERTABLE, ApplyError, Context, Rule, bind, find_matches, generic_catalog,
+                               model_hash, transform)
 from .model import Creator, Knowledge
 
 
@@ -66,7 +67,8 @@ def _evidence_lines(group, diagnosis, records, tasks, n=3) -> str:
     return "\n".join(out)
 
 
-def explore_prompt(creator: Creator, e: Executor, group, diagnosis, records, tasks, k: int, avoid: list[str]) -> str:
+def explore_prompt(creator: Creator, e: Executor, group, diagnosis, records, tasks, k: int, avoid: list[str],
+                   memory: bool = False) -> str:
     caps_present = sorted({s.capability for s in e.states})
     return (
         f"Current executor model:\n{e.render()}\n\n"
@@ -86,7 +88,9 @@ def explore_prompt(creator: Creator, e: Executor, group, diagnosis, records, tas
         "PatchValidation(level=tests) runs; ContextRetrieval.follow_calls also shows functions called by the selected "
         "code; FileLocalization.n_files>1 allows multi-file fixes. Instructions must be generic (never name a specific "
         "repository, file or function).\n"
-        + ("Already tried (do not repeat them):\n" + "\n".join(f"  - {a}" for a in avoid) + "\n" if avoid else "")
+        + (("Changes already evaluated on this or an earlier executor, with the reason each was rejected. Do not "
+            "propose them again; propose a change that addresses the reason instead:\n" if memory else
+            "Already tried (do not repeat them):\n") + "\n".join(f"  - {a}" for a in avoid) + "\n" if avoid else "")
         + f"Propose up to {k} different rule bindings most likely to fix this failure type.\n"
         'Reply with JSON: {"proposals": [{"rule": "G_...", "bindings": {...}, "rationale": "..."}]}'
     )
@@ -116,9 +120,9 @@ def _normalise_bindings(gid: str, b: dict) -> dict:
 
 
 def explore(creator: Creator, e: Executor, group, diagnosis, records, tasks, llm: LLM, k: int,
-            id_prefix: str, avoid: list[str], task_type: str | None) -> list[Proposal]:
+            id_prefix: str, avoid: list[str], task_type: str | None, memory: bool = False) -> list[Proposal]:
     gens = {g.id: g for g in creator.generic}
-    prompt = explore_prompt(creator, e, group, diagnosis, records, tasks, k, avoid)
+    prompt = explore_prompt(creator, e, group, diagnosis, records, tasks, k, avoid, memory)
     try:
         out = llm.json(CREATOR_SYS, prompt, max_tokens=900)
     except ValueError:
@@ -143,7 +147,10 @@ def explore(creator: Creator, e: Executor, group, diagnosis, records, tasks, llm
 
 
 def propose(creator: Creator, kn: Knowledge, e: Executor, diagnosis, records, tasks, llm: LLM | None,
-            task_type: str | None, id_prefix: str, k: int | None = None, allow_explore: bool = True) -> list[Proposal]:
+            task_type: str | None, id_prefix: str, k: int | None = None, allow_explore: bool = True,
+            memory: list[str] | None = None) -> list[Proposal]:
+    """``memory``: rejection memory (Phase A3), lines describing evaluated changes and why they were rejected.
+    When given, it replaces the short list of recent outcomes in the exploration prompt."""
     k = k or creator.policy.max_candidates
     groups = [g for g in diagnosis.groups if g.failure_type not in ("Unclassified", "HarnessError")]
     exploit: list[tuple[float, Proposal]] = []
@@ -164,15 +171,18 @@ def propose(creator: Creator, kn: Knowledge, e: Executor, diagnosis, records, ta
     chosen = [p for _, p in exploit[: k - n_explore]]
     if n_explore > 0 and groups:
         tried = []
-        for x in kn.experiences[-16:]:
-            line = f"{x['rule_name']}: {'accepted' if x['accepted'] else 'rejected'} ({x['reason']})"
-            if line not in tried:
-                tried.append(line)
+        if memory is not None:
+            tried = list(memory)
+        else:
+            for x in kn.experiences[-16:]:
+                line = f"{x['rule_name']}: {'accepted' if x['accepted'] else 'rejected'} ({x['reason']})"
+                if line not in tried:
+                    tried.append(line)
         for g in groups[:2]:
             if len(chosen) >= k:
                 break
             more = explore(creator, e, g, diagnosis, records, tasks, llm, creator.policy.proposals_per_call,
-                           f"{id_prefix}{g.failure_type[:4]}", tried, task_type)
+                           f"{id_prefix}{g.failure_type[:4]}", tried, task_type, memory is not None)
             chosen.extend(more[: k - len(chosen)])
     # deduplicate by resulting model
     out, seen = [], set()
@@ -186,3 +196,35 @@ def propose(creator: Creator, kn: Knowledge, e: Executor, diagnosis, records, ta
         seen.add(key)
         out.append(p)
     return out[:k]
+
+
+def relocate(rule: Rule, e: Executor, ctx: Context, conforms) -> Rule | None:
+    """Repair before reject (Phase A4).  An inserted state that violates a static check (typically C4: one of
+    its inputs is produced later) is moved to the nearest position downstream of the intended one where the
+    executor conforms.  Only insertions are repaired; the capability, parameters and instruction are kept."""
+    if rule.parent not in ("G_InsertBefore", "G_InsertAfter"):
+        return None
+    b = rule.bindings
+    order = [s for s in e.topo_order() if not CAPABILITIES[e.state(s).capability].terminal]
+    caps = [e.state(s).capability for s in order]
+    if b.get("target") not in caps:
+        return None
+    i0 = caps.index(b["target"])
+    gens = {g.id: g for g in generic_catalog()}
+    tried = []
+    # downstream positions first (inputs that are missing are produced later), nearest first
+    for j in list(range(i0, len(caps))) + list(range(i0 - 1, -1, -1)):
+        for gid in ("G_InsertAfter", "G_InsertBefore"):
+            nb = {**b, "target": caps[j]}
+            if (gid, caps[j]) in tried or (gid == rule.parent and caps[j] == b["target"]):
+                continue
+            tried.append((gid, caps[j]))
+            try:
+                r = bind(gens[gid], nb, rule.id + "r", rule.failure_types)
+            except (ApplyError, TypeError, KeyError):
+                continue
+            r.status, r.origin, r.guard = rule.status, "repair", dict(rule.guard)
+            tr = transform(r, e, ctx, "repair")
+            if tr is not None and conforms(tr[0]):
+                return r
+    return None

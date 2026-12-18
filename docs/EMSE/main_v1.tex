@@ -1,0 +1,357 @@
+\RequirePackage{fix-cm}
+\documentclass[smallextended]{svjour3}
+\smartqed
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+
+\journalname{Empirical Software Engineering}
+
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Kn}{\mathcal{K}}
+\newcommand{\Rl}{\mathcal{R}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Dg}{\mathcal{D}}
+\newcommand{\Hs}{\mathcal{H}}
+\newcommand{\Sp}{\mathcal{S}}
+\newcommand{\Pv}{\mathcal{P}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\capab}[1]{\textsf{#1}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\alglinenumber[1]{\scriptsize #1}
+
+\begin{document}
+
+\title{Model-Driven Recursive Harness Engineering for LLM-Based Software Repair Agents}
+\titlerunning{Model-Driven Recursive Harness Engineering}
+\author{Author names omitted for review}
+\institute{Affiliation omitted for review}
+\date{Received: date / Accepted: date}
+\maketitle
+
+\begin{abstract}
+The harness of a large language model (LLM) agent decides which steps the agent takes, what context it sees, and when its output is checked. Recent approaches let an automatic harness improver also rewrite itself, yet such recursive improvement has not been found to emerge. We attribute this partly to free-form representations. We present Model-Driven Recursive Harness Engineering (MD-RHE), which models the executor harness and its improver (the creator) explicitly. Executor changes are typed rule applications that must pass static conformance checks and a paired behavioural contract. Creator changes are higher-order transformations that must preserve every validated improvement, and a provenance graph enables counterfactual rollback. An adaptive controller decides what to evolve at each step. We specify MD-RHE as three connected algorithms and evaluate it on automated program repair with RepairBench-Py, 120 verified tasks from twelve libraries, three open LLMs, and five seeds. With the two stronger models, MD-RHE raises the test resolution rate from .436 to .750 and from .561 to .843, including on libraries never seen during evolution. Free-form self-improvement either breaks the harness or produces no admissible change. The gates cut evolution cost by large factors. Creator evolution helps one of the two models, creator quality does not grow measurably along versions, and adaptive scheduling does not beat simple schedules.
+\keywords{LLM agents \and Harness engineering \and Model-driven engineering \and Higher-order transformations \and Program repair}
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+LLM-based software engineering agents resolve issues by searching a repository, localising the defect, writing a patch, and validating it~\citep{jimenez2024swebench,yang2024sweagent,zhang2024autocoderover}. The control logic that sequences these steps and decides when to retry is the agent \emph{harness}~\citep{lopopolo2026harness}. For a fixed model, the harness largely determines success, and a simple fixed pipeline once outperformed more autonomous agents on SWE-bench~\citep{xia2024agentless}.
+
+Recent work therefore improves harnesses automatically, by optimising prompts~\citep{khattab2024dspy,agrawal2026gepa}, searching over workflows~\citep{zhang2025aflow,hu2025adas}, or rewriting harness code from traces~\citep{lee2026metaharness,lin2026ahe}. Recursive approaches also let the improver modify itself~\citep{zhang2026dgm,zhang2026hyperagents,zhou2026hsi,lee2026rhsi}. We call the improved harness the \emph{executor} and the improver the \emph{creator}. \citet{lu2026improving} measured whether better creators produce better executors and found no recursive improvement. Creator quality fluctuated instead of accumulating, careful measurement mattered more than accumulated instructions, and ungated self-modification degraded the improver.
+
+We argue that these failures share a cause. Executors and creators are unstructured code or text, which leads to four problems. (P1)~Structural defects such as unreachable steps or unbounded loops surface only in costly, noisy task runs. (P2)~Successful improvements are not stored as reusable, composable knowledge. (P3)~Nothing ensures that a rewritten creator still produces the improvements it produced before. (P4)~Regressions cannot be traced to the responsible change, and undoing a change may break later ones.
+
+Model-driven engineering (MDE) addresses each problem with metamodels and conformance~\citep{schmidt2006mde}, typed graph transformation rules~\citep{ehrig2006fundamentals}, higher-order transformations (HOTs)~\citep{tisi2009hot}, and traceability. We present \emph{Model-Driven Recursive Harness Engineering} (MD-RHE). The executor is a model checked by six static conditions (P1). The creator is a second model that owns diagnostic and transformation rules (P2) and changes only through HOTs that preserve every validated executor improvement (P3). Executor changes must satisfy a paired behavioural contract, and a provenance graph supports counterfactual rollback (P4). A MAPE-K controller~\citep{kephart2003vision} decides when to evolve the executor, the creator, both, or neither. We contribute
+(1)~a model-based formalisation of recursive harness engineering (Section~\ref{sec:background}),
+(2)~MD-RHE as three connected algorithms (Section~\ref{sec:approach}),
+(3)~an open implementation for program repair with RepairBench-Py, 120 verified tasks that separate the symptom named in an issue from its root cause, and
+(4)~an empirical study with three LLMs against nine controlled configurations and seven ablations, including ungated free-form self-improvement (Sections~\ref{sec:study}--\ref{sec:discussion}).
+
+%=====================================================================
+\section{Background and Problem Statement}
+\label{sec:background}
+
+\subsection{Task and Running Example}
+\label{sec:task}
+
+An agent receives a repository and an issue report and returns a patch, which \emph{resolves} the task if all hidden fail-to-pass and pass-to-pass tests pass~\citep{jimenez2024swebench}. The LLM is fixed, and only the harness changes.
+
+\emph{Running example.} In repository \code{datelib}, function \code{parse\_date} in \code{api.py} delegates validation to \code{normalize\_day} in \code{core/calendar.py}, which wrongly accepts any day up to 31. The issue reports that \code{parse\_date('2024-02-30')} returns a date instead of raising an error. It names the symptom, not the root cause, and two of three hidden failing tests call other functions that share the helper, so patching \code{parse\_date} does not resolve the task. The initial harness $\E_0$ is the pipeline \capab{Intake}, \capab{CodeSearch}, \capab{FileLocalization}, \capab{ContextRetrieval}, \capab{PatchGeneration}, \capab{Deliver}. Search ranks \code{api.py} first, localisation selects it, and the symptom is patched.
+
+\subsection{Model-Driven Engineering Concepts}
+\label{sec:mde}
+
+A \emph{metamodel} defines the concepts of a modelling language, and a model \emph{conforms} to it if it uses only these concepts and satisfies their constraints~\citep{schmidt2006mde}. An \emph{in-place} transformation rewrites part of a model~\citep{mens2006taxonomy}. A graph transformation rule has a pattern to match, negative application conditions that must not hold, and rewriting actions~\citep{ehrig2006fundamentals,arendt2010henshin}. A \emph{higher-order transformation} takes or produces transformations~\citep{tisi2009hot}. \emph{Models at run time} drive the adaptation of a running system~\citep{blair2009models}, typically in a MAPE-K loop that monitors, analyses, plans, and executes over shared knowledge~\citep{weyns2020introduction}.
+
+\subsection{Definitions}
+\label{sec:defs}
+
+\emph{Executor model.} To check a harness before running it, its steps, data, and control flow must be explicit. We model a harness as a workflow over a fixed library of \emph{capabilities}, which are operations with typed input and output slots and parameters.
+
+\begin{definition}[Executor model]\label{def:executor}
+An executor is a tuple of states $S$, each mapped by $\mathit{cap}$ to a capability, transitions $T$ with guards over observable conditions (such as an invalid patch), priorities, default flags, and optional bounded counters, an initial state $s_0$, terminal states $F$, parameters and instructions $\Theta$, and run bounds $B$, written $\E = \langle S, T, s_0, F, \mathit{cap}, \Theta, B \rangle$.
+\end{definition}
+
+Our library has eleven capabilities, those of $\E_0$ plus \capab{IssueAnalysis} (separates symptom from root cause), \capab{ElementLocalization}, \capab{ReproductionTest}, \capab{PatchValidation}, and \capab{Abort}.
+
+\emph{Conformance.} Many harness defects can be found without running tasks.
+
+\begin{definition}[Conformance]\label{def:conformance}
+$\E$ \emph{conforms} if (C1)~capabilities, parameters, and guards are known and well typed, (C2)~each non-terminal state has exactly one default transition and distinct priorities, (C3)~all states are reachable and can reach a terminal state, (C4)~each required input is produced on every path to its state, (C5)~each cycle consumes a bounded counter, and (C6)~if validation is required, every path to \capab{Deliver} validates the last patch.
+\end{definition}
+
+For example, inserting \capab{ElementLocalization} before \capab{FileLocalization} violates C4, because the files it needs are selected later. The LLM proposed such changes repeatedly in our smoke runs.
+
+\emph{Transformation rules.} To be checked, reused, and undone, every change must be explicit and typed.
+
+\begin{definition}[Rule and application]\label{def:rule}
+A rule $r = \langle L, N, g, A, Q \rangle$ has a pattern $L$ of typed states, negative conditions $N$, a guard $g$ over failure and task types, actions $A$ (insert a state, set a parameter, refine an instruction, or add a bounded repair loop), and postconditions $Q$. Binding the placeholders of a \emph{generic} rule yields a \emph{specific} rule. Applying $r$ to $\E$ yields $\E'$ and an \emph{application record} of the match and the states created, modified, removed, and used.
+\end{definition}
+
+Rules target failures. Each run yields evidence features, and \emph{diagnostic rules} map feature conditions to a failure type and a suspected capability. In the example, the patch touches only the file named in the issue, so the run is a \emph{SymptomPatch} blamed on \capab{FileLocalization}. Binding the generic rule \emph{InsertBefore} to insert \capab{IssueAnalysis} before \capab{FileLocalization} yields $\E_1$, which names suspect files before selecting one.
+
+\emph{Behavioural contract.} Conformance does not imply usefulness, and LLM outcomes are noisy. Candidates are therefore compared with the current executor on the same tasks, with deterministic decoding and cached responses.
+
+\begin{definition}[Behavioural contract]\label{def:contract}
+Let $D$ be the development tasks of the seen task types and $K^*$ the failed runs that motivated $\E'$. $\E'$ satisfies the contract if (B1)~it causes no harness error, (B2)~it newly resolves a run of $K^*$ and raises the resolution rate on $D$, or on $K^*$ without lowering it on $D$, by at least $\delta$, (B3)~no task type loses more than $\epsilon$ and at most $\max(1, \epsilon|D|)$ tasks are lost, (B4)~token cost stays within the rule's limit, and (B5)~no patch edits tests.
+\end{definition}
+
+We use $\delta = 0.02$ and $\epsilon = 0.10$. Requiring a new resolution on $K^*$ excludes changes that improve $D$ by chance.
+
+\emph{Creator, HOTs, and preservation.} Improvement knowledge must be reusable, and creator changes must not lose it.
+
+\begin{definition}[Creator and preservation]\label{def:creator}
+A creator $\C = \langle \Dg, \G, \Rl, \Pi, \Hs \rangle$ holds diagnostic rules, generic rules, specific rules with a status, a selection policy, and HOTs, which map creators to creators. Each accepted executor change adds a \emph{preservation test} with its source executor and the signature of its target, passed by a creator if one of its rules reproduces that target. A creator change is \emph{preserving} if $\mathit{Pass}(\C', \Sp) \supseteq \mathit{Pass}(\C, \Sp)$.
+\end{definition}
+
+The creator ranks rules by estimated acceptance probability times gain per cost, kept in its knowledge $\Kn$, and asks the LLM to bind generic rules. Its eleven HOTs learn rules (\emph{Reify}, \emph{ComposeRules}, \emph{GeneralizePattern}), maintain them (\emph{RefineGuard}, \emph{IntroduceValidation}, \emph{ResolveConflict}, \emph{DeprecateRule}, \emph{TuneSelectionPolicy}), or extend the creator with LLM help (\emph{MineDiagnostic}, \emph{SynthesizeRule}, \emph{SpecializeForTask}). In the example, \emph{Reify} turns the application that produced $\E_1$ into rule $R_1$, and every later creator must still derive $\E_1$ from $\E_0$.
+
+\emph{Provenance.} Regressions often appear after the change that caused them.
+
+\begin{definition}[Provenance and replay]\label{def:prov}
+Accepted applications form a provenance graph in which a later application depends on an earlier one if it uses, modifies, or removes a state the earlier one created or modified. \emph{Counterfactual replay} without an application and its dependents re-applies all other accepted applications to $\E_0$ in order.
+\end{definition}
+
+\subsection{Problem Statement}
+\label{sec:problem}
+
+\begin{definition}[Governed recursive harness engineering]\label{def:problem}
+Given $\E_0$, $\C_0$, a stream of tasks whose types change, development tasks, and a budget, produce executors and creators such that (I1)~every executor change is a recorded, conforming, contract-satisfying application, (I2)~every creator change is a conforming, preserving HOT that keeps $\delta$, (I3)~replaying the accepted applications reproduces each executor, and (I4)~rollback adopts only conforming counterfactuals that improve quality. Executors should resolve many unseen tasks per unit cost, and creators should improve at improving executors.
+\end{definition}
+
+Following \citet{lu2026improving}, the quality $\Phi(\C)$ of a creator is the mean gain it achieves, frozen and with a fixed budget, on a portfolio of held-out executors. Recursive improvement exists if $\Phi$ grows along creator versions and transfers to unseen task types. Section~\ref{sec:study} evaluates final resolution rates, $\Phi$, ablations, and cost.
+
+%=====================================================================
+\section{The MD-RHE Approach}
+\label{sec:approach}
+
+Algorithm~\ref{alg:orchestrate} decides what to evolve, Algorithm~\ref{alg:executor} evolves the executor, and Algorithm~\ref{alg:creator} evolves the creator and rolls back harmful changes. They share the provenance graph $\Pv$, the preservation suite $\Sp$, and the knowledge $\Kn$.
+
+\begin{algorithm}[t]
+\caption{Orchestrate}\label{alg:orchestrate}
+\small
+\begin{algorithmic}[1]
+\Require $\E_0$, $\C_0$, task stream, development tasks $D$, budget
+\State $\E \gets \E_0$, $\C \gets \C_0$, and $\Kn$, $\Sp$, $\Pv$ empty
+\For{$t = 0, 1, \ldots$}
+  \State $\mathit{Ev} \gets \textsc{Run}(\E, \text{window}_t)$, $\mathit{Dv} \gets \textsc{Run}(\E, D_{\mathit{seen}})$ \Comment{monitor}
+  \State $\mathit{grp} \gets \textsc{Diagnose}(\mathit{Ev}, \C)$, $\Sigma \gets \langle q, \kappa, \nu, u, z, \mathit{Rg}, p, b \rangle$ \Comment{analyse}
+  \State $a \gets \textsc{Plan}(\Sigma)$ \Comment{rules P1--P4}
+  \If{$a$ is Suspend} \Return $\E, \C, \Pv$ \EndIf
+  \If{$a$ is Rollback} $\E \gets \textsc{Rollback}(\E, \C)$ \EndIf
+  \If{$a$ evolves the creator} $\C \gets \textsc{EvolveCreator}(\C, \mathit{grp})$ \EndIf
+  \If{$a$ evolves the executor} $\E \gets \textsc{EvolveExecutor}(\E, \C, \mathit{grp})$ \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Algorithm 1. Orchestration}
+\label{sec:alg1}
+
+Algorithm~\ref{alg:orchestrate} is a MAPE-K loop that evolves only what is warranted. The executor runs on a window of evolution tasks and on all seen development tasks, with results memoised per model and task (line 3). The state $\Sigma$ (line 4) holds the development rate $q$, the \emph{coverage} $\kappa$ (share of failures targeted by a matching rule), the \emph{novelty} $\nu$ (share of failures from new task or failure types), the counts $u$ and $z$ of executor and creator rounds without acceptance, the task types $\mathit{Rg}$ that fell more than $\rho = 0.15$ below their best rate, the number $p$ of accepted applications not yet reified, and the remaining budget $b$. \textsc{Plan} applies four rule groups in order. (P1)~Suspend below a 5\% budget reserve, and roll back if $\mathit{Rg}$ is not empty. (P2)~Without failures and with $q \ge 0.97$, reify pending applications or freeze the creator. (P3)~Resume a frozen creator for a new task type, stagnation ($u \ge 2$), or high novelty with low coverage ($\nu \ge 0.5$, $\kappa < 0.5$). (P4)~Co-evolve under pending knowledge with failures, stagnation, or uncovered novelty, freeze the creator if coverage is high and it stalled ($z \ge 3$), and otherwise evolve only the executor. In the example, the first step has $\nu = 1$ and $\kappa = 0$, so both evolve.
+
+\begin{algorithm}[t]
+\caption{EvolveExecutor}\label{alg:executor}
+\small
+\begin{algorithmic}[1]
+\Require executor $\E$, creator $\C$, failure groups, development tasks $D$
+\State $\mathit{props} \gets$ ranked rules of $\C$ and LLM bindings of generic rules, minus tabu
+\For{each proposal $(r, K^*)$ among the first $k$}
+  \State $\E' \gets \textsc{Apply}(r, \E)$ and record the application in $\Pv$
+  \If{\textbf{not} $\mathit{Conforms}(\E')$} reject \Comment{static, no task run}
+  \ElsIf{$\E'$ resolves no new run of $K^*$} reject, neutral if nothing lost \Comment{screening}
+  \ElsIf{$\textsc{Contract}(\E, \E', D, K^*)$} admit $\E'$ \Comment{paired B1--B5}
+  \Else{} reject, neutral if nothing lost \EndIf
+\EndFor
+\If{some $\E'$ was admitted} commit the best one
+\Else{} try $\textsc{Apply}(r_2, \E'_n)$ for neutral $\E'_n$ as one change \Comment{lookahead}
+\EndIf
+\State update $\Kn$, add a preservation test per commit to $\Sp$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Algorithm 2. Executor Evolution}
+\label{sec:alg2}
+
+The creator proposes its best-ranked matching rules plus LLM bindings of generic rules, which receive the rendered executor, failed runs, capability signatures, and recent outcomes (line 1). A tabu memory skips effects already evaluated on the same executor and tasks. Candidates pass gates of increasing cost. Static checks run no task (line 4), screening runs only the motivating failures $K^*$ (line 5), and only survivors are checked against the paired contract on $D$ (line 6). Some improvements need two changes, so when nothing is admitted, a neutral candidate that lost no task is combined with one more rule and checked as a single change (line 10). In the example, the \capab{IssueAnalysis} rule passes all gates and yields $\E_1$. Later, a repair loop and a reproduction test are each screened out because public tests miss the wrong patches, but together they pass, since the reproduction check exposes the patch and the loop retries.
+
+\begin{algorithm}[t]
+\caption{EvolveCreator and Rollback}\label{alg:creator}
+\small
+\begin{algorithmic}[1]
+\Procedure{EvolveCreator}{$\C$, groups}
+  \For{each HOT $h$ (learning, maintenance, LLM-assisted) and each $\C' \in h(\C, \Kn, \Pv)$}
+    \If{$\C'$ conforms, keeps $\delta$, and $\mathit{Pass}(\C', \Sp) \supseteq \mathit{Pass}(\C, \Sp)$} $\C \gets \C'$ \EndIf
+  \EndFor
+  \State \Return $\C$
+\EndProcedure
+\Procedure{Rollback}{$\E$, $\C$}
+  \For{each of the four oldest accepted applications $a$}
+    \State $\E_a \gets$ replay of $\Pv$ without $a$ and its dependents, evaluated on $D_{\mathit{seen}}$ if it conforms
+  \EndFor
+  \If{the best $\E_a$ improves quality by at least $\delta$}
+    \State mark rules reified from removed applications suspect, retire their tests, \Return $\E_a$
+  \EndIf
+  \State \Return $\E$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Algorithm 3. Creator Evolution and Rollback}
+\label{sec:alg3}
+
+Each HOT proposes creators from the creator, knowledge, and provenance (line 2). A candidate is adopted only if it conforms (for example, its rules use known capabilities), keeps $\delta$, and passes every preservation test the current creator passes (line 3). Preservation is checked by matching rules on stored executors and runs no task. Rules created by LLM-assisted HOTs start as \emph{proposed} and must still pass Algorithm~\ref{alg:executor}. In the example, \emph{Reify} adds $R_1$. A later \emph{DeprecateRule} candidate that retires $R_1$ after failures on another repository fails the preservation test of $\E_1$, whereas \emph{RefineGuard}, which restricts $R_1$ to the task types where it succeeded, passes. Rollback replays the accepted applications without a root and its dependents (line 8) and adopts the best counterfactual if it improves quality (line 10).
+
+The invariants I1 to I4 hold by construction, and our tests check I1 and I3. Static checks, preservation, and replay are graph algorithms on small models, so cost is dominated by task runs, which screening, tabu memory, memoisation, and caching reduce.
+
+%=====================================================================
+\section{Study Design}
+\label{sec:study}
+
+We ask four research questions. \textbf{RQ1} Does MD-RHE yield executors that resolve more unseen tasks than free-form and ungated evolution at comparable cost? \textbf{RQ2} Does creator quality $\Phi$ grow along creator versions on unseen task types? \textbf{RQ3} How much does each mechanism contribute? \textbf{RQ4} How do tokens and task runs grow with the number of task types?
+
+\emph{Benchmark.} RepairBench-Py has 120 tasks from twelve Python libraries. Each task injects one realistic fault into a working library, and we verified that the hidden tests detect it. In 98 tasks the defective file is not the one named in the issue, and 11 faults span several locations. Nine libraries (91 tasks) form the evolution stream and three (29 tasks) are held out. For each seed, the evolution libraries are split into 36 evolution, 28 development, and 27 test tasks, and the held-out tasks join the test set.
+
+\emph{Configurations.} All configurations share the engine, capabilities, model, splits, and budget, and each switches off only the named mechanisms (Table~\ref{tab:main}). B1 rewrites the harness as free-form text in the style studied by \citet{lu2026improving}, and B2 subjects the same rewrites to our gates. B3 fixes the creator, and B4 also drops the contract and rollback. B5 freezes the creator after a fixed number of steps, B6 co-evolves at every step, and B9 is MD-RHE with the adaptive controller. Seven ablations of B9 remove one further mechanism each (Table~\ref{tab:ablation}).
+
+\emph{Models and runs.} We use three open models of different strength, Qwen2.5-Coder-7B (7B), the mixture-of-experts Qwen3-Coder-30B-A3B (30B), and the dense Qwen3.8-27B (27B). They run with deterministic decoding in a private inference server per GPU. Each run has ten steps of six tasks. With five seeds for every configuration and model, the ablations, and the scaling and $\Phi$ experiments, we made about 200 runs as Slurm array jobs on three national HPC clusters.
+
+\emph{Metrics.} The main metric is the resolution rate $q$ of the final executor on the test set. We also report the rate on held-out libraries and on multi-location faults, the evolution tokens, the mean tokens per test task, and the task runs. Responses are cached and shared by configurations, so we report cost in tokens and task runs, not time. For paired comparisons we count, over all test tasks of all seeds, the tasks that B9 resolves and the other configuration does not (wins) and the reverse (losses), and apply an exact two-sided sign test at $\alpha = 0.05$.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1. Effectiveness}
+
+\begin{table}[t]
+\caption{Test resolution rate $q$ (mean of five seeds), paired wins and losses of B9 against each configuration ($^{*}$ means $p < 0.05$), and cost with 30B. Evolution tokens are the median per run in thousands. Tokens per task are the mean tokens of a test task.}
+\label{tab:main}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$q$} & \multicolumn{2}{c}{B9 wins/losses} & \multicolumn{2}{c}{30B cost} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Config & 7B & 30B & 27B & 30B & 27B & Evo. k & Tok/task \\
+\midrule
+B0 static & .300 & .436 & .561 & 94/6$^{*}$ & 84/5$^{*}$ & 72 & 1261 \\
+B1 free-form, ungated & .000 & .000 & .000 & 210/0$^{*}$ & 236/0$^{*}$ & 140 & 509 \\
+B2 free-form, gated & .300 & .429 & .561 & 96/6$^{*}$ & 84/5$^{*}$ & 90 & 1278 \\
+B3 fixed creator & .325 & .671 & .886 & 37/15$^{*}$ & 14/26 & 658 & 2121 \\
+B4 no contract & .307 & .711 & .764 & 35/24 & 43/21$^{*}$ & 909 & 3400 \\
+B5 partial co-evol. & .304 & .775 & .893 & 19/26 & 9/23$^{*}$ & 484 & 2322 \\
+B6 full co-evol. & .296 & .786 & .886 & 14/24 & 8/20$^{*}$ & 456 & 2483 \\
+B7 no preservation & .293 & .750 & .846 & 13/13 & 0/1 & 361 & 2364 \\
+B8 no rollback & .300 & .761 & .854 & 4/7 & 0/3 & 439 & 2793 \\
+B9 MD-RHE & .293 & .750 & .843 & -- & -- & 361 & 2232 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} gives the results. With 30B and 27B, MD-RHE raises the test resolution rate from .436 to .750 and from .561 to .843, with 94 and 84 paired wins against 6 and 5 losses. The gain carries over to the held-out libraries, never seen during evolution (.324 to .669 with 30B and .503 to .814 with 27B). With 27B, B9 also resolves .651 of the few multi-location faults, against .126 for B0.
+
+Free-form evolution fails in both forms. B1 accepted every rewrite that applied, and every rewritten harness raised a harness error on every test task, for example by validating before patching. B2 applies our gates to the same rewrites, and none passed. Of the 150 free-form rewrites proposed in B2 runs, 135 violated a conformance condition and the others failed the contract or did not apply, so B2 keeps $\E_0$. The LLM can bind typed rules that conform, but it rarely writes a conforming harness.
+
+The contract matters mostly for cost and for the stronger model. Without it (B4), 30B reaches a similar rate (not significant) but uses 2.5 times the evolution tokens and 1.5 times the tokens per test task, because every applicable rule is kept and the harness grows. With 27B, B4 is significantly worse than B9 (43 wins and 21 losses) and uses 3.4 times the evolution tokens and 2.9 times the tokens per test task (4331 against 1495).
+
+Creator evolution helps 30B. B9 beats the fixed creator B3 (37 wins and 15 losses), and so does B9 against learning HOTs only (Table~\ref{tab:ablation}). With 27B the fixed creator is as good as B9 (not significant). B5 and B6 are at least as good as B9 with 30B and significantly better with 27B. The controller skipped creator evolution at one to three steps per run, and B6, which never skips, ended higher than B9 in four of five seeds with 27B and equal in the fifth. With 7B no configuration differs significantly from B0, because the model rarely produced a binding that resolved a motivating failure.
+
+\emph{Answer to RQ1.} MD-RHE raises the resolution rate of the static harness by 28 to 31 points with the two stronger models, also on unseen libraries, whereas free-form evolution breaks the harness or is never admitted. The contract keeps the harness lean. Adaptive scheduling was not better than simple schedules.
+
+\subsection{RQ2. Creator Quality}
+
+We froze the first and the last creator of each B9 run with 30B and 27B and measured $\Phi$ on a portfolio of four executors that differ in localisation, validation, and context. Each executor was evolved for four steps on the held-out libraries, which the creators had never seen, and its gain was measured on their test tasks. With 30B, mean $\Phi$ rose from .211 for the first creator to .261 for the last, and it rose in three of five seeds. With 27B it stayed at .244. Over the 40 pairs of executor and seed, the last creator achieved a higher gain in 11 cases and a lower gain in 11, which is no evidence of growth. The last creators also spent 2.6 times the tokens, because they propose more candidates. Since each held-out test set has only nine tasks per executor, one task changes a gain by .11, so these measurements are coarse. \emph{Answer to RQ2.} Learned creators remained useful on unseen task types, but their quality did not grow measurably along versions. Like \citet{lu2026improving}, we find no clear recursive improvement, although in MD-RHE creator changes no longer degrade the improver.
+
+\subsection{RQ3. Contribution of Mechanisms}
+
+\begin{table}[t]
+\caption{Ablations of B9 with 30B over five seeds. HO is the held-out rate, ML the multi-location rate, Runs the task runs per evolution run.}
+\label{tab:ablation}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Variant & $q$ & HO & ML & Evo. k & Runs & B9 W/L \\
+\midrule
+B9 MD-RHE & .750 & .669 & .371 & 361 & 363 & -- \\
+No LLM exploration & .421 & .317 & .000 & 71 & 120 & 96/4$^{*}$ \\
+Learning HOTs only & .675 & .607 & .263 & 391 & 372 & 40/19$^{*}$ \\
+No static checks & .700 & .628 & .400 & 611 & 418 & 17/3$^{*}$ \\
+Oracle-free diagnosis & .700 & .593 & .234 & 406 & 369 & 33/19 \\
+No lookahead & .739 & .641 & .314 & 394 & 331 & 26/23 \\
+No screening & .761 & .676 & .234 & 1078 & 703 & 20/23 \\
+Evidence-ranked rollback & .750 & .669 & .371 & 361 & 363 & 0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} isolates the mechanisms of B9. LLM exploration is indispensable. The initial creator holds generic rules only, and without LLM bindings no rule is ever proposed, so the executor stays at $\E_0$. The LLM-assisted HOTs add a significant gain over learning HOTs alone. Static checks improve quality significantly (17 wins and 3 losses) and save 41\% of the evolution tokens. Without them, non-conforming candidates occupy the slots of each round. Screening on the motivating failures halves the task runs and cuts the evolution tokens by two thirds without a significant change in quality. Oracle-free diagnosis, which hides the files of the reference fix of evolution tasks, lowers the rate by five points, but not significantly. Lookahead and the choice of rollback roots had no measurable effect.
+
+Preservation and rollback rarely acted. Across the ten B9 runs with 30B and 27B, preservation rejected 2 of 67 candidate HOT applications, and rollback was adopted once. Hence B7 and B8 stay close to B9 (Table~\ref{tab:main}). These mechanisms target long runs, in which a creator may forget validated knowledge and harm may surface late.
+
+\emph{Answer to RQ3.} LLM-bound typed rules, LLM-assisted HOTs, and static checks contribute most to quality. Screening and static checks contribute most to efficiency. Preservation, rollback, and lookahead had little effect in our setting.
+
+\subsection{RQ4. Efficiency and Scaling}
+
+\begin{table}[t]
+\caption{Scaling of B9 with 30B and the number of evolution libraries (three seeds). $q_0$ and $q$ are the test rates before and after evolution.}
+\label{tab:scaling}
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Libraries & Test tasks & $q_0$ & $q$ & Evo. k (median) & Task runs \\
+\midrule
+3 & 38 & .351 & .596 & 215 & 162 \\
+6 & 47 & .397 & .745 & 338 & 359 \\
+9 & 56 & .405 & .697 & 361 & 393 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We ran B9 with 30B on the first three and six evolution libraries (Table~\ref{tab:scaling}). The gain over $\E_0$ holds at every size (+.25, +.35, +.29). Tripling the number of task types raises the median evolution tokens by a factor of 1.7 and the task runs by 2.4, so the cost per task type falls. In B9 runs with 30B, static checks rejected 10\% of the proposals, screening rejected 72\%, and only 18\% reached the contract on the development tasks. In most runs the development rate stopped changing after step six.
+
+\emph{Answer to RQ4.} Cost grows sublinearly with the number of task types, and it is dominated by task runs that the staged gates largely avoid.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\emph{Representation before recursion.} The largest effect in our study is the difference between free-form and model-driven executors, not between fixed and evolving creators. Free-form rewriting either broke the harness (B1) or produced nothing admissible (B2). Typed rules over a capability library turned the same model into a reliable source of conforming, testable changes. Automated harness engineering should first make the harness a checkable model.
+
+\emph{Gates mainly buy efficiency.} The contract and screening barely changed quality with 30B, but they cut cost by large factors and kept the harness small. With 27B, the contract also protected quality.
+
+\emph{Recursive improvement is modest.} Creator evolution helped 30B and did not help 27B, and $\Phi$ did not grow along versions. The gates make recursion safe, but they do not make it productive. The stronger model needed fewer learned rules, because its own bindings already succeeded. A simpler policy that always evolves the creator, whose changes are cheap, and suspends when the development rate stops changing would be better and cheaper on our benchmark.
+
+\emph{Model capacity bounds the benefit.} MD-RHE amplifies a model that solves some failures under better guidance, and it cannot compensate for a model that does not, as with 7B.
+
+\subsection{Threats to Validity}
+
+\emph{Internal validity.} We fixed two defects after pilot runs on one seed. The contract vetoed any single loss in small task types, and the tabu memory never matched. Both fixes are justified by development-set behaviour, and all reported runs use the final version, but the pilots also showed test results. By default, diagnosis sees the reference fix files of evolution tasks, which practice does not offer, but the oracle-free variant is not significantly worse. Configurations share a response cache, which makes runs deterministic and comparable but correlates them. \emph{Construct validity.} Injected faults are simpler than real defects, and the resolution rate ignores patch quality beyond the tests. \emph{External validity.} We used one benchmark, three models of one family, and ten steps. We did not run SWE-bench Lite. \emph{Conclusion validity.} Five seeds give limited power for small differences. The sign test pools tasks over seeds as if they were independent.
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\emph{Harness optimisation.} DSPy, GEPA, AFlow, and ADAS optimise prompts and workflows~\citep{khattab2024dspy,agrawal2026gepa,zhang2025aflow,hu2025adas}, and Meta-Harness and Agentic Harness Engineering rewrite coding-agent harnesses from traces~\citep{lee2026metaharness,lin2026ahe}. They keep the optimiser fixed and change free-form text. \emph{Recursive self-improvement.} The Darwin G\"odel Machine, Hyperagents, Hierarchical Self-Improvement, and Recursive Harness Self-Improvement let agents modify their own improvement logic~\citep{zhang2026dgm,zhang2026hyperagents,zhou2026hsi,lee2026rhsi}. \citet{lu2026improving} found no emerging recursive improvement, and MD-RHE targets the causes they identify. \emph{MDE and self-adaptation.} MD-RHE builds on graph transformation~\citep{ehrig2006fundamentals,arendt2010henshin}, HOTs~\citep{tisi2009hot}, transformation learning~\citep{kessentini2012mtbe}, model co-evolution~\citep{cicchetti2008coevolution,herrmannsdoerfer2009cope}, and models at run time~\citep{blair2009models}, including generative AI in adaptation loops~\citep{li2024genaisas}. In MD-RHE an LLM proposes the transformations, and the adaptation logic evolves too. \emph{Program repair.} Repair agents differ mainly in their harnesses~\citep{yang2024sweagent,zhang2024autocoderover,bouzenia2025repairagent,wang2025openhands}, and LLM fault localisation struggles to separate symptom from cause~\citep{yang2024testfree,qin2025soapfl}.
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+MD-RHE models agent harnesses and their improvers and evolves both under static, behavioural, and preservation gates. On RepairBench-Py, the model-driven representation made harness evolution effective where free-form rewriting failed, and the gates made it cheap. Creator quality did not grow measurably. Future work will simplify the controller and target SWE-bench Lite.
+
+\bibliographystyle{spbasic}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,1 @@
+{"task": 47, "rc": 0, "start": "2026-12-17T16:22:26Z", "end": "2026-12-17T16:32:01Z", "elapsed_s": 575, "host": "ng31004", "gpu": "1 NVIDIA A100-SXM4-40GB", "job": "12603357_47", "site": "narval", "code": "/scratch/mbabaei/mrhe/code/20261217-084819-4925b4a", "cpus": "8", "mem_mb": "49152"}

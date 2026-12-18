@@ -1,0 +1,391 @@
+{
+  "run_id": "smokev3__main_v3__20261217-085005",
+  "tag": "smokev3",
+  "name": "main_v3",
+  "smoke": true,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/main_v3.json",
+  "spec": {
+    "_doc": "Confirmatory study of the revised MD-RHE (A5, C4): fresh per-configuration caches, ten seeds, 150 tasks.",
+    "name": "main_v3",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps {{steps}} --batch 6 --workers 8 {{extra}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/{{config}}",
+    "matrix": {
+      "config": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steps": [
+        10
+      ],
+      "extra": [
+        ""
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "06:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "config": [
+          "B9"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ],
+        "steps": [
+          2
+        ],
+        "extra": [
+          ""
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    },
+    "include": [
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      }
+    ]
+  },
+  "effective": {
+    "_doc": "Confirmatory study of the revised MD-RHE (A5, C4): fresh per-configuration caches, ten seeds, 150 tasks.",
+    "name": "main_v3",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config {{config}} --llm {{llm}} --seed {{seed}} --steps {{steps}} --batch 6 --workers 8 {{extra}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/{{config}}",
+    "matrix": {
+      "config": [
+        "B9"
+      ],
+      "llm": [
+        "qwen3-coder:30b"
+      ],
+      "seed": [
+        0
+      ],
+      "steps": [
+        2
+      ],
+      "extra": [
+        ""
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "01:30:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "config": [
+          "B9"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ],
+        "steps": [
+          2
+        ],
+        "extra": [
+          ""
+        ]
+      },
+      "resources": {
+        "time": "01:30:00"
+      }
+    },
+    "include": [
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B3",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 1,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 2,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 3,
+        "steps": 10,
+        "extra": ""
+      },
+      {
+        "config": "B9",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 4,
+        "steps": 10,
+        "extra": ""
+      }
+    ],
+    "max_tasks": 2
+  },
+  "git": {
+    "sha": "4925b4abbf1e6d536f7b8f92af65a87f7cf338bf",
+    "dirty": true,
+    "branch": "dev"
+  },
+  "created_utc": "2026-12-17T15:50:05Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "config": "B9",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "steps": 2,
+        "extra": ""
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9 --llm qwen3-coder:30b --seed 0 --steps 2 --batch 6 --workers 8  --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen3-coder:30b/B9"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "config": "B0",
+        "llm": "qwen2.5-coder:7b",
+        "seed": 0,
+        "steps": 10,
+        "extra": ""
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B0 --llm qwen2.5-coder:7b --seed 0 --steps 10 --batch 6 --workers 8  --out $PO_OUT --cache $PO_WORK/cache/llm_v3/qwen2.5-coder:7b/B0"
+    }
+  ]
+}

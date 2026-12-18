@@ -1,0 +1,283 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": false,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 166.6,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.4883720930232558,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.0,
+   "ML": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 190.37209302325581,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-cycle",
+   "confkit-duration-ms",
+   "confkit-hex",
+   "csvtools-header-strip",
+   "csvtools-median-even",
+   "datelib-pad",
+   "datelib-sort",
+   "geometry-inclusive",
+   "geometry-shoelace-abs",
+   "graphkit-component-order",
+   "graphkit-cycle",
+   "graphkit-negative",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-fit-placement",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-clip",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-coupon-floor",
+   "inventory-rollback",
+   "jobqueue-fifo",
+   "jobqueue-priority-order",
+   "ledger-frac-pad",
+   "ledger-split-rem",
+   "matrixlite-empty",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "textkit-apostrophe",
+   "units-abs-zero",
+   "units-dimension"
+  ],
+  "harness_errors": 86
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 10,
+  "render": "Executor RepairAgent v10 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ReadContext [ContextRetrieval]\n  state AnalyzeSymptom [SymptomAnalysis] instruction=\"Analyze the root cause and symptom of the bug to ensure accurate diagnosis before repair. Include multiple analysis appr\"\n  state ValidateSymptom [FixValidation] instruction=\"Perform validation on the symptom analysis to ensure accuracy and prevent misdiagnosis. Validate against known patterns,\"\n  state GenerateStrategies [MultiStrategyGeneration] instruction=\"Generate multiple repair strategies to ensure robustness against incorrect fixes. Include fallback mechanisms for differ\"\n  state AnalyzeStrategies [StrategyAnalysis] instruction=\"Analyze generated strategies for feasibility, compatibility, and potential side effects. Prioritize strategies that alig\"\n  state ValidateStrategies [FixValidation] instruction=\"Perform comprehensive validation of all generated strategies to ensure they are safe and effective before proceeding. Va\"\n  state SelectStrategy [StrategySelection] instruction=\"Select the most promising strategy based on analysis results, historical performance, and compatibility checks. Ensure s\"\n  state WritePatch [PatchGeneration] instruction=\"Generate the final patch from the selected strategy. Ensure the fix addresses root cause without introducing regressions\"\n  state ValidateFix [FixValidation] instruction=\"Validate that the proposed fix addresses the root cause without introducing regressions. Perform static analysis, semant\"\n  state TestPatch [RegressionTesting] instruction=\"Run comprehensive tests including unit, integration, and regression tests to ensure the patch does not introduce regress\"\n  state VerifyFix [FixVerification] instruction=\"Verify that the fix resolves the original issue and maintains system integrity. Include cross-checking against multiple \"\n  state PreApplyValidation [FixValidation] instruction=\"Perform final pre-application validation to ensure the fix is safe to apply and does not introduce new issues. Implement\"\n  state ApplyPatch [PatchApplication] instruction=\"Apply the validated patch to the codebase. Ensure atomic application with backup capabilities. Implement version control\"\n  state PostApplyValidation [FixValidation] instruction=\"Perform post-apply validation to confirm the fix is effective and maintains system integrity. Validate against original \"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> AnalyzeSymptom (default)\n  AnalyzeSymptom -> ValidateSymptom (default)\n  ValidateSymptom -> GenerateStrategies (default)\n  GenerateStrategies -> AnalyzeStrategies (default)\n  AnalyzeStrategies -> ValidateStrategies (default)\n  ValidateStrategies -> SelectStrategy (default)\n  SelectStrategy -> WritePatch (default)\n  WritePatch -> ValidateFix (default)\n  ValidateFix -> TestPatch (default)\n  TestPatch -> VerifyFix (default)\n  VerifyFix -> PreApplyValidation (default)\n  PreApplyValidation -> ApplyPatch (default)\n  ApplyPatch -> PostApplyValidation (default)\n  PostApplyValidation -> Deliver (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 18,
+   "transitions": 17,
+   "guarded": 0,
+   "instruction_chars": 3403
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 10,
+  "contract_reject": 0,
+  "accepted": 10,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 119341,
+ "budget": {
+  "total": Infinity,
+  "spent": 237.568,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 23927,
+    "completion_tokens": 4979,
+    "tokens": 28906,
+    "llm_calls": 120,
+    "search_calls": 0,
+    "seconds": 156.862
+   },
+   "dev": {
+    "prompt_tokens": 8645,
+    "completion_tokens": 4972,
+    "tokens": 13617,
+    "llm_calls": 35,
+    "search_calls": 0,
+    "seconds": 109.673
+   },
+   "unattributed": {
+    "prompt_tokens": 18055,
+    "completion_tokens": 15635,
+    "tokens": 33690,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 104.287
+   },
+   "dev_eval": {
+    "prompt_tokens": 40588,
+    "completion_tokens": 2540,
+    "tokens": 43128,
+    "llm_calls": 217,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "final_test": {
+    "prompt_tokens": 61736,
+    "completion_tokens": 56491,
+    "tokens": 118227,
+    "llm_calls": 258,
+    "search_calls": 0,
+    "seconds": 1384.625
+   }
+  }
+ },
+ "task_runs": 531,
+ "llm_cache_hits": 385,
+ "llm_calls": 650,
+ "fresh_llm_seconds": 1755.4,
+ "preservation_tests": 0,
+ "phi_trace": [],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.4286,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

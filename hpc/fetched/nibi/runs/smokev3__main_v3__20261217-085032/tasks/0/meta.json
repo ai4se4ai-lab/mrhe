@@ -1,0 +1,1 @@
+{"task": 0, "rc": 1, "start": "2026-12-17T15:59:25Z", "end": "2026-12-17T15:59:25Z", "elapsed_s": 0, "host": "g36.nibi.sharcnet", "gpu": "1 NVIDIA H100 80GB HBM3", "job": "30569167_0", "site": "nibi", "code": "/scratch/mbabaei/mrhe/code/20261217-084819-4925b4a", "cpus": "8", "mem_mb": "49152"}

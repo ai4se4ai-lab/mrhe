@@ -1,0 +1,144 @@
+{
+ "_doc": "B3: cross-run creator transfer. B9X starts from the final B9 creator of another seed (same model) or of the other model (same seed).",
+ "name": "transfer",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe run --config B9X --llm {{llm}} --seed {{seed}} --steps 10 --batch 6 --workers 8 --init-creator hpc/phi_inputs_v3/B9/{{src}} --out $PO_OUT --cache $PO_WORK/cache/llm_v3/{{llm}}/B9X_{{kind}}",
+ "matrix": {},
+ "include": [
+  {
+   "kind": "seed",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "src": "qwen3-coder_30b/seed5"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3-coder:30b",
+   "seed": 1,
+   "src": "qwen3-coder_30b/seed6"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3-coder:30b",
+   "seed": 2,
+   "src": "qwen3-coder_30b/seed7"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "src": "qwen3-coder_30b/seed8"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3-coder:30b",
+   "seed": 4,
+   "src": "qwen3-coder_30b/seed9"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "src": "qwen3.8_27b/seed5"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3.8:27b",
+   "seed": 1,
+   "src": "qwen3.8_27b/seed6"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3.8:27b",
+   "seed": 2,
+   "src": "qwen3.8_27b/seed7"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "src": "qwen3.8_27b/seed8"
+  },
+  {
+   "kind": "seed",
+   "llm": "qwen3.8:27b",
+   "seed": 4,
+   "src": "qwen3.8_27b/seed9"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "src": "qwen3.8_27b/seed0"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3-coder:30b",
+   "seed": 1,
+   "src": "qwen3.8_27b/seed1"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3-coder:30b",
+   "seed": 2,
+   "src": "qwen3.8_27b/seed2"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "src": "qwen3.8_27b/seed3"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3-coder:30b",
+   "seed": 4,
+   "src": "qwen3.8_27b/seed4"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "src": "qwen3-coder_30b/seed0"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3.8:27b",
+   "seed": 1,
+   "src": "qwen3-coder_30b/seed1"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3.8:27b",
+   "seed": 2,
+   "src": "qwen3-coder_30b/seed2"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "src": "qwen3-coder_30b/seed3"
+  },
+  {
+   "kind": "model",
+   "llm": "qwen3.8:27b",
+   "seed": 4,
+   "src": "qwen3-coder_30b/seed4"
+  }
+ ],
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "06:00:00",
+  "array_parallel": 40
+ }
+}

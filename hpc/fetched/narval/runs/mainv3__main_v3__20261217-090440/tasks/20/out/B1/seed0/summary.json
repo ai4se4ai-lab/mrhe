@@ -1,0 +1,277 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": false,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 221.1,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.4186046511627907,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "ML": 0.0,
+   "SL": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 189.22093023255815,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "confkit-cycle",
+   "confkit-list-empty",
+   "csvtools-doubled-quote",
+   "csvtools-ragged-check",
+   "csvtools-sum-missing",
+   "geometry-rotate-sign",
+   "geometry-shoelace-wrap",
+   "graphkit-component-order",
+   "graphkit-cycle",
+   "graphkit-default-weight",
+   "graphkit-negative",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-exact-stock",
+   "inventory-tax-line-ml",
+   "jobqueue-deadline-tiebreak",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "textkit-digits",
+   "textkit-tie-order",
+   "units-inverse"
+  ],
+  "harness_errors": 86
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 9,
+  "render": "Executor RepairAgent v9 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ReadContext [ContextRetrieval]\n  state ValidateContext [ContextValidation] instruction=\"Validate retrieved context for consistency and completeness\"\n  state AnalyzeSymptom [SymptomAnalysis] instruction=\"Analyze symptom patterns and detect anomalies in code behavior\"\n  state LogError [ErrorLogging] instruction=\"Log all errors and exceptions for debugging and recovery purposes\"\n  state UnitTestSymptom [UnitTest] params={'module': 'SymptomPatch'} instruction=\"Execute unit tests on symptom analysis module to validate core logic and edge cases\"\n  state ValidateSymptom [SymptomValidation] instruction=\"Validate symptom analysis results for correctness and completeness\"\n  state RecoverSymptom [SymptomRecovery] instruction=\"Recover from symptom analysis failures with fallback strategies and error recovery protocols\"\n  state WritePatch [PatchGeneration]\n  state DebugSymptom [Debugging] instruction=\"Perform detailed debugging of symptom analysis failures to identify root causes\"\n  state ValidatePatch [PatchValidation] instruction=\"Validate generated patch for correctness and safety\"\n  state VerifyRecovery [RecoveryValidation] instruction=\"Verify that recovery mechanisms have successfully resolved the underlying issues\"\n  state IntegrationTest [IntegrationTest] instruction=\"Execute integration tests across all modules to ensure seamless interaction and data flow\"\n  state TestPatch [PatchTesting] instruction=\"Execute comprehensive tests on generated patch to ensure functionality\"\n  state PostRecoveryValidation [RecoveryValidation] instruction=\"Perform comprehensive validation after recovery to ensure system stability\"\n  state MonitorPatch [PatchMonitoring] instruction=\"Monitor patch behavior in runtime environment for unexpected side effects\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> ValidateContext (default)\n  ValidateContext -> AnalyzeSymptom (default)\n  AnalyzeSymptom -> UnitTestSymptom (default)\n  UnitTestSymptom -> ValidateSymptom if unit_test_passed (priority 0)\n  UnitTestSymptom -> RecoverSymptom if unit_test_failed (priority 1)\n  ValidateSymptom -> WritePatch if not symptom_analysis_failed (priority 0)\n  AnalyzeSymptom -> LogError if symptom_analysis_failed (priority 2)\n  ValidateSymptom -> LogError if validation_failed (priority 2)\n  WritePatch -> LogError if patch_generation_failed (priority 2)\n  ValidateSymptom -> RecoverSymptom if symptom_analysis_failed (priority 1)\n  RecoverSymptom -> DebugSymptom (default)\n  DebugSymptom -> VerifyRecovery if debugging_complete (priority 0)\n  VerifyRecovery -> PostRecoveryValidation if recovery_successful (priority 0)\n  VerifyRecovery -> LogError if recovery_failed (priority 2)\n  PostRecoveryValidation -> AnalyzeSymptom if post_recovery_validation_passed (priority 0)\n  PostRecoveryValidation -> LogError if post_recovery_validation_failed (priority 2)\n  WritePatch -> ValidatePatch (default)\n  ValidatePatch -> IntegrationTest (default)\n  IntegrationTest -> MonitorPatch if integration_test_passed (priority 0)\n  IntegrationTest -> RecoverSymptom if integration_test_failed (priority 1)\n  ValidatePatch -> TestPatch (default)\n  TestPatch -> MonitorPatch (default)\n  MonitorPatch -> Deliver if patch_monitoring_passed (priority 0)\n  MonitorPatch -> RecoverSymptom if patch_monitoring_failed (priority 1)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 19,
+   "transitions": 27,
+   "guarded": 16,
+   "instruction_chars": 943
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 1,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 9,
+  "contract_reject": 0,
+  "accepted": 9,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 129493,
+ "budget": {
+  "total": Infinity,
+  "spent": 247.497,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 23833,
+    "completion_tokens": 6039,
+    "tokens": 29872,
+    "llm_calls": 120,
+    "search_calls": 0,
+    "seconds": 180.691
+   },
+   "dev": {
+    "prompt_tokens": 8751,
+    "completion_tokens": 3967,
+    "tokens": 12718,
+    "llm_calls": 35,
+    "search_calls": 0,
+    "seconds": 111.54
+   },
+   "unattributed": {
+    "prompt_tokens": 26740,
+    "completion_tokens": 21670,
+    "tokens": 48410,
+    "llm_calls": 21,
+    "search_calls": 0,
+    "seconds": 148.676
+   },
+   "dev_eval": {
+    "prompt_tokens": 36236,
+    "completion_tokens": 2257,
+    "tokens": 38493,
+    "llm_calls": 189,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "final_test": {
+    "prompt_tokens": 61216,
+    "completion_tokens": 56788,
+    "tokens": 118004,
+    "llm_calls": 258,
+    "search_calls": 0,
+    "seconds": 1406.777
+   }
+  }
+ },
+ "task_runs": 503,
+ "llm_cache_hits": 356,
+ "llm_calls": 623,
+ "fresh_llm_seconds": 1847.7,
+ "preservation_tests": 0,
+ "phi_trace": [],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.5714,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

@@ -329,10 +329,95 @@ def wide_executor() -> Executor:
     ])
 
 
+def analysis_executor() -> Executor:
+    """Analyses the issue before localising, with a moderately wide search."""
+    return linear("AnalysisRepair", "analysis", [
+        ("Read", "Intake", {}),
+        ("Search", "CodeSearch", {"top_k": 8}),
+        ("Analyse", "IssueAnalysis", {}),
+        ("Localise", "FileLocalization", {}),
+        ("Context", "ContextRetrieval", {}),
+        ("Patch", "PatchGeneration", {}),
+        ("Submit", "Deliver", {}),
+    ])
+
+
+def repro_executor() -> Executor:
+    """Writes a reproduction check first and validates the patch against it (no retry)."""
+    return linear("ReproRepair", "repro", [
+        ("Read", "Intake", {}),
+        ("Reproduce", "ReproductionTest", {}),
+        ("Search", "CodeSearch", {"top_k": 6}),
+        ("Localise", "FileLocalization", {}),
+        ("Context", "ContextRetrieval", {}),
+        ("Patch", "PatchGeneration", {}),
+        ("Validate", "PatchValidation", {"level": "tests"}),
+        ("Submit", "Deliver", {}),
+    ])
+
+
+def narrow_executor() -> Executor:
+    """Probe executor: few search hits, small context, few edits."""
+    return linear("NarrowRepair", "narrow", [
+        ("Issue", "Intake", {}),
+        ("Search", "CodeSearch", {"top_k": 3}),
+        ("Pick", "FileLocalization", {"n_files": 1}),
+        ("Read", "ContextRetrieval", {"max_chars": 5000}),
+        ("Write", "PatchGeneration", {"max_edits": 2}),
+        ("Deliver", "Deliver", {}),
+    ])
+
+
+def loop_executor() -> Executor:
+    """Probe executor: the pipeline with an apply-level retry loop around patch generation."""
+    e = linear("LoopRepair", "loop", [
+        ("Issue", "Intake", {}),
+        ("Search", "CodeSearch", {"top_k": 10}),
+        ("Pick", "FileLocalization", {"n_files": 2}),
+        ("Read", "ContextRetrieval", {}),
+        ("Write", "PatchGeneration", {}),
+        ("Check", "PatchValidation", {"level": "apply"}),
+        ("Deliver", "Deliver", {}),
+    ])
+    e.counters["repair"] = 2
+    e.transitions.append(Transition("Check", "Write", "patch_invalid and retries_left", priority=0,
+                                    is_default=False, consumes="repair"))
+    return e
+
+
+def engineered_executor() -> Executor:
+    """Hand-engineered baseline that uses every capability of the library: reproduction test, issue
+    analysis, wide search, multi-file and element localisation, test-level validation with a repair loop."""
+    e = linear("EngineeredRepair", "engineered", [
+        ("Issue", "Intake", {}),
+        ("Reproduce", "ReproductionTest", {}),
+        ("Search", "CodeSearch", {"top_k": 8}),
+        ("Analyse", "IssueAnalysis", {}),
+        ("PickFiles", "FileLocalization", {"n_files": 3}),
+        ("PickElements", "ElementLocalization", {"max_elements": 3}),
+        ("Read", "ContextRetrieval", {}),
+        ("Write", "PatchGeneration", {"max_edits": 6}),
+        ("Check", "PatchValidation", {"level": "tests"}),
+        ("Deliver", "Deliver", {}),
+    ])
+    e.counters["repair"] = 2
+    e.transitions.append(Transition("Check", "Write", "patch_invalid and retries_left", priority=0,
+                                    is_default=False, consumes="repair"))
+    return e
+
+
 PORTFOLIO = {
     "pipeline": running_example_e0,
+    "engineered": engineered_executor,
     "direct": direct_executor,
     "element": element_executor,
     "checked": validate_executor,
     "wide": wide_executor,
+    "analysis": analysis_executor,
+    "repro": repro_executor,
+    "narrow": narrow_executor,
+    "loop": loop_executor,
 }
+# executors used by the Phi-gate probe during evolution; never used to measure Phi
+PROBE_EXECUTORS = ("narrow", "loop")
+PHI_EXECUTORS = ("direct", "element", "checked", "wide", "analysis", "repro")

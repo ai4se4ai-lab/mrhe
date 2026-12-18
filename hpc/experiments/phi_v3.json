@@ -1,0 +1,127 @@
+{
+ "_doc": "RQ2 (B1, B2): Phi of the first and last creator of B9 (Phi-gated) and A_no_phigate runs; 6 held-out executors, 6 steps, 59 held-out tasks.",
+ "name": "phi_v3",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; mkdir -p $PO_OUT/run && cp -r hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators $PO_OUT/run/ && bash hpc/bin/with_ollama.sh python -m mdrhe phi --run-dir $PO_OUT/run --versions {{version}} --steps 6 --batch 6 --workers 8 --llm {{llm}} --seed {{seed}} --cache $PO_WORK/cache/llm_v3/{{llm}}/phi --out $PO_OUT/phi_{{src}}_{{version}}.json",
+ "matrix": {
+  "src": [
+   "B9"
+  ],
+  "version": [
+   "first",
+   "last"
+  ],
+  "llm": [
+   "qwen3-coder:30b",
+   "qwen3.8:27b"
+  ],
+  "seed": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "include": [
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 0
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 1
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 2
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 3
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 4
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 0
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 1
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 2
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 3
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 4
+  }
+ ],
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "08:00:00",
+  "array_parallel": 40
+ },
+ "smoke": {
+  "matrix": {
+   "src": [
+    "B9"
+   ],
+   "version": [
+    "last"
+   ],
+   "llm": [
+    "qwen3-coder:30b"
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "resources": {
+   "time": "01:00:00"
+  }
+ }
+}

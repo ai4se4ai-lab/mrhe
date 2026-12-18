@@ -58,10 +58,17 @@ def run_tests(files: dict[str, str], tests: list[tuple[str, str]], timeout: floa
     """Materialise ``files`` in a temp dir and run ``tests`` [(name, code)] in a fresh interpreter."""
     top = sorted({f.split("/")[0] for f in files if f.endswith(".py") and "/" in f})
     with tempfile.TemporaryDirectory(prefix="rb_") as d:
-        for f, src in files.items():
-            p = Path(d, f)
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(src)
+        # A malformed patch can name a path that escapes the sandbox, collides with a
+        # package directory or is otherwise unwritable: score it as failing, never crash.
+        try:
+            for f, src in files.items():
+                p = Path(d, f).resolve()
+                if Path(d).resolve() not in p.parents:
+                    raise OSError(f"path outside sandbox: {f!r}")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(src)
+        except OSError as e:
+            return {n: f"error: invalid patch layout: {str(e)[:200]}" for n, _ in tests}
         Path(d, "_tests.json").write_text(json.dumps(tests))
         Path(d, "_runner.py").write_text(f"TOP = {top!r}\n" + RUNNER)
         try:

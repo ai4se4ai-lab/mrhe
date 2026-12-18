@@ -1,0 +1,279 @@
+{
+ "config": {
+  "name": "B1",
+  "steps": 10,
+  "batch": 6,
+  "window": 2,
+  "min_failures": 3,
+  "candidates": 3,
+  "schedule": "full",
+  "plateau_k": 2,
+  "partial_until": 4,
+  "representation": "freeform",
+  "static_checks": false,
+  "contract": "none",
+  "hots": [
+   "Reify",
+   "ComposeRules",
+   "GeneralizePattern",
+   "RefineGuard",
+   "IntroduceValidation",
+   "ResolveConflict",
+   "DeprecateRule",
+   "TuneSelectionPolicy",
+   "MineDiagnostic",
+   "SynthesizeRule",
+   "SpecializeForTask"
+  ],
+  "preservation": true,
+  "rollback": false,
+  "rollback_roots": "oldest",
+  "rollback_width": 4,
+  "tabu_tenure": 3,
+  "lookahead": true,
+  "screening": true,
+  "oracle_diagnosis": false,
+  "explore": true,
+  "repair": true,
+  "rejection_memory": true,
+  "phi_gate": false,
+  "probe_executors": [
+   "narrow",
+   "loop"
+  ],
+  "probe_tasks": 10,
+  "budget": Infinity,
+  "workers": 8,
+  "contract_params": {
+   "delta": 0.02,
+   "epsilon": 0.1,
+   "rho": 0.15,
+   "lam": 1.0,
+   "max_mean_calls": 24.0,
+   "max_mean_tokens": 60000.0,
+   "min_group": 3,
+   "require_target_win": true,
+   "alpha": null
+  },
+  "thresholds": {
+   "q_star": 0.97,
+   "kappa_star": 0.5,
+   "nu_star": 0.5,
+   "u_star": 2,
+   "z_star": 3,
+   "reserve": 0.05,
+   "min_runs": 1
+  }
+ },
+ "status": "completed",
+ "seconds": 158.9,
+ "steps_done": 10,
+ "test": {
+  "q": 0.0,
+  "q_initial": 0.4418604651162791,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0,
+   "intervals": 0.0,
+   "graphkit": 0.0,
+   "matrixlite": 0.0
+  },
+  "by_category": {
+   "SL": 0.0,
+   "ML": 0.0
+  },
+  "partial": 0.0,
+  "mean_tokens": 189.2325581395349,
+  "mean_calls": 1.0,
+  "resolved": [],
+  "resolved_initial": [
+   "csvtools-header-strip",
+   "csvtools-median-even",
+   "csvtools-ragged-check",
+   "datelib-sort",
+   "geometry-perimeter-close",
+   "graphkit-component-order",
+   "graphkit-cycle",
+   "graphkit-default-weight",
+   "graphkit-negative",
+   "graphkit-reverse-weight",
+   "graphkit-self-cost",
+   "graphkit-self-path",
+   "graphkit-undirected",
+   "intervals-length",
+   "intervals-negative-count",
+   "intervals-single-booking",
+   "intervals-touching",
+   "intervals-unsorted",
+   "intervals-window-clip",
+   "intervals-window-start",
+   "intervals-zero-gap",
+   "inventory-coupon-floor",
+   "jobqueue-deadline-tiebreak",
+   "jobqueue-fifo",
+   "ledger-currency-check",
+   "ledger-negative-format",
+   "ledger-top-order",
+   "matrixlite-inverse-singular",
+   "matrixlite-matmul-shape",
+   "matrixlite-means-divisor",
+   "matrixlite-ragged",
+   "matrixlite-rhs-update",
+   "matrixlite-solve-shape",
+   "matrixlite-swap-parity",
+   "matrixlite-trace-range",
+   "matrixlite-transpose-index",
+   "textkit-apostrophe",
+   "units-dimension"
+  ],
+  "harness_errors": 86
+ },
+ "dev": {
+  "q": 0.0,
+  "by_repo": {
+   "datelib": 0.0,
+   "ledger": 0.0,
+   "inventory": 0.0,
+   "textkit": 0.0,
+   "geometry": 0.0,
+   "units": 0.0,
+   "confkit": 0.0,
+   "jobqueue": 0.0,
+   "csvtools": 0.0
+  }
+ },
+ "executor": {
+  "version": 10,
+  "render": "Executor RepairAgent v10 (pipeline); initial=Intake\n  state Intake [Intake]\n  state Search [CodeSearch]\n  state PickFile [FileLocalization]\n  state ReadContext [ContextRetrieval]\n  state AnalyzeSymptom [SymptomAnalysis] instruction=\"Analyze the root cause and symptom of the bug to ensure accurate diagnosis before patch generation. Include comprehensiv\"\n  state WritePatch [PatchGeneration]\n  state ValidatePatch [PatchValidation] instruction=\"Validate the generated patch to ensure it is not empty, malformed, and addresses the root cause correctly. Implement com\"\n  state RecoverFromHarnessError [HarnessRecovery] instruction=\"Execute recovery procedures when harness failures are detected during patch validation or testing. This includes retry m\"\n  state TestPatch [PatchTesting] instruction=\"Execute tests on the generated patch to verify correctness and prevent regressions. Include robust error recovery mechan\"\n  state VerifyFix [FixVerification] instruction=\"Verify that the fix resolves the original issue without introducing new problems or regressions. Implement enhanced vali\"\n  state PostProcess [PostProcessing] instruction=\"Perform final checks on the patch including syntax validation, semantic correctness, and compatibility verification. Ens\"\n  state Deliver [Deliver]\n  Intake -> Search (default)\n  Search -> PickFile (default)\n  PickFile -> ReadContext (default)\n  ReadContext -> AnalyzeSymptom (default)\n  AnalyzeSymptom -> WritePatch (default)\n  WritePatch -> ValidatePatch (default)\n  ValidatePatch -> TestPatch (default)\n  TestPatch -> VerifyFix (default)\n  VerifyFix -> PostProcess (default)\n  PostProcess -> Deliver (default)\n  ValidatePatch -> RecoverFromHarnessError if has_harness_error() (priority 1)\n  TestPatch -> RecoverFromHarnessError if has_harness_error() (priority 1)\n  RecoverFromHarnessError -> ValidatePatch (default)\n  policy: delivery requires a fresh PASS validation",
+  "complexity": {
+   "states": 12,
+   "transitions": 13,
+   "guarded": 2,
+   "instruction_chars": 1370
+  },
+  "conforms": false
+ },
+ "creator": {
+  "version": 10,
+  "frozen": false,
+  "rules": [],
+  "diagnostics": [
+   "D_harness",
+   "D_empty",
+   "D_malformed",
+   "D_syntax",
+   "D_symptom",
+   "D_partial",
+   "D_incorrect",
+   "D_regression",
+   "D_truncated"
+  ],
+  "policy": {
+   "max_candidates": 3,
+   "explore_share": 0.34,
+   "strategy": "gain_per_cost",
+   "proposals_per_call": 3
+  }
+ },
+ "counters": {
+  "proposed": 10,
+  "not_applicable": 0,
+  "structural_reject": 0,
+  "screened_out": 0,
+  "dev_evaluated": 10,
+  "contract_reject": 0,
+  "accepted": 10,
+  "lookahead_accepted": 0,
+  "hot_candidates": 0,
+  "hot_accepted": 0,
+  "hot_rejected_conformance": 0,
+  "hot_rejected_preservation": 0,
+  "rollbacks": 0,
+  "rollback_attempts": 0
+ },
+ "evolution_tokens": 115701,
+ "budget": {
+  "total": Infinity,
+  "spent": 234.147,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 23905,
+    "completion_tokens": 6038,
+    "tokens": 29943,
+    "llm_calls": 120,
+    "search_calls": 0,
+    "seconds": 189.155
+   },
+   "dev": {
+    "prompt_tokens": 8260,
+    "completion_tokens": 3222,
+    "tokens": 11482,
+    "llm_calls": 35,
+    "search_calls": 0,
+    "seconds": 110.335
+   },
+   "unattributed": {
+    "prompt_tokens": 16638,
+    "completion_tokens": 13841,
+    "tokens": 30479,
+    "llm_calls": 20,
+    "search_calls": 0,
+    "seconds": 91.603
+   },
+   "dev_eval": {
+    "prompt_tokens": 41282,
+    "completion_tokens": 2515,
+    "tokens": 43797,
+    "llm_calls": 217,
+    "search_calls": 0,
+    "seconds": 0.0
+   },
+   "final_test": {
+    "prompt_tokens": 61967,
+    "completion_tokens": 56479,
+    "tokens": 118446,
+    "llm_calls": 258,
+    "search_calls": 0,
+    "seconds": 1362.133
+   }
+  }
+ },
+ "task_runs": 531,
+ "llm_cache_hits": 386,
+ "llm_calls": 650,
+ "fresh_llm_seconds": 1753.2,
+ "preservation_tests": 0,
+ "phi_trace": [],
+ "rollbacks": [],
+ "actions": [
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve",
+  "CoEvolve"
+ ],
+ "q_dev_trajectory": [
+  0.4286,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}
