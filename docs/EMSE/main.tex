@@ -48,23 +48,70 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}
 
-\title{Does a Better Repair Harness Imply a Better Improver?
-\subtitle{An Empirical Study of Model-Driven Recursive Harness Engineering}}
-\titlerunning{Does a Better Repair Harness Imply a Better Improver?}
-\author{\TBD{Author names}}
-\authorrunning{\TBD{Authors}}
-\institute{\TBD{Affiliations and e-mail addresses}}
+\title{An Empirical Study of Model-Driven Recursive Harness Engineering}
+\titlerunning{Model-Driven Recursive Harness Engineering}
+
+\author{Majid Babaei}
+\authorrunning{M. Babaei}
+\institute{M. Babaei (corresponding author) \at
+              School of Computing, University of the Fraser Valley, Abbotsford, British Columbia, Canada\\
+              ORCID: 0000-0002-1394-4030\\
+              \email{majid.babaei@ufv.ca}
+}
+
 \date{Received: date / Accepted: date}
 \maketitle
 
+
 \begin{abstract}
-\textbf{Context.} The success of a software repair agent built on a large language model (LLM) depends on its \emph{harness}, the control logic that decides which files the agent inspects, what context the model sees, and when a patch is checked. Recent work improves harnesses automatically and even lets the improver change itself. A rising repair rate, however, does not show that the improver has learned anything it can reuse.
-\textbf{Objective.} We separate two questions. Does evolving a repair harness make it resolve more tasks? And does the procedure that evolves harnesses become better at improving harnesses it has not seen before?
-\textbf{Method.} We implement Model-Driven Recursive Harness Engineering (MD-RHE). The harness, which we call the \emph{executor}, is a workflow model of typed operations, and the improver, the \emph{creator}, is a second model that stores reusable transformation rules. Every executor change is a checked rule application, and every accepted change can become a rule that later creator versions must still reproduce. We evaluate MD-RHE on RepairBench-Py, 150 injected faults in twelve small Python libraries that we wrote for this study, with four open LLMs and five or ten seeds. We compare the complete method with a static executor, a fixed creator, free-form self-improvement, and controlled variants, and we measure creator quality as the mean gain that a frozen creator achieves on six unfamiliar executors.
-\textbf{Results.} The complete method raised mean test resolution over the static executor by 25.0, 33.0, and 31.2 percentage points with three models (95\% intervals excluding zero) and by 4.0 points with the smallest model (interval spanning zero). Most of this gain was already present with a fixed creator, and the remaining differences of $-1.6$ to $+4.8$ points were uncertain. With one model, the final creators improved unfamiliar executors by 23.1 points on average against 14.5 points for the initial creators (unadjusted $p=.039$, Holm-adjusted $p=.079$). With the other model, creator quality did not change. Learned creators did not detectably help fresh evolution runs.
-\textbf{Conclusion.} A better harness did not reliably imply a better improver. Studies of recursive harness improvement should evaluate the harness an optimiser produces separately from the knowledge the optimiser can reuse.
-\keywords{LLM agents \and Harness engineering \and Automated program repair \and Self-improving systems \and Model-driven engineering \and Empirical study}
+Large language model (LLM) agents rely on harnesses that control how 
+they locate defects, generate patches, and validate solutions.
+Recursive harness engineering aims to improve repair performance 
+by allowing automated optimisers to evolve both these harnesses 
+and themselves.
+However, improvements in repair performance do not establish whether 
+the optimiser acquires reusable knowledge that can benefit unfamiliar 
+workflows.
+To investigate this problem, we introduce Model-Driven Recursive 
+Harness Engineering (MD-RHE), which represents the repair workflow 
+(executor) and its optimiser (creator) as explicit models.
+MD-RHE evolves executors through typed model transformations and 
+behavioural checks.
+It evolves creators by learning reusable transformation rules while 
+preserving the ability to reproduce recorded improvements.
+The empirical study comprises 435 experimental jobs with four open 
+LLMs and 150 injected faults across twelve small Python libraries.
+We compare MD-RHE with static workflows, fixed creators, free-form 
+self-improvement, and controlled variants.
+We independently evaluate creator quality by measuring its ability 
+to improve six unfamiliar executors.
+MD-RHE improves test resolution over the static workflow by 25.0, 
+33.0, and 31.2 percentage points with three models; the 4.0-point 
+gain with the smallest model remains uncertain.
+However, evolving the workflow with a fixed creator accounts for 
+most of these gains.
+Creator quality improves by 8.5 percentage points with one of the 
+two models evaluated, but the result is inconclusive after adjustment 
+for multiple comparisons.
+Learned creators provide no detectable improvement in fresh evolution 
+runs.
+Adaptive stopping reduces evolution token consumption by 13\% to 
+19\% without a detectable loss in repair performance.
+These findings support structured harness evolution on the studied 
+benchmark but do not establish cumulative recursive improvement.
+Evaluations of self-improving agents should therefore distinguish 
+improvements in the resulting workflows from improvements in the 
+optimisers themselves.
+
+\keywords{LLM agents \and Harness engineering \and Automated program 
+repair \and Self-improving systems \and Model-driven engineering 
+\and Empirical study}
 \end{abstract}
+
+%\begin{abstract}
+%The success of a software repair agent built on a large language model (LLM) depends on its \emph{harness}, the control logic that decides which files the agent inspects, what context the model sees, and when a patch is checked. Recent work improves harnesses automatically and even lets the improver change itself. A rising repair rate, however, does not show that the improver has learned anything it can reuse. We implement Model-Driven Recursive Harness Engineering (MD-RHE). The harness, which we call the \emph{executor}, is a workflow model of typed operations, and the improver, the \emph{creator}, is a second model that stores reusable transformation rules. Every executor change is a checked rule application, and every accepted change can become a rule that later creator versions must still reproduce. We evaluate MD-RHE on RepairBench-Py, 150 injected faults in twelve small Python libraries that we wrote for this study, with four open LLMs and five or ten seeds. We compare the complete method with a static executor, a fixed creator, free-form self-improvement, and controlled variants, and we measure creator quality as the mean gain that a frozen creator achieves on six unfamiliar executors. The complete method raised mean test resolution over the static executor by 25.0, 33.0, and 31.2 percentage points with three models (95\% intervals excluding zero) and by 4.0 points with the smallest model (interval spanning zero). Most of this gain was already present with a fixed creator, and the remaining differences of $-1.6$ to $+4.8$ points were uncertain. With one model, the final creators improved unfamiliar executors by 23.1 points on average against 14.5 points for the initial creators (unadjusted $p=.039$, Holm-adjusted $p=.079$). With the other model, creator quality did not change. Learned creators did not detectably help fresh evolution runs. A better harness did not reliably imply a better improver. Studies of recursive harness improvement should evaluate the harness an optimiser produces separately from the knowledge the optimiser can reuse.
+%\keywords{LLM agents \and Harness engineering \and Automated program repair \and Self-improving systems \and Model-driven engineering \and Empirical study}
+%\end{abstract}
 
 %=====================================================================
 \section{Introduction}
