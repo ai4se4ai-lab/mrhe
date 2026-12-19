@@ -1,0 +1,77 @@
+{
+ "policy": "P5",
+ "seed": 0,
+ "model": "qwen3-coder:30b",
+ "stream": "mixed",
+ "rounds": 2,
+ "active": "V0",
+ "versions": 3,
+ "ops": {
+  "retain": 2
+ },
+ "mean_gain": 0.0,
+ "tokens": 759242,
+ "seconds": 1817.2,
+ "budget": {
+  "total": Infinity,
+  "spent": 1732.614,
+  "by_purpose": {
+   "evidence": {
+    "prompt_tokens": 113569,
+    "completion_tokens": 59514,
+    "tokens": 173083,
+    "llm_calls": 241,
+    "search_calls": 0,
+    "seconds": 1057.072
+   },
+   "dev": {
+    "prompt_tokens": 329283,
+    "completion_tokens": 170919,
+    "tokens": 500202,
+    "llm_calls": 690,
+    "search_calls": 0,
+    "seconds": 2592.821
+   },
+   "unattributed": {
+    "prompt_tokens": 18166,
+    "completion_tokens": 5985,
+    "tokens": 24151,
+    "llm_calls": 18,
+    "search_calls": 0,
+    "seconds": 34.353
+   },
+   "screening": {
+    "prompt_tokens": 54645,
+    "completion_tokens": 39964,
+    "tokens": 94609,
+    "llm_calls": 133,
+    "search_calls": 0,
+    "seconds": 198.796
+   },
+   "final_test": {
+    "prompt_tokens": 366380,
+    "completion_tokens": 193045,
+    "tokens": 559425,
+    "llm_calls": 713,
+    "search_calls": 0,
+    "seconds": 3412.028
+   },
+   "final_dev": {
+    "prompt_tokens": 107173,
+    "completion_tokens": 75932,
+    "tokens": 183105,
+    "llm_calls": 234,
+    "search_calls": 0,
+    "seconds": 1191.016
+   },
+   "dev_eval": {
+    "prompt_tokens": 128796,
+    "completion_tokens": 69243,
+    "tokens": 198039,
+    "llm_calls": 328,
+    "search_calls": 0,
+    "seconds": 1158.192
+   }
+  }
+ }
+}

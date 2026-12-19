@@ -3,6 +3,9 @@
   python -m mdrhe tasks                                  # build and list RepairBench-Py tasks
   python -m mdrhe run --config B9 --llm sim --steps 6    # one evolution run
   python -m mdrhe compare --configs B0,B3,B9 --llm sim   # several configurations, same splits
+  python -m mdrhe lifelong --policy P5 --rounds 15       # lifelong creator evolution (ACE)
+  python -m mdrhe phi-snap --snapshot V3.json            # Phi of creator snapshots on a portfolio
+  python -m mdrhe portfolio                              # list the generated executor portfolio
 """
 from __future__ import annotations
 
@@ -97,6 +100,73 @@ def run_phi(args) -> int:
     return 0
 
 
+def run_lifelong(args) -> int:
+    from .evolution.creator_controller import ControllerParams
+    from .evolution.lifelong import LifelongRun
+    dom = RepairBench()
+    llm = _llm(args, Budget(total=args.budget))
+    out = Path(args.out) / args.stream / args.policy / f"seed{args.seed}"
+    params = ControllerParams(delta_c=args.delta_c)
+    run = LifelongRun(args.policy, dom, llm, args.seed, out, args.stream, args.rounds, args.round_steps,
+                      args.dec_steps, args.batch, args.workers,
+                      tuple(int(x) for x in args.checkpoints.split(",") if x), args.dec_cache, params, log=_log)
+    t0 = time.time()
+    a = run.run()
+    ops = [d["op"] for d in a.decisions]
+    summary = {"policy": args.policy, "seed": args.seed, "model": args.llm, "stream": args.stream,
+               "rounds": len(a.decisions), "active": a.active, "versions": len(a.versions),
+               "ops": {o: ops.count(o) for o in sorted(set(ops))},
+               "mean_gain": sum(d["gain"] for d in a.decisions) / max(1, len(a.decisions)),
+               "tokens": sum(d["tokens"] for d in a.decisions), "seconds": round(time.time() - t0, 1),
+               "budget": llm.budget.report()}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    _log(json.dumps({k: v for k, v in summary.items() if k != "budget"}))
+    return 0
+
+
+def _portfolio_names(spec: str) -> list[str]:
+    from .executor.generator import portfolio
+    if spec in ("eval", "dec", "evo"):
+        return portfolio(spec)
+    if spec == "original":
+        return list(PHI_EXECUTORS)
+    return spec.split(",")
+
+
+def run_phi_snap(args) -> int:
+    """Phi of one or more creator snapshots; results are keyed by the creator's content key."""
+    from .evolution.phi import load_snapshot, measure
+    from .splits import make_crossfit_splits
+    dom = RepairBench(extended=args.extended)
+    llm = _llm(args, Budget(total=args.budget))
+    fams = args.families.split(",")
+    folds = list(range(args.folds)) if args.fold is None else [args.fold]
+    if args.split == "dec":
+        # the decision measure Phi-dec: evolution libraries, adapt on evo/dev, score on within-library test
+        from .evolution.lifelong import EVO_LIBRARIES
+        from .splits import make_round_splits
+        fams, folds = EVO_LIBRARIES, [0]
+        split_list = [make_round_splits(dom.tasks(), fams, args.seed, 0, with_test=True)]
+    else:
+        split_list = [make_crossfit_splits(dom.tasks(), fams, args.seed, f, args.folds) for f in folds]
+    budgets = tuple(int(x) for x in args.budgets.split(",")) if args.budgets else (args.steps,)
+    out = Path(args.out)
+    res = json.loads(out.read_text()) if out.exists() else {}
+    for snap in args.snapshot:
+        c, kn = load_snapshot(snap)
+        t0 = time.time()
+        r = measure(c, kn, dom, llm, split_list, _portfolio_names(args.portfolio), args.steps, budgets,
+                    args.batch, args.workers, keep_diagnostics=not args.legacy_diagnostics, log=_log)
+        r.update({"snapshot": str(snap), "portfolio": args.portfolio, "families": fams, "folds": folds,
+                  "split": args.split, "legacy_diagnostics": args.legacy_diagnostics,
+                  "n_folds": args.folds, "seed": args.seed, "model": args.llm, "seconds": round(time.time() - t0, 1)})
+        res[f"{r['key']}|{args.split}|{args.portfolio}|{','.join(fams)}|{args.folds}|{folds}|{args.llm}"] = r
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(res, indent=1))
+        _log(f"{snap}: phi=" + " ".join(f"k{k}={v:+.3f}" for k, v in r["phi"].items()))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="mdrhe")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -136,6 +206,41 @@ def main(argv=None):
     ph.add_argument("--num-ctx", type=int, default=16384)
     ph.add_argument("--cache", default=None)
     ph.add_argument("--budget", type=float, default=float("inf"))
+    ll = sub.add_parser("lifelong", help="lifelong creator evolution over a stream of executors (ACE)")
+    ll.add_argument("--policy", default="P5", choices=["P0", "P1", "P2", "P3", "P4", "P5"])
+    ll.add_argument("--stream", default="mixed", choices=["mixed", "shift", "recurring"])
+    ll.add_argument("--rounds", type=int, default=15)
+    ll.add_argument("--round-steps", type=int, default=4)
+    ll.add_argument("--dec-steps", type=int, default=3)
+    ll.add_argument("--checkpoints", default="0,5,10,15")
+    ll.add_argument("--delta-c", type=float, default=0.03)
+    ll.add_argument("--dec-cache", default=None, help="directory of Phi-dec results shared by the policies")
+    ps = sub.add_parser("phi-snap", help="Phi of creator snapshots (version JSON files) on a portfolio")
+    ps.add_argument("--snapshot", nargs="+", required=True)
+    ps.add_argument("--portfolio", default="eval", help="eval | dec | evo | original | comma-separated names")
+    ps.add_argument("--families", default=HELDOUT)
+    ps.add_argument("--split", default="crossfit", choices=["crossfit", "dec"],
+                    help="crossfit: Phi-eval on --families; dec: Phi-dec on the evolution libraries")
+    ps.add_argument("--folds", type=int, default=2)
+    ps.add_argument("--fold", type=int, default=None, help="evaluate a single fold (for parallel jobs)")
+    ps.add_argument("--steps", type=int, default=4)
+    ps.add_argument("--budgets", default="2,4")
+    ps.add_argument("--extended", action="store_true", help="include the RepairBench-Py extension libraries")
+    ps.add_argument("--legacy-diagnostics", action="store_true",
+                    help="replace the creator's diagnostics as the original Phi measurement did")
+    ps.add_argument("--out", required=True)
+    for p in (ll, ps):
+        p.add_argument("--llm", default="sim")
+        p.add_argument("--sim-skill", type=float, default=0.0)
+        p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--batch", type=int, default=6)
+        p.add_argument("--workers", type=int, default=8)
+        p.add_argument("--num-ctx", type=int, default=16384)
+        p.add_argument("--cache", default=None)
+        p.add_argument("--budget", type=float, default=float("inf"))
+    ll.add_argument("--out", default="runs/ace")
+    pf = sub.add_parser("portfolio", help="list the generated executor portfolio")
+    pf.add_argument("--render", action="store_true")
     t = sub.add_parser("tasks")
     t.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
@@ -146,6 +251,19 @@ def main(argv=None):
         return 0
     if args.cmd == "phi":
         return run_phi(args)
+    if args.cmd == "lifelong":
+        return run_lifelong(args)
+    if args.cmd == "phi-snap":
+        return run_phi_snap(args)
+    if args.cmd == "portfolio":
+        from .executor.generator import SPECS, generated
+        for n, sp in SPECS.items():
+            print(f"{n:4s} {sp.role:5s} {'+'.join(sp.weaknesses):6s} top_k={sp.top_k} n_files={sp.n_files} "
+                  f"analysis={sp.analysis} repro={sp.repro} validation={sp.validation} retries={sp.retries} "
+                  f"max_chars={sp.max_chars}")
+            if args.render:
+                print(generated(n).render())
+        return 0
     out = Path(args.out)
     names = [args.config] if args.cmd == "run" else args.configs.split(",")
     res = {}

@@ -94,13 +94,14 @@ def _compile_errors(files: dict[str, str], changed: list[str]) -> list[str]:
     return errs
 
 
-def load_families() -> dict[str, object]:
-    from . import families
+def load_families(extended: bool = False) -> dict[str, object]:
+    from . import families, families_x
     out = {}
-    for m in pkgutil.iter_modules(families.__path__):
-        mod = importlib.import_module(f"{families.__name__}.{m.name}")
-        if hasattr(mod, "FILES"):
-            out[mod.NAME] = mod
+    for pkg in (families, families_x) if extended else (families,):
+        for m in pkgutil.iter_modules(pkg.__path__):
+            mod = importlib.import_module(f"{pkg.__name__}.{m.name}")
+            if hasattr(mod, "FILES"):
+                out[mod.NAME] = mod
     return dict(sorted(out.items()))
 
 
@@ -122,8 +123,8 @@ def _mutate(files: dict[str, str], edits: list[tuple[str, str, str]]) -> dict[st
     return out
 
 
-def build_tasks(verbose: bool = False) -> list[Task]:
-    fams = load_families()
+def build_tasks(verbose: bool = False, extended: bool = False) -> list[Task]:
+    fams = load_families(extended)
     sig = hashlib.sha256()
     for name, mod in fams.items():
         sig.update(Path(mod.__file__).read_bytes())
@@ -171,8 +172,8 @@ def build_tasks(verbose: bool = False) -> list[Task]:
 class RepairBench(Domain):
     name = "repairbench"
 
-    def __init__(self):
-        self._tasks = build_tasks()
+    def __init__(self, extended: bool = False):
+        self._tasks = build_tasks(extended=extended)
         self._ws: dict[str, Workspace] = {}
         self._cache: dict[tuple[str, str], Outcome] = {}
         self._lock = threading.Lock()

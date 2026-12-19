@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# run x0pilot__ace_x0_pilot_rorqual__20261219-123202 task 3: {"policy": "P2", "stream": "mixed", "llm": "qwen3.8:27b", "seed": 2}
+set -euo pipefail
+export PYTHONHASHSEED=0
+
+export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P2 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3.8:27b --seed 2 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3.8:27b

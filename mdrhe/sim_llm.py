@@ -46,7 +46,7 @@ class SimLLM(LLM):
     def _task(self, user: str):
         if self._tasks is None:
             from .domains.repairbench import build_tasks
-            self._index(build_tasks())
+            self._index(build_tasks(extended=True))
         m = re.search(r"Issue report:\n(.*?)\n\n", user, re.S)
         if not m:
             return None

@@ -1,0 +1,235 @@
+{
+ "policy": "P5",
+ "seed": 0,
+ "model": "qwen3-coder:30b",
+ "stream_kind": "mixed",
+ "rounds": 2,
+ "versions": {
+  "V0": {
+   "id": "V0",
+   "parent": null,
+   "created_round": -1,
+   "origin": "initial",
+   "key": "be0cdb8b1df30674",
+   "eligible": true,
+   "online": [
+    [
+     0,
+     "B3",
+     0.1071428571428571
+    ],
+    [
+     1,
+     "D3",
+     0.0
+    ]
+   ],
+   "contexts": [
+    [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.6,
+      1.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.08333333333333333,
+      0.08333333333333333,
+      0.0,
+      0.0
+     ],
+     0.1071428571428571
+    ],
+    [
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.125,
+      0.625,
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ],
+     0.0
+    ]
+   ],
+   "dec": {
+    "A5": {
+     "gain": 0.18518518518518512,
+     "q0": 0.6296296296296297,
+     "q": 0.8148148148148148,
+     "test_tokens": 5024.148148148148,
+     "tokens": 207135
+    },
+    "B5": {
+     "gain": 0.0,
+     "q0": 0.8148148148148148,
+     "q": 0.8148148148148148,
+     "test_tokens": 1951.4444444444443,
+     "tokens": 262946
+    },
+    "C5": {
+     "gain": 0.0,
+     "q0": 0.8518518518518519,
+     "q": 0.8518518518518519,
+     "test_tokens": 4028.259259259259,
+     "tokens": 360808
+    },
+    "D5": {
+     "gain": 0.07407407407407407,
+     "q0": 0.8148148148148148,
+     "q": 0.8888888888888888,
+     "test_tokens": 3026.5925925925926,
+     "tokens": 551093
+    },
+    "E5": {
+     "gain": 0.0,
+     "q0": 0.5185185185185185,
+     "q": 0.5185185185185185,
+     "test_tokens": 1026.5185185185185,
+     "tokens": 589476
+    }
+   },
+   "rules": 0
+  },
+  "V1": {
+   "id": "V1",
+   "parent": "V0",
+   "created_round": 0,
+   "origin": "child",
+   "key": "c54e1c6a57cd483f",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.0,
+     "q0": 0.8148148148148148,
+     "q": 0.8148148148148148,
+     "test_tokens": 1951.4444444444443,
+     "tokens": 890172
+    }
+   },
+   "rules": 3
+  },
+  "V2": {
+   "id": "V2",
+   "parent": "V0",
+   "created_round": 1,
+   "origin": "child",
+   "key": "571258c3549a331f",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "D5": {
+     "gain": 0.07407407407407407,
+     "q0": 0.8148148148148148,
+     "q": 0.8888888888888888,
+     "test_tokens": 3026.5925925925926,
+     "tokens": 1214251
+    }
+   },
+   "rules": 0
+  }
+ },
+ "active": "V0",
+ "round_done": 1,
+ "decisions": [
+  {
+   "round": 0,
+   "executor": "B3",
+   "family": "B",
+   "active_before": "V0",
+   "gain": 0.1071,
+   "q0": 0.7143,
+   "q": 0.8214,
+   "accepted": 2,
+   "hot_accepted": 2,
+   "child": "V1",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.002,
+     "B5": 0.961,
+     "C5": 0.0,
+     "D5": 0.035,
+     "E5": 0.002
+    },
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V0",
+   "tokens": 372976,
+   "round_tokens": 244885,
+   "retention": 0.0,
+   "cases": 2
+  },
+  {
+   "round": 1,
+   "executor": "D3",
+   "family": "D",
+   "active_before": "V0",
+   "gain": 0.0,
+   "q0": 0.7857,
+   "q": 0.7857,
+   "accepted": 0,
+   "hot_accepted": 0,
+   "child": "V2",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.074,
+     "B5": 0.032,
+     "C5": 0.057,
+     "D5": 0.829,
+     "E5": 0.008
+    },
+    "screen": {
+     "executor": "D5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V0",
+   "tokens": 512271,
+   "round_tokens": 133794,
+   "retention": 0.0,
+   "cases": 2
+  }
+ ],
+ "stream": [
+  "B3",
+  "D3"
+ ]
+}

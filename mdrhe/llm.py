@@ -211,11 +211,14 @@ class LLM:
             self.fresh_seconds += resp.seconds
             if self.cache_dir:
                 p = self.cache_dir / key[:2] / f"{key}.json"
-                p.parent.mkdir(parents=True, exist_ok=True)
                 tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
-                tmp.write_text(json.dumps({"text": resp.text, "pt": resp.prompt_tokens,
-                                           "ct": resp.completion_tokens}))
-                os.replace(tmp, p)
+                try:                     # the cache is an optimisation: a failing shared filesystem must not end a run
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    tmp.write_text(json.dumps({"text": resp.text, "pt": resp.prompt_tokens,
+                                               "ct": resp.completion_tokens}))
+                    os.replace(tmp, p)
+                except OSError as e:
+                    print(f"llm cache: write failed ({e}); continuing without caching this response", flush=True)
         # Cached calls are charged as if executed: cost accounting reflects the method.
         self.budget.charge_llm(resp.prompt_tokens, resp.completion_tokens, resp.seconds)
         self.usage.add(Usage(resp.prompt_tokens, resp.completion_tokens, 1, 0, resp.seconds))

@@ -1,0 +1,58 @@
+{
+ "_doc": "ACE lifelong creator evolution: ace_x0_pilot. Seed 2 only, pinned to rorqual.",
+ "name": "ace_x0_pilot_rorqual",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 15 --checkpoints 0,5,10,15 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+ "matrix": {
+  "policy": [
+   "P1",
+   "P2",
+   "P5"
+  ],
+  "stream": [
+   "mixed"
+  ],
+  "llm": [
+   "qwen3-coder:30b",
+   "qwen3.8:27b"
+  ],
+  "seed": [
+   2
+  ]
+ },
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "24:00:00",
+  "array_parallel": 40
+ },
+ "smoke": {
+  "matrix": {
+   "policy": [
+    "P5"
+   ],
+   "stream": [
+    "mixed"
+   ],
+   "llm": [
+    "qwen3-coder:30b"
+   ],
+   "seed": [
+    0
+   ]
+  },
+  "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 2 --checkpoints 0,2 --round-steps 2 --dec-steps 1 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+  "resources": {
+   "time": "02:00:00"
+  }
+ }
+}

@@ -1,0 +1,1096 @@
+{
+  "run_id": "smoke__ace_x0_signal__20261219-112104",
+  "tag": "smoke",
+  "name": "ace_x0_signal",
+  "smoke": true,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/ace_x0_signal.json",
+  "spec": {
+    "_doc": "ACE X0a: Phi-dec of every creator whose Phi was measured in the original study (validates the decision signal before it is used).",
+    "name": "ace_x0_signal",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio dec --steps 3 --budgets 3 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+    "matrix": {},
+    "include": [
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      }
+    ],
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "03:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "include": [
+        {
+          "src": "B9",
+          "version": "first",
+          "llm": "qwen3-coder:30b",
+          "seed": 0,
+          "pick": "head"
+        }
+      ],
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+      "resources": {
+        "time": "00:45:00"
+      }
+    }
+  },
+  "effective": {
+    "_doc": "ACE X0a: Phi-dec of every creator whose Phi was measured in the original study (validates the decision signal before it is used).",
+    "name": "ace_x0_signal",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+    "matrix": {},
+    "include": [
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "head"
+      },
+      {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 5,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 6,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 7,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 8,
+        "pick": "tail"
+      },
+      {
+        "src": "B10",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 9,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 4,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 1,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 2,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 3,
+        "pick": "tail"
+      },
+      {
+        "src": "A_no_phigate",
+        "version": "last",
+        "llm": "qwen3.8:27b",
+        "seed": 4,
+        "pick": "tail"
+      }
+    ],
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "00:45:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "include": [
+        {
+          "src": "B9",
+          "version": "first",
+          "llm": "qwen3-coder:30b",
+          "seed": 0,
+          "pick": "head"
+        }
+      ],
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+      "resources": {
+        "time": "00:45:00"
+      }
+    },
+    "max_tasks": 2
+  },
+  "git": {
+    "sha": "d63104c77cd1406e0bfdbd1f844fb22ddd743776",
+    "dirty": true,
+    "branch": "ace-extension"
+  },
+  "created_utc": "2026-12-19T18:21:04Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "src": "B9",
+        "version": "first",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "head"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/B9/$(echo qwen3-coder:30b | tr : _)/seed0/creators; V=$(ls $D | sort -V | head -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm qwen3-coder:30b --seed 0 --workers 8 --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b --out $PO_OUT/dec_B9_first.json"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "src": "B9",
+        "version": "last",
+        "llm": "qwen3-coder:30b",
+        "seed": 0,
+        "pick": "tail"
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/B9/$(echo qwen3-coder:30b | tr : _)/seed0/creators; V=$(ls $D | sort -V | tail -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm qwen3-coder:30b --seed 0 --workers 8 --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b --out $PO_OUT/dec_B9_last.json"
+    }
+  ]
+}

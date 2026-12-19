@@ -70,6 +70,10 @@ class Config:
     workers: int = 4
     contract_params: ContractParams = field(default_factory=ContractParams)
     thresholds: Thresholds = field(default_factory=Thresholds)
+    # lifelong creator evolution (ACE); the defaults reproduce the single-run study exactly
+    ta_prefix: str = ""                 # namespace for TA ids so ids stay unique across rounds
+    keep_diagnostics: bool = False      # keep the creator's (possibly mined) diagnostic rules
+    snapshot_steps: tuple = ()          # record the executor after these many steps (low-budget Phi)
 
 
 @dataclass
@@ -89,7 +93,7 @@ class Engine:
         self.tasks = {t.id: t for t in splits.evo + splits.dev + splits.test}
         self.evaluator = Evaluator(domain, llm, cfg.workers)
         self.creator = creator or Creator()
-        if not cfg.oracle_diagnosis:
+        if not cfg.oracle_diagnosis and not (cfg.keep_diagnostics and creator is not None):
             self.creator.diagnostics = oracle_free_diagnostics()
         self.creator.hots = [h for h in self.creator.hots if h in cfg.hots]
         self.kn = knowledge or Knowledge()
@@ -118,6 +122,7 @@ class Engine:
         self.memory: dict[str, tuple[int, str]] = {}    # rejection memory: rule name -> (step, outcome line)
         self.probe = Probe(self, cfg.probe_executors, cfg.probe_tasks) if cfg.phi_gate else None
         self.phi_trace: list[dict] = []
+        self.snapshots: dict[int, Executor] = {}
         if self.out:
             (self.out / "creators").mkdir(parents=True, exist_ok=True)
             (self.out / "executors").mkdir(parents=True, exist_ok=True)
@@ -127,7 +132,7 @@ class Engine:
     # ------------------------------------------------------------------ utils
     def _ta_id(self) -> str:
         self.ta_n += 1
-        return f"TA{self.ta_n}"
+        return f"{self.cfg.ta_prefix}TA{self.ta_n}"
 
     def _save_creator(self):
         if self.out:
@@ -235,6 +240,8 @@ class Engine:
         try:
             for t in range(self.cfg.steps):
                 self.t = t
+                if t in self.cfg.snapshot_steps:
+                    self.snapshots[t] = copy.deepcopy(self.E)
                 batch = self._batch(t)
                 types = {x.repo for x in batch}
                 new_types = types - self.kn.seen_task_types
@@ -274,6 +281,8 @@ class Engine:
                         f.write(json.dumps(rec, default=str) + "\n")
         except BudgetExhausted:
             status = "budget_exhausted"
+        for k in self.cfg.snapshot_steps:
+            self.snapshots.setdefault(k, copy.deepcopy(self.E))     # suspended early: the executor stayed put
         return self.finish(status, time.time() - t_start)
 
     def execute(self, action: str, t: int, ev, dev_ev, diag, rec) -> None:

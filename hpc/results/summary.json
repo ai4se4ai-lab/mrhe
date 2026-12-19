@@ -43,12 +43,89 @@
     "failed_ids": [],
     "missing_ids": []
   },
+  "b9r__b9r__20261217-172030": {
+    "tag": "b9r",
+    "name": "b9r",
+    "smoke": false,
+    "tasks": 20,
+    "done": 1,
+    "failed": 0,
+    "missing": 19,
+    "failed_ids": [],
+    "missing_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "b9r__b9r__20261217-193001": {
+    "tag": "b9r",
+    "name": "b9r",
+    "smoke": false,
+    "tasks": 20,
+    "done": 19,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
+  "calib__ace_calib__20261219-120454": {
+    "tag": "calib",
+    "name": "ace_calib",
+    "smoke": false,
+    "tasks": 6,
+    "done": 6,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "calibd__ace_calib_d__20261219-122311": {
+    "tag": "calibd",
+    "name": "ace_calib_d",
+    "smoke": false,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
   "devstral__devstral__20261217-093245": {
     "tag": "devstral",
     "name": "devstral",
     "smoke": false,
     "tasks": 15,
     "done": 15,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "engineered__engineered__20261217-193458": {
+    "tag": "engineered",
+    "name": "engineered",
+    "smoke": false,
+    "tasks": 20,
+    "done": 20,
     "failed": 0,
     "missing": 0,
     "failed_ids": [],
@@ -586,12 +663,34 @@
     "failed_ids": [],
     "missing_ids": []
   },
+  "phib10__phi_b10__20261217-200548": {
+    "tag": "phib10",
+    "name": "phi_b10",
+    "smoke": false,
+    "tasks": 20,
+    "done": 20,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
   "phismoke__phi__20261217-020251": {
     "tag": "phismoke",
     "name": "phi",
     "smoke": true,
     "tasks": 1,
     "done": 1,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "phiv3__phi_v3__20261217-165148": {
+    "tag": "phiv3",
+    "name": "phi_v3",
+    "smoke": false,
+    "tasks": 50,
+    "done": 50,
     "failed": 0,
     "missing": 0,
     "failed_ids": [],
@@ -622,6 +721,74 @@
   "smoke27__main_27b__20261216-223158": {
     "tag": "smoke27",
     "name": "main_27b",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_pilot__20261219-111741": {
+    "tag": "smoke",
+    "name": "ace_x0_pilot",
+    "smoke": true,
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_pilot__20261219-112116": {
+    "tag": "smoke",
+    "name": "ace_x0_pilot",
+    "smoke": true,
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_pilot__20261219-112126": {
+    "tag": "smoke",
+    "name": "ace_x0_pilot",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "missing": 0,
+    "failed_ids": [
+      0
+    ],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_signal__20261219-111736": {
+    "tag": "smoke",
+    "name": "ace_x0_signal",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_signal__20261219-112104": {
+    "tag": "smoke",
+    "name": "ace_x0_signal",
+    "smoke": true,
+    "tasks": 2,
+    "done": 2,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "smoke__ace_x0_signal__20261219-112110": {
+    "tag": "smoke",
+    "name": "ace_x0_signal",
     "smoke": true,
     "tasks": 2,
     "done": 2,
@@ -722,6 +889,32 @@
     "failed_ids": [],
     "missing_ids": []
   },
+  "smokev3__b9r__20261217-165433": {
+    "tag": "smokev3",
+    "name": "b9r",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
+  "smokev3__b9r__20261217-183252": {
+    "tag": "smokev3",
+    "name": "b9r",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
   "smokev3__devstral__20261217-085022": {
     "tag": "smokev3",
     "name": "devstral",
@@ -749,6 +942,32 @@
   "smokev3__devstral__20261217-101602": {
     "tag": "smokev3",
     "name": "devstral",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
+  "smokev3__engineered__20261217-183058": {
+    "tag": "smokev3",
+    "name": "engineered",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
+  "smokev3__engineered__20261217-183303": {
+    "tag": "smokev3",
+    "name": "engineered",
     "smoke": true,
     "tasks": 1,
     "done": 0,
@@ -820,6 +1039,32 @@
     ],
     "missing_ids": []
   },
+  "smokev3__phi_b10__20261217-183052": {
+    "tag": "smokev3",
+    "name": "phi_b10",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
+  "smokev3__phi_b10__20261217-183258": {
+    "tag": "smokev3",
+    "name": "phi_b10",
+    "smoke": true,
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "missing": 1,
+    "failed_ids": [],
+    "missing_ids": [
+      0
+    ]
+  },
   "smokev3__phi_v3__20261217-131705": {
     "tag": "smokev3",
     "name": "phi_v3",
@@ -852,5 +1097,111 @@
     "missing": 0,
     "failed_ids": [],
     "missing_ids": []
+  },
+  "transferv3__transfer__20261217-165156": {
+    "tag": "transferv3",
+    "name": "transfer",
+    "smoke": false,
+    "tasks": 20,
+    "done": 20,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "x0pilot__ace_x0_pilot_fir__20261219-123139": {
+    "tag": "x0pilot",
+    "name": "ace_x0_pilot_fir",
+    "smoke": false,
+    "tasks": 6,
+    "done": 6,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "x0pilot__ace_x0_pilot_narval__20261219-123149": {
+    "tag": "x0pilot",
+    "name": "ace_x0_pilot_narval",
+    "smoke": false,
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "missing": 6,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "x0pilot__ace_x0_pilot_rorqual__20261219-123202": {
+    "tag": "x0pilot",
+    "name": "ace_x0_pilot_rorqual",
+    "smoke": false,
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "missing": 6,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "x0signal__ace_x0_signal_fir__20261219-123134": {
+    "tag": "x0signal",
+    "name": "ace_x0_signal_fir",
+    "smoke": false,
+    "tasks": 28,
+    "done": 28,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "x0signal__ace_x0_signal_narval__20261219-123143": {
+    "tag": "x0signal",
+    "name": "ace_x0_signal_narval",
+    "smoke": false,
+    "tasks": 22,
+    "done": 22,
+    "failed": 0,
+    "missing": 0,
+    "failed_ids": [],
+    "missing_ids": []
+  },
+  "x0signal__ace_x0_signal_rorqual__20261219-123156": {
+    "tag": "x0signal",
+    "name": "ace_x0_signal_rorqual",
+    "smoke": false,
+    "tasks": 20,
+    "done": 6,
+    "failed": 0,
+    "missing": 14,
+    "failed_ids": [],
+    "missing_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
   }
 }

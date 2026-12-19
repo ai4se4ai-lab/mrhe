@@ -1,0 +1,1147 @@
+{
+ "policy": "P2",
+ "seed": 1,
+ "model": "qwen3-coder:30b",
+ "stream_kind": "mixed",
+ "rounds": 15,
+ "versions": {
+  "V0": {
+   "id": "V0",
+   "parent": null,
+   "created_round": -1,
+   "origin": "initial",
+   "key": "be0cdb8b1df30674",
+   "eligible": true,
+   "online": [
+    [
+     0,
+     "E2",
+     0.0
+    ]
+   ],
+   "contexts": [
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.0,
+      0.3,
+      0.0,
+      0.0,
+      0.05263157894736842,
+      0.21052631578947367,
+      0.0,
+      0.0,
+      0.2631578947368421,
+      0.10526315789473684,
+      0.2631578947368421,
+      0.10526315789473684,
+      0.0,
+      0.0
+     ],
+     0.0
+    ]
+   ],
+   "dec": {
+    "A5": {
+     "gain": 0.07407407407407407,
+     "q0": 0.6296296296296297,
+     "q": 0.7037037037037037,
+     "test_tokens": 1995.6296296296296,
+     "tokens": 197660
+    },
+    "B5": {
+     "gain": 0.0,
+     "q0": 0.7407407407407407,
+     "q": 0.7407407407407407,
+     "test_tokens": 1334.851851851852,
+     "tokens": 173682
+    },
+    "C5": {
+     "gain": 0.0,
+     "q0": 0.7407407407407407,
+     "q": 0.7407407407407407,
+     "test_tokens": 1166.0740740740741,
+     "tokens": 123406
+    },
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8148148148148148,
+     "q": 0.8148148148148148,
+     "test_tokens": 1458.5925925925926,
+     "tokens": 291478
+    },
+    "E5": {
+     "gain": 0.2592592592592593,
+     "q0": 0.4444444444444444,
+     "q": 0.7037037037037037,
+     "test_tokens": 1655.5925925925926,
+     "tokens": 313698
+    }
+   },
+   "rules": 0
+  },
+  "V1": {
+   "id": "V1",
+   "parent": "V0",
+   "created_round": 0,
+   "origin": "child",
+   "key": "03195af1ad428418",
+   "eligible": true,
+   "online": [
+    [
+     1,
+     "D2",
+     0.0
+    ],
+    [
+     2,
+     "C2",
+     0.0
+    ],
+    [
+     3,
+     "E1",
+     0.39285714285714285
+    ],
+    [
+     4,
+     "B2",
+     0.0
+    ],
+    [
+     5,
+     "A4",
+     0.2857142857142857
+    ],
+    [
+     6,
+     "E3",
+     0.0
+    ],
+    [
+     7,
+     "B1",
+     0.1428571428571428
+    ],
+    [
+     8,
+     "A1",
+     0.0357142857142857
+    ],
+    [
+     9,
+     "D3",
+     0.0
+    ],
+    [
+     10,
+     "C3",
+     0.07142857142857151
+    ],
+    [
+     11,
+     "D4",
+     0.0
+    ],
+    [
+     12,
+     "D1",
+     0.0
+    ]
+   ],
+   "contexts": [
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      0.125,
+      1.0,
+      0.0,
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      0.0,
+      0.2,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.16666666666666666,
+      0.2,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.09090909090909091,
+      0.2727272727272727,
+      0.45454545454545453,
+      0.18181818181818182,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.15,
+      0.05,
+      0.0,
+      0.0,
+      0.3,
+      0.1,
+      0.25,
+      0.15,
+      0.0,
+      0.0
+     ],
+     0.39285714285714285
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.26666666666666666,
+      0.6,
+      1.0,
+      0.3,
+      0.0,
+      0.0,
+      0.15384615384615385,
+      0.15384615384615385,
+      0.0,
+      0.0,
+      0.15384615384615385,
+      0.23076923076923078,
+      0.15384615384615385,
+      0.15384615384615385,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.1875,
+      0.125,
+      0.0,
+      0.0,
+      0.1875,
+      0.125,
+      0.25,
+      0.125,
+      0.0,
+      0.0
+     ],
+     0.2857142857142857
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.42857142857142855,
+      0.14285714285714285,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.4,
+      1.0,
+      0.0,
+      0.16666666666666666,
+      0.08333333333333333,
+      0.0,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.5,
+      0.08333333333333333,
+      0.0,
+      0.0
+     ],
+     0.1428571428571428
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.05263157894736842,
+      0.21052631578947367,
+      0.0,
+      0.0,
+      0.2631578947368421,
+      0.10526315789473684,
+      0.2631578947368421,
+      0.10526315789473684,
+      0.0,
+      0.0
+     ],
+     0.0357142857142857
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      0.075,
+      1.0,
+      0.0,
+      0.2857142857142857,
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.42857142857142855,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.16666666666666666,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.5,
+      0.16666666666666666,
+      0.0,
+      0.0
+     ],
+     0.07142857142857151
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      0.075,
+      1.0,
+      0.0,
+      0.1875,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.125,
+      0.4375,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6666666666666666,
+      1.0,
+      0.0,
+      0.125,
+      1.0,
+      0.0,
+      0.375,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.375,
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ],
+     0.0
+    ]
+   ],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1822.111111111111,
+     "tokens": 193987
+    },
+    "A5": {
+     "gain": 0.2222222222222222,
+     "q0": 0.6296296296296297,
+     "q": 0.8518518518518519,
+     "test_tokens": 2239.8518518518517,
+     "tokens": 288726
+    },
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 145984
+    },
+    "C5": {
+     "gain": 0.0,
+     "q0": 0.7407407407407407,
+     "q": 0.7407407407407407,
+     "test_tokens": 1166.0740740740741,
+     "tokens": 246345
+    },
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8888888888888888,
+     "q": 0.8888888888888888,
+     "test_tokens": 1369.5925925925926,
+     "tokens": 334197
+    }
+   },
+   "rules": 2
+  },
+  "V2": {
+   "id": "V2",
+   "parent": "V1",
+   "created_round": 1,
+   "origin": "child",
+   "key": "cddc2563f436622f",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 150038
+    }
+   },
+   "rules": 4
+  },
+  "V3": {
+   "id": "V3",
+   "parent": "V1",
+   "created_round": 2,
+   "origin": "child",
+   "key": "1e858d1963764325",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8888888888888888,
+     "q": 0.8888888888888888,
+     "test_tokens": 1369.5925925925926,
+     "tokens": 335499
+    }
+   },
+   "rules": 4
+  },
+  "V4": {
+   "id": "V4",
+   "parent": "V1",
+   "created_round": 3,
+   "origin": "child",
+   "key": "2c50749bf4f48b58",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.37037037037037035,
+     "q0": 0.4444444444444444,
+     "q": 0.8148148148148148,
+     "test_tokens": 1143.5555555555557,
+     "tokens": 131395
+    }
+   },
+   "rules": 5
+  },
+  "V5": {
+   "id": "V5",
+   "parent": "V1",
+   "created_round": 4,
+   "origin": "child",
+   "key": "b23cd8ba474f04ab",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 199853
+    }
+   },
+   "rules": 4
+  },
+  "V6": {
+   "id": "V6",
+   "parent": "V1",
+   "created_round": 5,
+   "origin": "child",
+   "key": "e4b0dce99acdaeb6",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 196190
+    }
+   },
+   "rules": 4
+  },
+  "V7": {
+   "id": "V7",
+   "parent": "V1",
+   "created_round": 6,
+   "origin": "child",
+   "key": "c812caf8b991e188",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 199853
+    }
+   },
+   "rules": 3
+  },
+  "V8": {
+   "id": "V8",
+   "parent": "V1",
+   "created_round": 7,
+   "origin": "child",
+   "key": "6a02eef7e77c9992",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "C5": {
+     "gain": 0.14814814814814814,
+     "q0": 0.7407407407407407,
+     "q": 0.8888888888888888,
+     "test_tokens": 1304.7777777777778,
+     "tokens": 386902
+    },
+    "A5": {
+     "gain": 0.2222222222222222,
+     "q0": 0.6296296296296297,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 175863
+    },
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 323948
+    },
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8888888888888888,
+     "q": 0.8888888888888888,
+     "test_tokens": 1485.5555555555557,
+     "tokens": 257277
+    },
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 196146
+    }
+   },
+   "rules": 4
+  },
+  "V9": {
+   "id": "V9",
+   "parent": "V1",
+   "created_round": 8,
+   "origin": "child",
+   "key": "a0ab7a98911dce4f",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.37037037037037035,
+     "q0": 0.4444444444444444,
+     "q": 0.8148148148148148,
+     "test_tokens": 1143.5555555555557,
+     "tokens": 131118
+    }
+   },
+   "rules": 4
+  },
+  "V10": {
+   "id": "V10",
+   "parent": "V1",
+   "created_round": 9,
+   "origin": "child",
+   "key": "13c8d12789af09c1",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.07407407407407407,
+     "q0": 0.7407407407407407,
+     "q": 0.8148148148148148,
+     "test_tokens": 1321.2222222222222,
+     "tokens": 326154
+    }
+   },
+   "rules": 5
+  },
+  "V11": {
+   "id": "V11",
+   "parent": "V1",
+   "created_round": 10,
+   "origin": "child",
+   "key": "37334f194bf77f12",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8888888888888888,
+     "q": 0.8888888888888888,
+     "test_tokens": 1369.5925925925926,
+     "tokens": 285444
+    }
+   },
+   "rules": 4
+  },
+  "V12": {
+   "id": "V12",
+   "parent": "V1",
+   "created_round": 11,
+   "origin": "child",
+   "key": "0dc33dcf72c7ec89",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 150038
+    }
+   },
+   "rules": 3
+  },
+  "V13": {
+   "id": "V13",
+   "parent": "V1",
+   "created_round": 12,
+   "origin": "child",
+   "key": "20549d9c627de6e9",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 148491
+    }
+   },
+   "rules": 5
+  }
+ },
+ "active": "V1",
+ "round_done": 12,
+ "decisions": [
+  {
+   "round": 0,
+   "executor": "E2",
+   "family": "E",
+   "active_before": "V0",
+   "gain": 0.0,
+   "q0": 0.5,
+   "q": 0.5,
+   "accepted": 1,
+   "hot_accepted": 3,
+   "child": "V1",
+   "op": "forward",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.1852
+    },
+    "contract": {
+     "mean_diff": 0.0889,
+     "cost_penalty": 0.0,
+     "min_diff": 0.0,
+     "W2": true,
+     "W3": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 1754731,
+   "round_tokens": 225411,
+   "retention": 1.0,
+   "cases": 1
+  },
+  {
+   "round": 1,
+   "executor": "D2",
+   "family": "D",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.8571,
+   "q": 0.8571,
+   "accepted": 0,
+   "hot_accepted": 2,
+   "child": "V2",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 453042,
+   "round_tokens": 231132,
+   "retention": 1.0,
+   "cases": 1
+  },
+  {
+   "round": 2,
+   "executor": "C2",
+   "family": "C",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.6786,
+   "q": 0.6786,
+   "accepted": 0,
+   "hot_accepted": 2,
+   "child": "V3",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "D5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 471551,
+   "round_tokens": 99073,
+   "retention": 1.0,
+   "cases": 1
+  },
+  {
+   "round": 3,
+   "executor": "E1",
+   "family": "E",
+   "active_before": "V1",
+   "gain": 0.3929,
+   "q0": 0.4286,
+   "q": 0.8214,
+   "accepted": 2,
+   "hot_accepted": 3,
+   "child": "V4",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": -0.0741
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 660767,
+   "round_tokens": 466559,
+   "retention": 0.6667,
+   "cases": 3
+  },
+  {
+   "round": 4,
+   "executor": "B2",
+   "family": "B",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.6786,
+   "q": 0.6786,
+   "accepted": 1,
+   "hot_accepted": 2,
+   "child": "V5",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 478543,
+   "round_tokens": 194619,
+   "retention": 0.5,
+   "cases": 4
+  },
+  {
+   "round": 5,
+   "executor": "A4",
+   "family": "A",
+   "active_before": "V1",
+   "gain": 0.2857,
+   "q0": 0.5714,
+   "q": 0.8571,
+   "accepted": 1,
+   "hot_accepted": 2,
+   "child": "V6",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 482027,
+   "round_tokens": 201766,
+   "retention": 0.6,
+   "cases": 5
+  },
+  {
+   "round": 6,
+   "executor": "E3",
+   "family": "E",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.6071,
+   "q": 0.6071,
+   "accepted": 2,
+   "hot_accepted": 2,
+   "child": "V7",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 628032,
+   "round_tokens": 344108,
+   "retention": 0.5,
+   "cases": 6
+  },
+  {
+   "round": 7,
+   "executor": "B1",
+   "family": "B",
+   "active_before": "V1",
+   "gain": 0.1429,
+   "q0": 0.6429,
+   "q": 0.7857,
+   "accepted": 2,
+   "hot_accepted": 2,
+   "child": "V8",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "C5",
+     "diff": 0.1481
+    },
+    "contract": {
+     "mean_diff": 0.0296,
+     "cost_penalty": 0.0,
+     "min_diff": 0.0,
+     "W2": false,
+     "W3": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 1909006,
+   "round_tokens": 195158,
+   "retention": 0.5,
+   "cases": 8
+  },
+  {
+   "round": 8,
+   "executor": "A1",
+   "family": "A",
+   "active_before": "V1",
+   "gain": 0.0357,
+   "q0": 0.5,
+   "q": 0.5357,
+   "accepted": 2,
+   "hot_accepted": 1,
+   "child": "V9",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": -0.0741
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 463826,
+   "round_tokens": 269895,
+   "retention": 0.5,
+   "cases": 10
+  },
+  {
+   "round": 9,
+   "executor": "D3",
+   "family": "D",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.8571,
+   "q": 0.8571,
+   "accepted": 1,
+   "hot_accepted": 4,
+   "child": "V10",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "B5",
+     "diff": -0.037
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 946909,
+   "round_tokens": 549041,
+   "retention": 0.5455,
+   "cases": 11
+  },
+  {
+   "round": 10,
+   "executor": "C3",
+   "family": "C",
+   "active_before": "V1",
+   "gain": 0.0714,
+   "q0": 0.6071,
+   "q": 0.6786,
+   "accepted": 1,
+   "hot_accepted": 1,
+   "child": "V11",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "D5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 588905,
+   "round_tokens": 266482,
+   "retention": 0.5,
+   "cases": 12
+  },
+  {
+   "round": 11,
+   "executor": "D4",
+   "family": "D",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.75,
+   "q": 0.75,
+   "accepted": 0,
+   "hot_accepted": 1,
+   "child": "V12",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 338961,
+   "round_tokens": 117051,
+   "retention": 0.5,
+   "cases": 12
+  },
+  {
+   "round": 12,
+   "executor": "D1",
+   "family": "D",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.7857,
+   "q": 0.7857,
+   "accepted": 0,
+   "hot_accepted": 3,
+   "child": "V13",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 392219,
+   "round_tokens": 171856,
+   "retention": 0.5,
+   "cases": 12
+  }
+ ],
+ "stream": [
+  "E2",
+  "D2",
+  "C2",
+  "E1",
+  "B2",
+  "A4",
+  "E3",
+  "B1",
+  "A1",
+  "D3",
+  "C3",
+  "D4",
+  "D1",
+  "B3",
+  "C1"
+ ]
+}

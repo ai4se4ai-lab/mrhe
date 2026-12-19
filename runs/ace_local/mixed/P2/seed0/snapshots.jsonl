@@ -1,0 +1,2 @@
+{"round": 0, "tag": "checkpoint", "version": "V0", "key": "be0cdb8b1df30674", "path": "runs/ace_local/mixed/P2/seed0/versions/V0.json", "policy": "P2", "seed": 0, "model": "qwen3.8:27b", "stream": "mixed"}
+{"round": 1, "tag": "checkpoint", "version": "V0", "key": "be0cdb8b1df30674", "path": "runs/ace_local/mixed/P2/seed0/versions/V0.json", "policy": "P2", "seed": 0, "model": "qwen3.8:27b", "stream": "mixed"}

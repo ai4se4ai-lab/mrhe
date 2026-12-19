@@ -1,0 +1,1 @@
+{"task": 16, "rc": 0, "start": "2026-12-19T19:46:11Z", "end": "2026-12-19T19:49:01Z", "elapsed_s": 170, "host": "fc10914", "gpu": "1 NVIDIA H100 80GB HBM3", "job": "11834066_16", "site": "fir", "code": "/scratch/mbabaei/mrhe/code/20261219-122257-d63104c", "cpus": "8", "mem_mb": "49152"}

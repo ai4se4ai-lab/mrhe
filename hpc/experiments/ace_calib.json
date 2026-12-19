@@ -1,0 +1,9 @@
+{
+ "_doc": "ACE calibration: starting rate and 1-step frozen-C0 gain of every generated executor on the decision split (headroom check before X0).",
+ "name": "ace_calib",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot hpc/phi_inputs_v3/B9/qwen3-coder_30b/seed0/creators/C0.json --split dec --portfolio {{execs}} --steps 1 --budgets 1 --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/calib.json",
+ "matrix": {"execs": ["A1,A2,A3,A4,A5,A6,A7", "B1,B2,B3,B4,B5,B6,B7", "C1,C2,C3,C4,C5,C6,C7", "D1,D2,D3,D4,D5,D6,D7", "E1,E2,E3,E4,E5,E6,E7", "pipeline,direct,element,checked,wide,analysis,repro"], "llm": ["qwen3-coder:30b"], "seed": [0]},
+ "env": {"PYTHONHASHSEED": "0"},
+ "resources": {"cpus": 8, "mem": "48G", "gpus": 1, "gres": {"fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1", "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1", "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1", "narval": "gpu:a100:1"}, "time": "03:00:00", "array_parallel": 10},
+ "smoke": {"matrix": {"execs": ["A5"], "llm": ["qwen3-coder:30b"], "seed": [0]}, "resources": {"time": "01:00:00"}}
+}
