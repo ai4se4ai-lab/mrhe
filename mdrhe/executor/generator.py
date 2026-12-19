@@ -17,8 +17,9 @@ place ReproductionTest before CodeSearch; those structures are reserved for the 
 (``PHI_EXECUTORS``) that serves as the unseen-architecture test.
 
 The portfolio is a pure function of ``PORTFOLIO_SEED`` and therefore identical in every experiment seed.
-Each family has seven variants with fixed roles: four for the evolution stream, one for creator
-decisions and two for the final evaluation.
+Each family has seven variants with fixed roles: three for the evolution stream, two for creator
+decisions and two for the final evaluation. Family D starts near the ceiling and its creator gains
+were close to zero in the X0 signal check, so its two decision variants are spares that no portfolio uses.
 """
 from __future__ import annotations
 
@@ -34,7 +35,8 @@ FAMILIES = ("A", "B", "C", "D", "E")
 FAMILY_NAMES = {"A": "limited fault localisation", "B": "insufficient patch validation",
                 "C": "weak issue analysis", "D": "excessive context truncated to a small budget",
                 "E": "multiple interacting weaknesses"}
-ROLES = ("evo", "evo", "evo", "evo", "dec", "eval", "eval")
+ROLES = ("evo", "evo", "evo", "dec", "dec", "eval", "eval")
+NO_DECISION = ("D",)          # families whose decision variants are spares
 E_COMBOS = (("A", "B"), ("A", "C"), ("B", "C"), ("C", "D"), ("A", "B", "C"), ("B", "D"), ("A", "C", "D"))
 
 NAME_STYLES = [
@@ -156,7 +158,8 @@ def _specs() -> list[Spec]:
             for w in ws:
                 _weaken(p, w, rng)
             k = sum(1 for s in out if s.family == fam)
-            spec = Spec(name=f"{fam}{k + 1}", family=fam, role=ROLES[k], weaknesses=tuple(ws),
+            role = "spare" if ROLES[k] == "dec" and fam in NO_DECISION else ROLES[k]
+            spec = Spec(name=f"{fam}{k + 1}", family=fam, role=role, weaknesses=tuple(ws),
                         style=(k + FAMILIES.index(fam)) % len(NAME_STYLES), **p)
             i += 1
             e = build(spec)

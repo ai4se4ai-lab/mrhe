@@ -131,6 +131,6 @@ def deteriorated(gain: float, alt_online: list[float], p: ControllerParams) -> b
     return False
 
 # Creator screening (all policies with decisions): before the full decision portfolio is measured, the child
-# adapts only the decision executor whose structure is closest to the current executor E_r, and it is
-# rejected unless it improves that executor more than the active version does (the creator-level analogue
-# of executor screening, which requires a candidate to newly resolve a target run).
+# adapts only the two decision executors whose structure is closest to the current executor E_r. It is
+# rejected if it improves either less than the active version does, or neither more (the creator-level
+# analogue of executor screening, which requires a candidate to newly resolve a target run).

@@ -1,0 +1,311 @@
+{
+ "c9ae54d26befd1e1|dec|dec|datelib,ledger,inventory,textkit,geometry,units,confkit,jobqueue,csvtools|2|[0]|qwen3-coder:30b": {
+  "phi": {
+   "3": -0.014814814814814814
+  },
+  "per_executor": {
+   "A5": {
+    "q0": 0.5555555555555556,
+    "n": 27,
+    "tokens": 120578,
+    "accepted": 0,
+    "q": {
+     "3": 0.5555555555555556
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 1455.4074074074074
+    },
+    "resolved0": [
+     "confkit-hex",
+     "csvtools-header-strip",
+     "csvtools-median-even",
+     "datelib-pad",
+     "geometry-inclusive",
+     "geometry-shoelace-abs",
+     "geometry-touching",
+     "inventory-bulk-edge",
+     "inventory-coupon-floor",
+     "inventory-rollback",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-split-rem",
+     "textkit-wrap-tail",
+     "units-alias-case"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-hex",
+      "csvtools-header-strip",
+      "csvtools-median-even",
+      "datelib-pad",
+      "geometry-inclusive",
+      "geometry-shoelace-abs",
+      "geometry-touching",
+      "inventory-bulk-edge",
+      "inventory-coupon-floor",
+      "inventory-rollback",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-split-rem",
+      "textkit-wrap-tail",
+      "units-alias-case"
+     ]
+    }
+   },
+   "B5": {
+    "q0": 0.6296296296296297,
+    "n": 27,
+    "tokens": 118348,
+    "accepted": 0,
+    "q": {
+     "3": 0.6296296296296297
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 1303.111111111111
+    },
+    "resolved0": [
+     "confkit-cycle",
+     "confkit-hex",
+     "csvtools-header-strip",
+     "csvtools-median-even",
+     "datelib-pad",
+     "geometry-inclusive",
+     "geometry-shoelace-abs",
+     "geometry-touching",
+     "inventory-bulk-edge",
+     "inventory-coupon-floor",
+     "jobqueue-fifo",
+     "ledger-frac-pad",
+     "ledger-split-rem",
+     "textkit-apostrophe",
+     "textkit-wrap-tail",
+     "units-abs-zero",
+     "units-dimension"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-cycle",
+      "confkit-hex",
+      "csvtools-header-strip",
+      "csvtools-median-even",
+      "datelib-pad",
+      "geometry-inclusive",
+      "geometry-shoelace-abs",
+      "geometry-touching",
+      "inventory-bulk-edge",
+      "inventory-coupon-floor",
+      "jobqueue-fifo",
+      "ledger-frac-pad",
+      "ledger-split-rem",
+      "textkit-apostrophe",
+      "textkit-wrap-tail",
+      "units-abs-zero",
+      "units-dimension"
+     ]
+    }
+   },
+   "C5": {
+    "q0": 0.7037037037037037,
+    "n": 27,
+    "tokens": 269864,
+    "accepted": 2,
+    "q": {
+     "3": 0.6296296296296297
+    },
+    "gain": {
+     "3": -0.07407407407407407
+    },
+    "test_tokens": {
+     "3": 1859.3333333333333
+    },
+    "resolved0": [
+     "confkit-hex",
+     "csvtools-header-strip",
+     "csvtools-median-even",
+     "datelib-pad",
+     "geometry-inclusive",
+     "geometry-shoelace-abs",
+     "geometry-touching",
+     "inventory-bulk-edge",
+     "inventory-coupon-floor",
+     "jobqueue-fifo",
+     "jobqueue-refill",
+     "ledger-frac-pad",
+     "ledger-fx-direction",
+     "ledger-split-rem",
+     "textkit-apostrophe",
+     "textkit-wrap-tail",
+     "units-abs-zero",
+     "units-alias-case",
+     "units-dimension"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-hex",
+      "csvtools-header-strip",
+      "datelib-pad",
+      "geometry-inclusive",
+      "geometry-shoelace-abs",
+      "inventory-bulk-edge",
+      "inventory-coupon-floor",
+      "jobqueue-fifo",
+      "jobqueue-refill",
+      "ledger-frac-pad",
+      "ledger-fx-direction",
+      "ledger-split-rem",
+      "textkit-apostrophe",
+      "textkit-wrap-tail",
+      "units-abs-zero",
+      "units-alias-case",
+      "units-dimension"
+     ]
+    }
+   },
+   "D5": {
+    "q0": 0.8518518518518519,
+    "n": 27,
+    "tokens": 354447,
+    "accepted": 2,
+    "q": {
+     "3": 0.8518518518518519
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 3345.8518518518517
+    },
+    "resolved0": [
+     "confkit-cycle",
+     "confkit-duration-ms",
+     "confkit-hex",
+     "csvtools-header-strip",
+     "csvtools-median-even",
+     "datelib-doy",
+     "datelib-pad",
+     "datelib-sort",
+     "geometry-inclusive",
+     "geometry-shoelace-abs",
+     "geometry-touching",
+     "inventory-bulk-edge",
+     "inventory-coupon-floor",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "jobqueue-refill",
+     "ledger-frac-pad",
+     "ledger-split-rem",
+     "textkit-apostrophe",
+     "textkit-wrap-tail",
+     "units-abs-zero",
+     "units-alias-case",
+     "units-dimension"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-cycle",
+      "confkit-hex",
+      "csvtools-header-strip",
+      "csvtools-roundtrip-ml",
+      "datelib-pad",
+      "datelib-sort",
+      "geometry-inclusive",
+      "geometry-shoelace-abs",
+      "geometry-touching",
+      "inventory-bulk-edge",
+      "inventory-coupon-floor",
+      "inventory-rollback",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "jobqueue-refill",
+      "ledger-frac-pad",
+      "ledger-split-rem",
+      "textkit-apostrophe",
+      "textkit-case",
+      "textkit-wrap-tail",
+      "units-abs-zero",
+      "units-alias-case",
+      "units-dimension"
+     ]
+    }
+   },
+   "E5": {
+    "q0": 0.5185185185185185,
+    "n": 27,
+    "tokens": 104868,
+    "accepted": 0,
+    "q": {
+     "3": 0.5185185185185185
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 1184.8148148148148
+    },
+    "resolved0": [
+     "confkit-hex",
+     "csvtools-header-strip",
+     "csvtools-median-even",
+     "geometry-inclusive",
+     "geometry-shoelace-abs",
+     "geometry-touching",
+     "inventory-bulk-edge",
+     "inventory-coupon-floor",
+     "inventory-rollback",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-split-rem",
+     "textkit-wrap-tail",
+     "units-alias-case"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-hex",
+      "csvtools-header-strip",
+      "csvtools-median-even",
+      "geometry-inclusive",
+      "geometry-shoelace-abs",
+      "geometry-touching",
+      "inventory-bulk-edge",
+      "inventory-coupon-floor",
+      "inventory-rollback",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-split-rem",
+      "textkit-wrap-tail",
+      "units-alias-case"
+     ]
+    }
+   }
+  },
+  "key": "c9ae54d26befd1e1",
+  "snapshot": "hpc/phi_inputs_v3/A_no_phigate/qwen3-coder_30b/seed2/creators/C7.json",
+  "portfolio": "dec",
+  "families": [
+   "datelib",
+   "ledger",
+   "inventory",
+   "textkit",
+   "geometry",
+   "units",
+   "confkit",
+   "jobqueue",
+   "csvtools"
+  ],
+  "folds": [
+   0
+  ],
+  "split": "dec",
+  "legacy_diagnostics": true,
+  "n_folds": 2,
+  "seed": 2,
+  "model": "qwen3-coder:30b",
+  "seconds": 428.5
+ }
+}

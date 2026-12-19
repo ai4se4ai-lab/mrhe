@@ -152,6 +152,16 @@
      12,
      "D1",
      0.0
+    ],
+    [
+     13,
+     "B3",
+     0.0
+    ],
+    [
+     14,
+     "C1",
+     0.2857142857142857
     ]
    ],
    "contexts": [
@@ -454,6 +464,56 @@
       0.0
      ],
      0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.26666666666666666,
+      0.2,
+      0.0,
+      0.3,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.42857142857142855,
+      0.14285714285714285,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.4,
+      0.13333333333333333,
+      0.0,
+      0.0
+     ],
+     0.2857142857142857
     ]
    ],
    "dec": {
@@ -762,10 +822,50 @@
     }
    },
    "rules": 5
+  },
+  "V14": {
+   "id": "V14",
+   "parent": "V1",
+   "created_round": 13,
+   "origin": "child",
+   "key": "22f27131f5e3941a",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 197298
+    }
+   },
+   "rules": 3
+  },
+  "V15": {
+   "id": "V15",
+   "parent": "V1",
+   "created_round": 14,
+   "origin": "child",
+   "key": "ed4597a6ac641266",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.4444444444444444,
+     "q0": 0.4444444444444444,
+     "q": 0.8888888888888888,
+     "test_tokens": 1930.888888888889,
+     "tokens": 198958
+    }
+   },
+   "rules": 4
   }
  },
  "active": "V1",
- "round_done": 12,
+ "round_done": 14,
  "decisions": [
   {
    "round": 0,
@@ -1125,6 +1225,60 @@
    "round_tokens": 171856,
    "retention": 0.5,
    "cases": 12
+  },
+  {
+   "round": 13,
+   "executor": "B3",
+   "family": "B",
+   "active_before": "V1",
+   "gain": 0.0,
+   "q0": 0.6071,
+   "q": 0.6071,
+   "accepted": 0,
+   "hot_accepted": 1,
+   "child": "V14",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 525398,
+   "round_tokens": 244029,
+   "retention": 0.5,
+   "cases": 12
+  },
+  {
+   "round": 14,
+   "executor": "C1",
+   "family": "C",
+   "active_before": "V1",
+   "gain": 0.2857,
+   "q0": 0.5357,
+   "q": 0.8214,
+   "accepted": 2,
+   "hot_accepted": 1,
+   "child": "V15",
+   "op": "retain",
+   "evidence": {
+    "screen": {
+     "executor": "E5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V1",
+   "tokens": 612401,
+   "round_tokens": 329372,
+   "retention": 0.5,
+   "cases": 14
   }
  ],
  "stream": [

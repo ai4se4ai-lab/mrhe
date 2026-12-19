@@ -1,0 +1,1 @@
+{"round": 0, "tag": "checkpoint", "version": "V0", "key": "be0cdb8b1df30674", "path": "/scratch/mbabaei/mrhe/runs/x0bpilot__ace_x0b_pilot_narval__20261219-152906/tasks/2/out/mixed/P2/seed1/versions/V0.json", "policy": "P2", "seed": 1, "model": "qwen3-coder:30b", "stream": "mixed"}

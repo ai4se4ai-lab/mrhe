@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# run x0bsignal__ace_x0b_signal_narval__20261219-152859 task 4: {"src": "B9", "version": "first", "llm": "qwen3-coder:30b", "seed": 7, "pick": "head"}
+set -euo pipefail
+export PYTHONHASHSEED=0
+
+export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/B9/$(echo qwen3-coder:30b | tr : _)/seed7/creators; V=$(ls $D | sort -V | head -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio dec --steps 3 --budgets 3 --legacy-diagnostics --llm qwen3-coder:30b --seed 7 --workers 8 --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b --out $PO_OUT/dec_B9_first.json

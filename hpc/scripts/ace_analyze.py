@@ -72,7 +72,7 @@ def cmd_signal(a) -> None:
             for f in d.glob("phi_*.json"):
                 res = json.loads(f.read_text())
                 phi[(v["src"], v["version"], v["llm"], int(v["seed"]))] = list(res.values())[0]["phi"]
-        elif r["name"] == "ace_x0_signal":
+        elif r["name"].startswith(a.runs + "_") or r["name"] == a.runs:
             for f in d.glob("dec_*.json"):
                 res = list(json.loads(f.read_text()).values())[0]
                 dec[(v["src"], v["version"], v["llm"], int(v["seed"]))] = res["phi"].get("3", res["phi"].get(3))
@@ -106,7 +106,7 @@ def cmd_signal(a) -> None:
     print(f"  first-vs-last order agreement: {agree}/{tot}")
     print("  gate: proceed to X1 if the lower CI bound of r is above 0.3 (target r >= .5)")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "x0_signal.json").write_text(json.dumps({"n": len(keys), "r": r, "ci": [lo, hi], "rho": rho,
+    (OUT / f"{a.runs}.json").write_text(json.dumps({"n": len(keys), "r": r, "ci": [lo, hi], "rho": rho,
                                                     "pairs": [[*k, dec[k], phi[k]] for k in keys]}, indent=1))
 
 
@@ -114,7 +114,7 @@ def cmd_signal(a) -> None:
 def load_runs(name_prefix: str) -> list[dict]:
     runs = []
     for r in _index():
-        if r["smoke"] == "1" or not r["name"].startswith(name_prefix):
+        if r["smoke"] == "1" or not r["out_dir"] or not r["name"].startswith(name_prefix):
             continue
         for arch in (ROOT / r["out_dir"]).rglob("archive.json"):
             a = json.loads(arch.read_text())
@@ -132,7 +132,7 @@ def load_phi(name_prefix: str = "ace_phi", portfolio: str = "eval", families: st
     """(key, seed, model) -> Phi pooled over the measured folds, plus per-task outcomes per executor."""
     folds: dict[tuple, dict] = defaultdict(dict)
     for r in _index():
-        if r["smoke"] == "1" or not r["name"].startswith(name_prefix):
+        if r["smoke"] == "1" or not r["out_dir"] or not r["name"].startswith(name_prefix):
             continue
         f = ROOT / r["out_dir"] / "phi.json"
         if not f.exists():
@@ -269,8 +269,9 @@ def cmd_pilot(a) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("signal")
-    for n, runs, phi in (("pilot", "ace_x0_pilot", "ace_phi_x0"), ("main", "ace_x1_main", "ace_phi_x1")):
+    sub.add_parser("signal").add_argument("--runs", default="ace_x0b_signal",
+                                          help="run name or prefix of per-cluster runs (ace_x0_signal: first portfolio)")
+    for n, runs, phi in (("pilot", "ace_x0b_pilot", "ace_phi_x0"), ("main", "ace_x1_main", "ace_phi_x1")):
         s = sub.add_parser(n)
         s.add_argument("--runs", default=runs)
         s.add_argument("--phi", default=phi)

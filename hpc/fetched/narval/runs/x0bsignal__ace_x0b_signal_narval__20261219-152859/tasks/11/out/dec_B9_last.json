@@ -1,0 +1,546 @@
+{
+ "9ab1ce5a46f529fc|dec|dec|datelib,ledger,inventory,textkit,geometry,units,confkit,jobqueue,csvtools|2|[0]|qwen3.8:27b": {
+  "phi": {
+   "3": 0.12037037037037038
+  },
+  "per_executor": {
+   "A4": {
+    "q0": 0.7777777777777778,
+    "n": 27,
+    "tokens": 215624,
+    "accepted": 2,
+    "q": {
+     "3": 0.8518518518518519
+    },
+    "gain": {
+     "3": 0.07407407407407407
+    },
+    "test_tokens": {
+     "3": 1583.5185185185185
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "csvtools-where-missing",
+     "datelib-pad",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-merge",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-abs-zero",
+     "units-fahrenheit",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "csvtools-where-missing",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "A5": {
+    "q0": 0.7777777777777778,
+    "n": 27,
+    "tokens": 75207,
+    "accepted": 0,
+    "q": {
+     "3": 0.7777777777777778
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 944.5555555555555
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-key-case",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "csvtools-where-missing",
+     "datelib-pad",
+     "datelib-rollover",
+     "geometry-perimeter-close",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-fahrenheit",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "csvtools-where-missing",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "B4": {
+    "q0": 0.5925925925925926,
+    "n": 27,
+    "tokens": 100129,
+    "accepted": 1,
+    "q": {
+     "3": 0.9259259259259259
+    },
+    "gain": {
+     "3": 0.33333333333333337
+    },
+    "test_tokens": {
+     "3": 995.8148148148148
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "csvtools-where-missing",
+     "datelib-pad",
+     "geometry-perimeter-close",
+     "inventory-low-threshold",
+     "inventory-merge",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-zero-split",
+     "units-abs-zero",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "csvtools-where-missing",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-case",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "B5": {
+    "q0": 0.8148148148148148,
+    "n": 27,
+    "tokens": 129777,
+    "accepted": 1,
+    "q": {
+     "3": 0.8888888888888888
+    },
+    "gain": {
+     "3": 0.07407407407407407
+    },
+    "test_tokens": {
+     "3": 870.7407407407408
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-key-case",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "datelib-pad",
+     "geometry-perimeter-close",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-case",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-abs-zero",
+     "units-fahrenheit",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-case",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "C4": {
+    "q0": 0.8148148148148148,
+    "n": 27,
+    "tokens": 79960,
+    "accepted": 1,
+    "q": {
+     "3": 0.8888888888888888
+    },
+    "gain": {
+     "3": 0.07407407407407407
+    },
+    "test_tokens": {
+     "3": 777.6666666666666
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "datelib-pad",
+     "datelib-rollover",
+     "geometry-perimeter-close",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-merge",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-case",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-abs-zero",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-case",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "C5": {
+    "q0": 0.8148148148148148,
+    "n": 27,
+    "tokens": 92410,
+    "accepted": 1,
+    "q": {
+     "3": 0.8888888888888888
+    },
+    "gain": {
+     "3": 0.07407407407407407
+    },
+    "test_tokens": {
+     "3": 782.074074074074
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-key-case",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "datelib-pad",
+     "geometry-perimeter-close",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-case",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-abs-zero",
+     "units-fahrenheit",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-case",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "E4": {
+    "q0": 0.8888888888888888,
+    "n": 27,
+    "tokens": 55268,
+    "accepted": 0,
+    "q": {
+     "3": 0.8888888888888888
+    },
+    "gain": {
+     "3": 0.0
+    },
+    "test_tokens": {
+     "3": 763.4074074074074
+    },
+    "resolved0": [
+     "confkit-duration-ms",
+     "confkit-key-case",
+     "confkit-list-empty",
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "datelib-pad",
+     "datelib-rollover",
+     "geometry-perimeter-close",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-low-threshold",
+     "inventory-merge",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-frac-pad",
+     "ledger-tax-round",
+     "ledger-zero-split",
+     "textkit-case",
+     "textkit-sentences",
+     "textkit-tie-order",
+     "units-abs-zero",
+     "units-fahrenheit",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-merge",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-frac-pad",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-case",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-abs-zero",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   },
+   "E5": {
+    "q0": 0.4444444444444444,
+    "n": 27,
+    "tokens": 92186,
+    "accepted": 1,
+    "q": {
+     "3": 0.7777777777777778
+    },
+    "gain": {
+     "3": 0.33333333333333337
+    },
+    "test_tokens": {
+     "3": 944.5555555555555
+    },
+    "resolved0": [
+     "csvtools-header-strip",
+     "csvtools-ragged-check",
+     "csvtools-where-missing",
+     "datelib-rollover",
+     "geometry-rotate-origin",
+     "geometry-touching",
+     "inventory-qty-check-ml",
+     "jobqueue-fifo",
+     "jobqueue-priority-order",
+     "ledger-zero-split",
+     "textkit-tie-order",
+     "units-parse-negative"
+    ],
+    "resolved": {
+     "3": [
+      "confkit-duration-ms",
+      "confkit-key-case",
+      "confkit-list-empty",
+      "csvtools-header-strip",
+      "csvtools-ragged-check",
+      "csvtools-where-missing",
+      "datelib-pad",
+      "datelib-rollover",
+      "geometry-perimeter-close",
+      "geometry-rotate-origin",
+      "geometry-touching",
+      "inventory-low-threshold",
+      "inventory-qty-check-ml",
+      "jobqueue-fifo",
+      "jobqueue-priority-order",
+      "ledger-tax-round",
+      "ledger-zero-split",
+      "textkit-sentences",
+      "textkit-tie-order",
+      "units-fahrenheit",
+      "units-parse-negative"
+     ]
+    }
+   }
+  },
+  "key": "9ab1ce5a46f529fc",
+  "snapshot": "hpc/phi_inputs_v3/B9/qwen3.8_27b/seed7/creators/C6.json",
+  "portfolio": "dec",
+  "families": [
+   "datelib",
+   "ledger",
+   "inventory",
+   "textkit",
+   "geometry",
+   "units",
+   "confkit",
+   "jobqueue",
+   "csvtools"
+  ],
+  "folds": [
+   0
+  ],
+  "split": "dec",
+  "legacy_diagnostics": true,
+  "n_folds": 2,
+  "seed": 7,
+  "model": "qwen3.8:27b",
+  "seconds": 652.5
+ }
+}

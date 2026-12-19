@@ -1,0 +1,235 @@
+{
+ "_doc": "ACE X0a: Phi-dec of every creator whose Phi was measured in the original study (validates the decision signal before it is used). Subset with seed mod 3 = 0, pinned to fir. X0b: rerun with the 8-executor decision portfolio (A, B, C, E x 2) and two-executor screening.",
+ "name": "ace_x0b_signal_fir",
+ "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio dec --steps 3 --budgets 3 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+ "matrix": {},
+ "include": [
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3-coder:30b",
+   "seed": 6,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 6,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3-coder:30b",
+   "seed": 9,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 9,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3.8:27b",
+   "seed": 6,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 6,
+   "pick": "tail"
+  },
+  {
+   "src": "B9",
+   "version": "first",
+   "llm": "qwen3.8:27b",
+   "seed": 9,
+   "pick": "head"
+  },
+  {
+   "src": "B9",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 9,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 6,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 9,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 6,
+   "pick": "tail"
+  },
+  {
+   "src": "B10",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 9,
+   "pick": "tail"
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3-coder:30b",
+   "seed": 3,
+   "pick": "tail"
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 0,
+   "pick": "tail"
+  },
+  {
+   "src": "A_no_phigate",
+   "version": "last",
+   "llm": "qwen3.8:27b",
+   "seed": 3,
+   "pick": "tail"
+  }
+ ],
+ "env": {
+  "PYTHONHASHSEED": "0"
+ },
+ "resources": {
+  "cpus": 8,
+  "mem": "48G",
+  "gpus": 1,
+  "gres": {
+   "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+   "narval": "gpu:a100:1"
+  },
+  "time": "03:00:00",
+  "array_parallel": 40
+ },
+ "smoke": {
+  "include": [
+   {
+    "src": "B9",
+    "version": "first",
+    "llm": "qwen3-coder:30b",
+    "seed": 0,
+    "pick": "head"
+   }
+  ],
+  "command": "export MDRHE_CACHE=$PO_TMP/repairbench; D=hpc/phi_inputs_v3/{{src}}/$(echo {{llm}} | tr : _)/seed{{seed}}/creators; V=$(ls $D | sort -V | {{pick}} -n 1); bash hpc/bin/with_ollama.sh python -m mdrhe phi-snap --snapshot $D/$V --split dec --portfolio A5 --steps 1 --budgets 1 --legacy-diagnostics --llm {{llm}} --seed {{seed}} --workers 8 --cache $PO_WORK/cache/llm_ace/{{llm}} --out $PO_OUT/dec_{{src}}_{{version}}.json",
+  "resources": {
+   "time": "00:45:00"
+  }
+ }
+}

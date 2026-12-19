@@ -1,0 +1,191 @@
+{
+  "run_id": "x0bpilot__ace_x0b_pilot_narval__20261219-152906",
+  "tag": "x0bpilot",
+  "name": "ace_x0b_pilot_narval",
+  "smoke": false,
+  "spec_path": "/home/majid/Documents/PROJECTS/mrhe/hpc/experiments/ace_x0b_pilot_narval.json",
+  "spec": {
+    "_doc": "ACE lifelong creator evolution: ace_x0_pilot. Seed 1 only, pinned to narval. X0b: rerun with the 8-executor decision portfolio (A, B, C, E x 2) and two-executor screening.",
+    "name": "ace_x0b_pilot_narval",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 15 --checkpoints 0,5,10,15 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+    "matrix": {
+      "policy": [
+        "P1",
+        "P2",
+        "P5"
+      ],
+      "stream": [
+        "mixed"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        1
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "24:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "policy": [
+          "P5"
+        ],
+        "stream": [
+          "mixed"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 2 --checkpoints 0,2 --round-steps 2 --dec-steps 1 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+      "resources": {
+        "time": "02:00:00"
+      }
+    }
+  },
+  "effective": {
+    "_doc": "ACE lifelong creator evolution: ace_x0_pilot. Seed 1 only, pinned to narval. X0b: rerun with the 8-executor decision portfolio (A, B, C, E x 2) and two-executor screening.",
+    "name": "ace_x0b_pilot_narval",
+    "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 15 --checkpoints 0,5,10,15 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+    "matrix": {
+      "policy": [
+        "P1",
+        "P2",
+        "P5"
+      ],
+      "stream": [
+        "mixed"
+      ],
+      "llm": [
+        "qwen3-coder:30b",
+        "qwen3.8:27b"
+      ],
+      "seed": [
+        1
+      ]
+    },
+    "env": {
+      "PYTHONHASHSEED": "0"
+    },
+    "resources": {
+      "cpus": 8,
+      "mem": "48G",
+      "gpus": 1,
+      "gres": {
+        "fir": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "rorqual": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "nibi": "gpu:nvidia_h100_80gb_hbm3_3g.40gb:1",
+        "narval": "gpu:a100:1"
+      },
+      "time": "24:00:00",
+      "array_parallel": 40
+    },
+    "smoke": {
+      "matrix": {
+        "policy": [
+          "P5"
+        ],
+        "stream": [
+          "mixed"
+        ],
+        "llm": [
+          "qwen3-coder:30b"
+        ],
+        "seed": [
+          0
+        ]
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy {{policy}} --stream {{stream}} --rounds 2 --checkpoints 0,2 --round-steps 2 --dec-steps 1 --llm {{llm}} --seed {{seed}} --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/{{llm}}",
+      "resources": {
+        "time": "02:00:00"
+      }
+    }
+  },
+  "git": {
+    "sha": "1b140e787781ec83e03e8f935ebaabfbeae963ba",
+    "dirty": true,
+    "branch": "ace-extension"
+  },
+  "created_utc": "2026-12-19T22:29:07Z",
+  "tasks": [
+    {
+      "id": 0,
+      "vars": {
+        "policy": "P1",
+        "stream": "mixed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P1 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3-coder:30b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b"
+    },
+    {
+      "id": 1,
+      "vars": {
+        "policy": "P1",
+        "stream": "mixed",
+        "llm": "qwen3.8:27b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P1 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3.8:27b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3.8:27b"
+    },
+    {
+      "id": 2,
+      "vars": {
+        "policy": "P2",
+        "stream": "mixed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P2 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3-coder:30b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b"
+    },
+    {
+      "id": 3,
+      "vars": {
+        "policy": "P2",
+        "stream": "mixed",
+        "llm": "qwen3.8:27b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P2 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3.8:27b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3.8:27b"
+    },
+    {
+      "id": 4,
+      "vars": {
+        "policy": "P5",
+        "stream": "mixed",
+        "llm": "qwen3-coder:30b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P5 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3-coder:30b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3-coder:30b"
+    },
+    {
+      "id": 5,
+      "vars": {
+        "policy": "P5",
+        "stream": "mixed",
+        "llm": "qwen3.8:27b",
+        "seed": 1
+      },
+      "command": "export MDRHE_CACHE=$PO_TMP/repairbench; bash hpc/bin/with_ollama.sh python -m mdrhe lifelong --policy P5 --stream mixed --rounds 15 --checkpoints 0,5,10,15 --llm qwen3.8:27b --seed 1 --workers 8 --out $PO_OUT --dec-cache $PO_WORK/ace/dec --cache $PO_WORK/cache/llm_ace/qwen3.8:27b"
+    }
+  ]
+}

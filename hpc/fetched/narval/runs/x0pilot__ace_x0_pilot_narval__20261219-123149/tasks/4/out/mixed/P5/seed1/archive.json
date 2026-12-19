@@ -482,6 +482,31 @@
      9,
      "D3",
      0.0
+    ],
+    [
+     10,
+     "C3",
+     0.07142857142857151
+    ],
+    [
+     11,
+     "D4",
+     0.0
+    ],
+    [
+     12,
+     "D1",
+     0.0
+    ],
+    [
+     13,
+     "B3",
+     0.2142857142857143
+    ],
+    [
+     14,
+     "C1",
+     0.1428571428571429
     ]
    ],
    "contexts": [
@@ -534,6 +559,131 @@
       0.0
      ],
      0.0
+    ],
+    [
+     [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.16666666666666666,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.5,
+      0.16666666666666666,
+      0.0,
+      0.0
+     ],
+     0.07142857142857151
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      0.075,
+      1.0,
+      0.0,
+      0.1875,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.125,
+      0.4375,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6666666666666666,
+      1.0,
+      0.0,
+      0.125,
+      1.0,
+      0.0,
+      0.375,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.375,
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ],
+     0.0
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.26666666666666666,
+      0.2,
+      0.0,
+      0.3,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.42857142857142855,
+      0.14285714285714285,
+      0.0,
+      0.0
+     ],
+     0.2142857142857143
+    ],
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.4,
+      0.13333333333333333,
+      0.0,
+      0.0
+     ],
+     0.1428571428571429
     ]
    ],
    "dec": {
@@ -614,10 +764,110 @@
     }
    },
    "rules": 6
+  },
+  "V11": {
+   "id": "V11",
+   "parent": "V8",
+   "created_round": 10,
+   "origin": "child",
+   "key": "fcd6537063a20419",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "D5": {
+     "gain": 0.0,
+     "q0": 0.8888888888888888,
+     "q": 0.8888888888888888,
+     "test_tokens": 1485.5555555555557,
+     "tokens": 341307
+    }
+   },
+   "rules": 6
+  },
+  "V12": {
+   "id": "V12",
+   "parent": "V8",
+   "created_round": 11,
+   "origin": "child",
+   "key": "adcb1a8542859371",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 400487
+    }
+   },
+   "rules": 5
+  },
+  "V13": {
+   "id": "V13",
+   "parent": "V8",
+   "created_round": 12,
+   "origin": "child",
+   "key": "381ed5dceaca9e03",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "B5": {
+     "gain": 0.11111111111111116,
+     "q0": 0.7407407407407407,
+     "q": 0.8518518518518519,
+     "test_tokens": 1327.0740740740741,
+     "tokens": 346420
+    }
+   },
+   "rules": 5
+  },
+  "V14": {
+   "id": "V14",
+   "parent": "V8",
+   "created_round": 13,
+   "origin": "child",
+   "key": "882d08225f0c57f3",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.37037037037037035,
+     "q0": 0.4444444444444444,
+     "q": 0.8148148148148148,
+     "test_tokens": 1143.5555555555557,
+     "tokens": 130202
+    }
+   },
+   "rules": 7
+  },
+  "V15": {
+   "id": "V15",
+   "parent": "V8",
+   "created_round": 14,
+   "origin": "child",
+   "key": "abf68986a391d48c",
+   "eligible": false,
+   "online": [],
+   "contexts": [],
+   "dec": {
+    "E5": {
+     "gain": 0.37037037037037035,
+     "q0": 0.4444444444444444,
+     "q": 0.8148148148148148,
+     "test_tokens": 1143.5555555555557,
+     "tokens": 132865
+    }
+   },
+   "rules": 6
   }
  },
  "active": "V8",
- "round_done": 9,
+ "round_done": 14,
  "decisions": [
   {
    "round": 0,
@@ -1038,6 +1288,212 @@
    "round_tokens": 484597,
    "retention": 0.5385,
    "cases": 13
+  },
+  {
+   "round": 10,
+   "executor": "C3",
+   "family": "C",
+   "active_before": "V8",
+   "gain": 0.0714,
+   "q0": 0.6071,
+   "q": 0.6786,
+   "accepted": 1,
+   "hot_accepted": 2,
+   "child": "V11",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.004,
+     "B5": 0.005,
+     "C5": 0.004,
+     "D5": 0.974,
+     "E5": 0.013
+    },
+    "challenge": {
+     "alternative": "V1",
+     "gain_alt": 0.0714,
+     "context_change": true,
+     "dec_active": 0.0078,
+     "dec_alt": 0.0074,
+     "rollback": false,
+     "tokens": 266482
+    },
+    "screen": {
+     "executor": "D5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V8",
+   "tokens": 969003,
+   "round_tokens": 284125,
+   "retention": 0.5,
+   "cases": 14
+  },
+  {
+   "round": 11,
+   "executor": "D4",
+   "family": "D",
+   "active_before": "V8",
+   "gain": 0.0,
+   "q0": 0.75,
+   "q": 0.75,
+   "accepted": 0,
+   "hot_accepted": 2,
+   "child": "V12",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.17,
+     "B5": 0.312,
+     "C5": 0.257,
+     "D5": 0.212,
+     "E5": 0.049
+    },
+    "challenge": {
+     "alternative": "V1",
+     "gain_alt": 0.0,
+     "context_change": true,
+     "dec_active": 0.1226,
+     "dec_alt": 0.094,
+     "rollback": false,
+     "tokens": 117051
+    },
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V8",
+   "tokens": 707227,
+   "round_tokens": 117817,
+   "retention": 0.5,
+   "cases": 14
+  },
+  {
+   "round": 12,
+   "executor": "D1",
+   "family": "D",
+   "active_before": "V8",
+   "gain": 0.0,
+   "q0": 0.7857,
+   "q": 0.7857,
+   "accepted": 0,
+   "hot_accepted": 5,
+   "child": "V13",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.193,
+     "B5": 0.308,
+     "C5": 0.27,
+     "D5": 0.178,
+     "E5": 0.05
+    },
+    "challenge": {
+     "alternative": "V1",
+     "gain_alt": 0.0,
+     "context_change": true,
+     "dec_active": 0.1294,
+     "dec_alt": 0.0994,
+     "rollback": false,
+     "tokens": 171856
+    },
+    "screen": {
+     "executor": "B5",
+     "diff": 0.0
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V8",
+   "tokens": 788390,
+   "round_tokens": 198242,
+   "retention": 0.5,
+   "cases": 14
+  },
+  {
+   "round": 13,
+   "executor": "B3",
+   "family": "B",
+   "active_before": "V8",
+   "gain": 0.2143,
+   "q0": 0.6071,
+   "q": 0.8214,
+   "accepted": 3,
+   "hot_accepted": 2,
+   "child": "V14",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.004,
+     "B5": 0.011,
+     "C5": 0.006,
+     "D5": 0.009,
+     "E5": 0.97
+    },
+    "challenge": {
+     "alternative": "V1",
+     "gain_alt": 0.0,
+     "context_change": true,
+     "dec_active": 0.4341,
+     "dec_alt": 0.4335,
+     "rollback": false,
+     "tokens": 244029
+    },
+    "screen": {
+     "executor": "E5",
+     "diff": -0.0741
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V8",
+   "tokens": 743828,
+   "round_tokens": 306784,
+   "retention": 0.5294,
+   "cases": 17
+  },
+  {
+   "round": 14,
+   "executor": "C1",
+   "family": "C",
+   "active_before": "V8",
+   "gain": 0.1429,
+   "q0": 0.5357,
+   "q": 0.6786,
+   "accepted": 2,
+   "hot_accepted": 1,
+   "child": "V15",
+   "op": "retain",
+   "evidence": {
+    "dec_weights": {
+     "A5": 0.003,
+     "B5": 0.007,
+     "C5": 0.004,
+     "D5": 0.007,
+     "E5": 0.978
+    },
+    "screen": {
+     "executor": "E5",
+     "diff": -0.0741
+    },
+    "contract": {
+     "screened_out": true
+    }
+   },
+   "active_after": "V8",
+   "tokens": 450237,
+   "round_tokens": 254559,
+   "retention": 0.5263,
+   "cases": 19
   }
  ],
  "stream": [

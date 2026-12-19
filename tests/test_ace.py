@@ -31,16 +31,16 @@ def test_generated_portfolio_is_valid_and_disjoint():
         assert not e.has_cap("ElementLocalization")
     assert len(sigs) == 35
     for fam in FAMILIES:
-        assert len(portfolio("evo", (fam,))) == 4
-        assert len(portfolio("dec", (fam,))) == 1
+        assert len(portfolio("evo", (fam,))) == 3
+        assert len(portfolio("dec", (fam,))) == (0 if fam == "D" else 2)
         assert len(portfolio("eval", (fam,))) == 2
 
 
 def test_streams():
-    assert len(set(stream("mixed", 3, 20))) == 20
+    assert len(set(stream("mixed", 3, 15))) == 15          # 15 evolution executors, no repeat within 15 rounds
     rec = stream("recurring", 0, 12)
     assert [family_of(x) for x in rec] == list("AABBCCAADDBB")
-    assert len(set(rec)) == 12                      # a recurring family brings unused variants
+    assert len(set(rec)) == 10                      # a recurring family brings its unused variant (3 per family)
     assert [family_of(x) for x in stream("shift", 0, 15)] == [f for f in "ABCDE" for _ in range(3)]
     assert stream("mixed", 1, 15) == stream("mixed", 1, 15)
 

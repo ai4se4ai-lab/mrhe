@@ -584,14 +584,102 @@
    "origin": "child",
    "key": "021e440bce29b304",
    "eligible": true,
+   "online": [
+    [
+     13,
+     "B3",
+     0.0
+    ]
+   ],
+   "contexts": [
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.26666666666666666,
+      0.2,
+      0.0,
+      0.3,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.0,
+      0.0,
+      0.0,
+      0.14285714285714285,
+      0.42857142857142855,
+      0.14285714285714285,
+      0.0,
+      0.0
+     ],
+     0.0
+    ]
+   ],
+   "dec": null,
+   "rules": 11
+  },
+  "V14": {
+   "id": "V14",
+   "parent": "V13",
+   "created_round": 13,
+   "origin": "child",
+   "key": "532d05cb6422ca04",
+   "eligible": true,
+   "online": [
+    [
+     14,
+     "C1",
+     0.3214285714285714
+    ]
+   ],
+   "contexts": [
+    [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.06666666666666667,
+      0.2,
+      0.4,
+      0.13333333333333333,
+      0.0,
+      0.0
+     ],
+     0.3214285714285714
+    ]
+   ],
+   "dec": null,
+   "rules": 11
+  },
+  "V15": {
+   "id": "V15",
+   "parent": "V14",
+   "created_round": 14,
+   "origin": "child",
+   "key": "23d51a712b7c4753",
+   "eligible": true,
    "online": [],
    "contexts": [],
    "dec": null,
-   "rules": 11
+   "rules": 12
   }
  },
- "active": "V13",
- "round_done": 12,
+ "active": "V15",
+ "round_done": 14,
  "decisions": [
   {
    "round": 0,
@@ -839,6 +927,44 @@
    "round_tokens": 172555,
    "retention": 1.0,
    "cases": 14
+  },
+  {
+   "round": 13,
+   "executor": "B3",
+   "family": "B",
+   "active_before": "V13",
+   "gain": 0.0,
+   "q0": 0.6071,
+   "q": 0.6071,
+   "accepted": 0,
+   "hot_accepted": 10,
+   "child": "V14",
+   "op": "forward",
+   "evidence": {},
+   "active_after": "V14",
+   "tokens": 617821,
+   "round_tokens": 617821,
+   "retention": 1.0,
+   "cases": 14
+  },
+  {
+   "round": 14,
+   "executor": "C1",
+   "family": "C",
+   "active_before": "V14",
+   "gain": 0.3214,
+   "q0": 0.5357,
+   "q": 0.8571,
+   "accepted": 2,
+   "hot_accepted": 4,
+   "child": "V15",
+   "op": "forward",
+   "evidence": {},
+   "active_after": "V15",
+   "tokens": 359693,
+   "round_tokens": 359693,
+   "retention": 1.0,
+   "cases": 16
   }
  ],
  "stream": [

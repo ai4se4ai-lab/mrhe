@@ -96,3 +96,28 @@ python hpc/scripts/fleet.py submit --spec hpc/experiments/ace_x0_signal.json --t
 python hpc/scripts/ace_collect.py phi --runs 'hpc/fetched/*/runs/acex0p__*' --name ace_phi_x0
 python hpc/scripts/ace_analyze.py signal | pilot | main
 ```
+
+## 7. X0 results (2026-12-19)
+
+**X0a signal check (70 creators, 21.8 GPU-h).** Phi-dec correlates with the old Phi at r = 0.40 [0.14, 0.61] (Spearman 0.34; 30B 0.43, 27B 0.29; first/last order agreement 12/20). The preregistered gate (lower bound above 0.3) fails. The old probe gave r = -0.05.
+
+* Reliability: split-half over test tasks, Phi-dec 0.70; old Phi (split over executors) 0.68. The highest correlation two such measures can reach is about 0.69, and the disattenuated r is 0.58.
+* Phi-dec mostly reflects E5 (gain sd 0.16; A5 0.09, C5 0.07, B5 0.06, D5 0.04). Split over executors, Phi-dec's reliability is 0.17: creator gains on one generated executor barely predict gains on another.
+
+**X0 pilot (12 of 18 runs done, 0.7 to 1.3 GPU-h per 15-round run).**
+
+| Model | Seed | P1 gain (forwards) | P2 gain (forwards) | P5 gain (forwards) |
+|---|---|---|---|---|
+| 30B | 0 | 0.052 (15) | 0.040 (0) | 0.026 (0) |
+| 27B | 0 | 0.112 (15) | 0.133 (0) | 0.129 (1) |
+| 30B | 1 | 0.110 (15) | 0.081 (1) | 0.098 (2) |
+| 27B | 1 | 0.174 (15) | 0.102 (0) | 0.107 (0) |
+
+* The controller almost never moves forward (0 to 2 of 15 rounds), so P2 to P5 behave like the fixed creator P0 and no rollback can occur. Strict screening on one decision executor rejects most children, because single-executor gains are usually 0.
+* Runs cost far less than estimated, so X1 (144 runs) needs only about 150 to 200 GPU-h at the current design.
+
+**Changes for X0b (approved 2026-12-19).**
+
+* Decision portfolio: two variants each of families A, B, C and E (A4, A5, B4, B5, C4, C5, E4, E5). D4 and D5 are spares. Each family now has three evolution variants, so the 15-round mixed stream uses each evolution executor once. Executor parameters are unchanged; only roles moved.
+* Screening: a child is measured on the two decision executors most similar to E_r. It continues to the full Phi-dec and the contract if it is worse on neither and better on at least one.
+* Reruns: `ace_x0b_signal_*` (the same 70 creators) and `ace_x0b_pilot_*` (P1, P2, P5 x 2 models x seeds 0 to 2), pinned as before. Analysis: `ace_analyze.py signal` and `ace_analyze.py pilot` (both default to the X0b runs).

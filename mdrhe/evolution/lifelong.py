@@ -322,12 +322,14 @@ class LifelongRun:
                 a.active, rec["op"] = child, "forward"
             elif cc.uses_decisions(pol):
                 dact = self.phi_dec(active)
-                # creator screening: measure the child on the decision executor closest to E_r first
+                # creator screening: measure the child on the two decision executors closest to E_r first;
+                # it passes if it is worse on neither and better on at least one
                 sims = {n: cc.cosine(ctx[:len(c)], c) for n, c in self._dec_ctx.items()}
-                screen = max(sims, key=sims.get)
-                d1 = self.phi_dec(child, [screen])[screen]["gain"] - dact[screen]["gain"]
-                rec["evidence"]["screen"] = {"executor": screen, "diff": round(d1, 4)}
-                if d1 <= 1e-9:
+                screen = sorted(sims, key=lambda n: (-sims[n], n))[:2]
+                dsc = self.phi_dec(child, screen)
+                diffs = {n: dsc[n]["gain"] - dact[n]["gain"] for n in screen}
+                rec["evidence"]["screen"] = {"executors": screen, "diff": {n: round(d, 4) for n, d in diffs.items()}}
+                if min(diffs.values()) < -1e-9 or max(diffs.values()) <= 1e-9:
                     dc = None
                     rec["evidence"]["contract"] = {"screened_out": True}
                 else:

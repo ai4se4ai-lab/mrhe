@@ -1109,6 +1109,142 @@
     "failed_ids": [],
     "missing_ids": []
   },
+  "x0bpilot__ace_x0b_pilot_fir__20261219-152855": {
+    "tag": "x0bpilot",
+    "name": "ace_x0b_pilot_fir",
+    "smoke": false,
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "missing": 6,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "x0bpilot__ace_x0b_pilot_narval__20261219-152906": {
+    "tag": "x0bpilot",
+    "name": "ace_x0b_pilot_narval",
+    "smoke": false,
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "missing": 6,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "x0bpilot__ace_x0b_pilot_rorqual__20261219-152940": {
+    "tag": "x0bpilot",
+    "name": "ace_x0b_pilot_rorqual",
+    "smoke": false,
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "missing": 6,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "x0bsignal__ace_x0b_signal_fir__20261219-152851": {
+    "tag": "x0bsignal",
+    "name": "ace_x0b_signal_fir",
+    "smoke": false,
+    "tasks": 28,
+    "done": 5,
+    "failed": 0,
+    "missing": 23,
+    "failed_ids": [],
+    "missing_ids": [
+      2,
+      3,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "x0bsignal__ace_x0b_signal_narval__20261219-152859": {
+    "tag": "x0bsignal",
+    "name": "ace_x0b_signal_narval",
+    "smoke": false,
+    "tasks": 22,
+    "done": 19,
+    "failed": 0,
+    "missing": 3,
+    "failed_ids": [],
+    "missing_ids": [
+      4,
+      5,
+      14
+    ]
+  },
+  "x0bsignal__ace_x0b_signal_rorqual__20261219-152934": {
+    "tag": "x0bsignal",
+    "name": "ace_x0b_signal_rorqual",
+    "smoke": false,
+    "tasks": 20,
+    "done": 0,
+    "failed": 0,
+    "missing": 20,
+    "failed_ids": [],
+    "missing_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
   "x0pilot__ace_x0_pilot_fir__20261219-123139": {
     "tag": "x0pilot",
     "name": "ace_x0_pilot_fir",
@@ -1125,34 +1261,23 @@
     "name": "ace_x0_pilot_narval",
     "smoke": false,
     "tasks": 6,
-    "done": 0,
+    "done": 6,
     "failed": 0,
-    "missing": 6,
+    "missing": 0,
     "failed_ids": [],
-    "missing_ids": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-    ]
+    "missing_ids": []
   },
   "x0pilot__ace_x0_pilot_rorqual__20261219-123202": {
     "tag": "x0pilot",
     "name": "ace_x0_pilot_rorqual",
     "smoke": false,
     "tasks": 6,
-    "done": 0,
+    "done": 4,
     "failed": 0,
-    "missing": 6,
+    "missing": 2,
     "failed_ids": [],
     "missing_ids": [
-      0,
-      1,
       2,
-      3,
-      4,
       5
     ]
   },
@@ -1183,25 +1308,10 @@
     "name": "ace_x0_signal_rorqual",
     "smoke": false,
     "tasks": 20,
-    "done": 6,
+    "done": 20,
     "failed": 0,
-    "missing": 14,
+    "missing": 0,
     "failed_ids": [],
-    "missing_ids": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19
-    ]
+    "missing_ids": []
   }
 }

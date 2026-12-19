@@ -1,0 +1,41 @@
+{
+ "policy": "P2",
+ "seed": 1,
+ "model": "qwen3.8:27b",
+ "stream_kind": "mixed",
+ "rounds": 15,
+ "versions": {
+  "V0": {
+   "id": "V0",
+   "parent": null,
+   "created_round": -1,
+   "origin": "initial",
+   "key": "be0cdb8b1df30674",
+   "eligible": true,
+   "online": [],
+   "contexts": [],
+   "dec": null,
+   "rules": 0
+  }
+ },
+ "active": "V0",
+ "round_done": -1,
+ "decisions": [],
+ "stream": [
+  "E2",
+  "D2",
+  "C2",
+  "E1",
+  "B2",
+  "E3",
+  "B1",
+  "A1",
+  "D3",
+  "C3",
+  "D1",
+  "B3",
+  "C1",
+  "A3",
+  "A2"
+ ]
+}
